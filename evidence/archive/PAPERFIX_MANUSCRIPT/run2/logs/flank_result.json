@@ -1,0 +1,14 @@
+{
+  "verdict": "dither leads",
+  "episodes_per_arm_setting": 1000,
+  "primary": {
+    "setting": "equal_weight",
+    "arm_or_contrast": "dither_minus_flank",
+    "width_hz": 1000.0,
+    "episodes": 1000,
+    "metric": "lock_pp",
+    "point": 21.799814814814813,
+    "ci_low": 21.58683796296297,
+    "ci_high": 22.01851851851852
+  }
+}

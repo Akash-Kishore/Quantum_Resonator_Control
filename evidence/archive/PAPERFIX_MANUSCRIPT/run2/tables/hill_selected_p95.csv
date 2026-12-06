@@ -1,0 +1,3 @@
+evidence_tier,comparator,selected_cells,ppo_minus_comparator_p95_abs_hz
+EXPLORATORY-RETROSPECTIVE,hill_climb,6,-105.8583127793733
+EXPLORATORY-RETROSPECTIVE,nominal_bayes,6,-403.3571146271279

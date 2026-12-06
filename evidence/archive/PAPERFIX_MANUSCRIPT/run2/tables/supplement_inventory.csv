@@ -1,0 +1,23 @@
+item,evidence_tier,source,status,destination
+Ramsey IQ,EXPLORATORY-RETROSPECTIVE,C:\Projects\PAPERFIX_GRID\tables\width_sensitivity.csv,included,tables/supplement/ramsey_iq_width_sensitivity.csv
+Ramsey IQ,EXPLORATORY-RETROSPECTIVE,C:\Projects\PAPERFIX_GRID\tables\grid_cells_all.csv,included,tables/supplement/ramsey_iq_grid_cells_all.csv
+Transfer,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\T3_Z2A_transfer.csv,included,tables/supplement/T3_Z2A_transfer.csv
+Transfer,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\T4_transfer_matrix.csv,included,tables/supplement/T4_transfer_matrix.csv
+Transfer,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX_FIGS\figures\transfer_matrix.pdf,included,figures/supplement/transfer_matrix.pdf
+Gradient 2×2,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\tier2_B_2x2.csv,included,tables/supplement/tier2_B_2x2.csv
+Gradient 2×2,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\tier2_B_factorial.csv,included,tables/supplement/tier2_B_factorial.csv
+Gradient 2×2,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX_FIGS\figures\gradient_interaction.pdf,included,figures/supplement/gradient_interaction.pdf
+V3 alignment,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\final_C_V3_per_seed.csv,included,tables/supplement/final_C_V3_per_seed.csv
+V3 alignment,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX_FIGS\tables\v3_identity_controls.csv,included,tables/supplement/v3_identity_controls.csv
+V3 alignment,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX_FIGS\figures\v3_alignment.pdf,included,figures/supplement/v3_alignment.pdf
+Retraining,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\tier2_D_paired.csv,included,tables/supplement/tier2_D_paired.csv
+Retraining,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\final_D_checkpoint_selection.csv,included,tables/supplement/final_D_checkpoint_selection.csv
+Retraining,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX_FIGS\figures\advancing_retraining.pdf,included,figures/supplement/advancing_retraining.pdf
+Failure taxonomy,EXPLORATORY-RETROSPECTIVE,C:\Projects\PAPERFIX\tables\taxonomy_totals.csv,included,tables/supplement/taxonomy_totals.csv
+Failure taxonomy,EXPLORATORY-RETROSPECTIVE,C:\Projects\PAPERFIX\tables\taxonomy_by_config.csv,included,tables/supplement/taxonomy_by_config.csv
+Failure taxonomy,EXPLORATORY-RETROSPECTIVE,C:\Projects\PAPERFIX_FIGS\figures\failure_examples.pdf,included,figures/supplement/failure_examples.pdf
+Aer agreement detail,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\tier2_A1_fidelity.csv,included,tables/supplement/tier2_A1_fidelity.csv
+Aer agreement detail,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\tier2_A2_paired.csv,included,tables/supplement/tier2_A2_paired.csv
+Aer agreement detail,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX\tables\tier2_A2_conditional_episode_intervals.csv,included,tables/supplement/tier2_A2_conditional_episode_intervals.csv
+Aer agreement detail,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX_FIGS\figures\a1_implementation.pdf,included,figures/supplement/a1_implementation.pdf
+Aer agreement detail,FROZEN-PREREGISTERED,C:\Projects\PAPERFIX_FIGS\figures\a2_implementation.pdf,included,figures/supplement/a2_implementation.pdf

@@ -1,0 +1,19 @@
+{
+  "path": "tables/references_check.csv",
+  "sha256": "d6d0659c4373713a68f321df4c8236bb3c3f6546c8420bf27b072f7487b2f70a",
+  "script": "references.py:run",
+  "commit": "388e36111f31346ecdc840916ad3fe0de3922a97",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\code\\references.py": "4b7ea7919ee020b5a0a76d4577613f560b21a467343478f4f6fb6a211b20b767"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

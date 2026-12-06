@@ -1,0 +1,861 @@
+{
+  "status": "PASS",
+  "env": {
+    "python": "3.13.18 | packaged by Anaconda, Inc. | (main, Oct 27 2026, 00:53:21) [MSC v.1942 64 bit (AMD64)]",
+    "installed": {
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.0"
+    },
+    "pillow": "10.4.0",
+    "backend": "Agg"
+  },
+  "archived": {
+    "python": "3.13.18",
+    "versions": {
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.0"
+    }
+  },
+  "outputs": [
+    {
+      "name": "figure1_probe_comparison_single.pdf",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure1_probe_comparison_single.pdf",
+      "expected_sha256": "1a4acb1a3f84abca8ea4c0523c42c09f7f37c77dc3f05dc5402ddd31ea9792c5",
+      "observed_sha256": "1a4acb1a3f84abca8ea4c0523c42c09f7f37c77dc3f05dc5402ddd31ea9792c5",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure1_probe_comparison_single.png",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure1_probe_comparison_single.png",
+      "expected_sha256": "6ef2044b8b6bceffb982911870d2cbd7aba0281ab09f34aa192d3ff08d737a97",
+      "observed_sha256": "6ef2044b8b6bceffb982911870d2cbd7aba0281ab09f34aa192d3ff08d737a97",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure1_probe_comparison_single.md",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\captions\\figure1_probe_comparison_single.md",
+      "expected_sha256": "6393a2cff372c5748ca918a8211ada669a65f1ba5d84d8fef390af9bacaf56e1",
+      "observed_sha256": "6393a2cff372c5748ca918a8211ada669a65f1ba5d84d8fef390af9bacaf56e1",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure2_joint_grid_single.pdf",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure2_joint_grid_single.pdf",
+      "expected_sha256": "1a829c0e231970e73759c34fb96fbfdc2bd62e82391eb737f5ad3d87dc627efa",
+      "observed_sha256": "1a829c0e231970e73759c34fb96fbfdc2bd62e82391eb737f5ad3d87dc627efa",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure2_joint_grid_single.png",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure2_joint_grid_single.png",
+      "expected_sha256": "e83640729c2c1458edef6eb84a29790a4a98d78754a20ab0e8557d54c6999469",
+      "observed_sha256": "e83640729c2c1458edef6eb84a29790a4a98d78754a20ab0e8557d54c6999469",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure2_joint_grid_single.md",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\captions\\figure2_joint_grid_single.md",
+      "expected_sha256": "e3375728b9015b12a11c1c4e73685f3473ddb5d50f2be817a2513c070793af2e",
+      "observed_sha256": "e3375728b9015b12a11c1c4e73685f3473ddb5d50f2be817a2513c070793af2e",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure3_lock_tolerance_single.pdf",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure3_lock_tolerance_single.pdf",
+      "expected_sha256": "c80bb43ae8fbfe99be5af85acafed5c741a6e9adf09ea6d72aee0ac114ca06c3",
+      "observed_sha256": "c80bb43ae8fbfe99be5af85acafed5c741a6e9adf09ea6d72aee0ac114ca06c3",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure3_lock_tolerance_single.png",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure3_lock_tolerance_single.png",
+      "expected_sha256": "d33252977f55e68a434cd12eafd050fcf950da8d984a12d8292f65a1e64e0ff0",
+      "observed_sha256": "d33252977f55e68a434cd12eafd050fcf950da8d984a12d8292f65a1e64e0ff0",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure3_lock_tolerance_single.md",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\captions\\figure3_lock_tolerance_single.md",
+      "expected_sha256": "9f185241fb522a25cf76636d08d45bb0a8bbf5bb6994fd28dea28710d195ce31",
+      "observed_sha256": "9f185241fb522a25cf76636d08d45bb0a8bbf5bb6994fd28dea28710d195ce31",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure1_probe_comparison_double.pdf",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure1_probe_comparison_double.pdf",
+      "expected_sha256": "bc30c513ecc331d12cff282e26dca961b78d5fccc78c9fc1e7f9b28e84751be1",
+      "observed_sha256": "bc30c513ecc331d12cff282e26dca961b78d5fccc78c9fc1e7f9b28e84751be1",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure1_probe_comparison_double.png",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure1_probe_comparison_double.png",
+      "expected_sha256": "257f185eabd0a2ab9f59d5ecbe154749053d031c73c3a4529a4d8826c0c8a378",
+      "observed_sha256": "257f185eabd0a2ab9f59d5ecbe154749053d031c73c3a4529a4d8826c0c8a378",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure1_probe_comparison_double.md",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\captions\\figure1_probe_comparison_double.md",
+      "expected_sha256": "6393a2cff372c5748ca918a8211ada669a65f1ba5d84d8fef390af9bacaf56e1",
+      "observed_sha256": "6393a2cff372c5748ca918a8211ada669a65f1ba5d84d8fef390af9bacaf56e1",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure2_joint_grid_double.pdf",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure2_joint_grid_double.pdf",
+      "expected_sha256": "f4697f4ad41affe5f1080bd66dc4c4606b2a2c25845e08de5a715e4a780ea399",
+      "observed_sha256": "f4697f4ad41affe5f1080bd66dc4c4606b2a2c25845e08de5a715e4a780ea399",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure2_joint_grid_double.png",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure2_joint_grid_double.png",
+      "expected_sha256": "2fc9cb0d3a2e26db074cd27695ae033b27181360e28cb7ad9c52060c3973ea87",
+      "observed_sha256": "2fc9cb0d3a2e26db074cd27695ae033b27181360e28cb7ad9c52060c3973ea87",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure2_joint_grid_double.md",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\captions\\figure2_joint_grid_double.md",
+      "expected_sha256": "e3375728b9015b12a11c1c4e73685f3473ddb5d50f2be817a2513c070793af2e",
+      "observed_sha256": "e3375728b9015b12a11c1c4e73685f3473ddb5d50f2be817a2513c070793af2e",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure3_lock_tolerance_double.pdf",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure3_lock_tolerance_double.pdf",
+      "expected_sha256": "8da55c89ab82dc580bb30a09421aa00e9687b4053176354e4a62abe91379bdbc",
+      "observed_sha256": "8da55c89ab82dc580bb30a09421aa00e9687b4053176354e4a62abe91379bdbc",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure3_lock_tolerance_double.png",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\figures\\figure3_lock_tolerance_double.png",
+      "expected_sha256": "1bda0cbc0d030622c11499b54878d24d580f345aff14b220c01d54a47662ca4f",
+      "observed_sha256": "1bda0cbc0d030622c11499b54878d24d580f345aff14b220c01d54a47662ca4f",
+      "status": "byte-identical"
+    },
+    {
+      "name": "figure3_lock_tolerance_double.md",
+      "archived_path": "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\captions\\figure3_lock_tolerance_double.md",
+      "expected_sha256": "9f185241fb522a25cf76636d08d45bb0a8bbf5bb6994fd28dea28710d195ce31",
+      "observed_sha256": "9f185241fb522a25cf76636d08d45bb0a8bbf5bb6994fd28dea28710d195ce31",
+      "status": "byte-identical"
+    }
+  ],
+  "sources": [
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_FIGS\\code\\figstyle.py",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_MANUSCRIPT\\run2\\logs\\sealed_input_manifest.csv",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_MANUSCRIPT\\run2\\logs\\sealed_extraction.json",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_MANUSCRIPT\\run2\\tables\\lock_results.csv",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_MANUSCRIPT\\run2\\tables\\grid_cells.csv",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_MANUSCRIPT\\run2\\tables\\shared_settings.csv",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_MANUSCRIPT\\run2\\tables\\probe_information.csv",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\final_closeout\\inputs\\PAPERFIX_MANUSCRIPT\\run2\\tables\\bootstrap_reconciliation.csv"
+  ],
+  "axes": {
+    "figure1_probe_comparison_single": [
+      {
+        "title": "One-factor labels at ±1 kHz",
+        "xlabel": "",
+        "ylabel": "Lock (%)",
+        "xlim": [
+          -0.27,
+          1.27
+        ],
+        "ylim": [
+          49.670376565904135,
+          82.86294995915031
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "Centered Rabi",
+          "Two-point dither"
+        ],
+        "ylabels": [
+          "45",
+          "50",
+          "55",
+          "60",
+          "65",
+          "70",
+          "75",
+          "80",
+          "85"
+        ]
+      },
+      {
+        "title": "Dither minus centered Rabi",
+        "xlabel": "Change in lock (pp)",
+        "ylabel": "",
+        "xlim": [
+          -2.551901279956427,
+          31.589926879084956
+        ],
+        "ylim": [
+          2.1,
+          -0.1
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "−10",
+          "0",
+          "10",
+          "20",
+          "30",
+          "40"
+        ],
+        "ylabels": [
+          "PPO gain",
+          "Bayesian gain",
+          "Bayesian gain − PPO gain"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.00",
+          "0.25",
+          "0.50",
+          "0.75",
+          "1.00"
+        ],
+        "ylabels": [
+          "0.0",
+          "0.5",
+          "1.0"
+        ]
+      }
+    ],
+    "figure2_joint_grid_single": [
+      {
+        "title": "Centered Rabi",
+        "xlabel": "Readout flip probability",
+        "ylabel": "Drift σ (kHz)",
+        "xlim": [
+          -0.5,
+          4.5
+        ],
+        "ylim": [
+          -0.5,
+          4.5
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.00",
+          "0.02",
+          "0.05",
+          "0.10",
+          "0.20"
+        ],
+        "ylabels": [
+          "0.25",
+          "0.5",
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      {
+        "title": "Two-point dither",
+        "xlabel": "Readout flip probability",
+        "ylabel": "Drift σ (kHz)",
+        "xlim": [
+          -0.5,
+          4.5
+        ],
+        "ylim": [
+          -0.5,
+          4.5
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.00",
+          "0.02",
+          "0.05",
+          "0.10",
+          "0.20"
+        ],
+        "ylabels": [
+          "0.25",
+          "0.5",
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      {
+        "title": "Shared-setting check",
+        "xlabel": "Centered Rabi difference (pp)",
+        "ylabel": "",
+        "xlim": [
+          -11.0,
+          9.0
+        ],
+        "ylim": [
+          -0.52,
+          1.52
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "−10",
+          "−5",
+          "0",
+          "5"
+        ],
+        "ylabels": [
+          "Shared prefix",
+          "Outside overlap"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ],
+        "ylabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ],
+        "ylabels": [
+          "0.0",
+          "0.5",
+          "1.0"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "PPO − nominal Bayesian tracker (pp)",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          -20.0,
+          20.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [],
+        "ylabels": [
+          "−20",
+          "−15",
+          "−10",
+          "−5",
+          "0",
+          "5",
+          "10",
+          "15",
+          "20"
+        ]
+      }
+    ],
+    "figure3_lock_tolerance_single": [
+      {
+        "title": "One-factor labels",
+        "xlabel": "Lock half-width (kHz)",
+        "ylabel": "Lock (%)",
+        "xlim": [
+          -0.3815,
+          4.3815
+        ],
+        "ylim": [
+          0.0,
+          101.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.5",
+          "1",
+          "2",
+          "3.333",
+          "5"
+        ],
+        "ylabels": [
+          "0",
+          "20",
+          "40",
+          "60",
+          "80",
+          "100",
+          "120"
+        ]
+      },
+      {
+        "title": "Joint grid",
+        "xlabel": "Lock half-width (kHz)",
+        "ylabel": "Lock (%)",
+        "xlim": [
+          -0.3815,
+          4.3815
+        ],
+        "ylim": [
+          0.0,
+          101.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.5",
+          "1",
+          "2",
+          "3.333",
+          "5"
+        ],
+        "ylabels": [
+          "0",
+          "20",
+          "40",
+          "60",
+          "80",
+          "100",
+          "120"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ],
+        "ylabels": [
+          "0.0",
+          "0.5",
+          "1.0"
+        ]
+      }
+    ],
+    "figure1_probe_comparison_double": [
+      {
+        "title": "One-factor labels at ±1 kHz",
+        "xlabel": "",
+        "ylabel": "Lock (%)",
+        "xlim": [
+          -0.27,
+          1.27
+        ],
+        "ylim": [
+          49.670376565904135,
+          82.86294995915031
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "Centered Rabi",
+          "Two-point dither"
+        ],
+        "ylabels": [
+          "45",
+          "50",
+          "55",
+          "60",
+          "65",
+          "70",
+          "75",
+          "80",
+          "85"
+        ]
+      },
+      {
+        "title": "Dither minus centered Rabi",
+        "xlabel": "Change in lock (pp)",
+        "ylabel": "",
+        "xlim": [
+          -2.551901279956427,
+          31.589926879084956
+        ],
+        "ylim": [
+          2.1,
+          -0.1
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "−5",
+          "0",
+          "5",
+          "10",
+          "15",
+          "20",
+          "25",
+          "30",
+          "35"
+        ],
+        "ylabels": [
+          "PPO gain",
+          "Bayesian gain",
+          "Bayesian gain − PPO gain"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ],
+        "ylabels": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "figure2_joint_grid_double": [
+      {
+        "title": "Centered Rabi",
+        "xlabel": "Readout flip probability",
+        "ylabel": "Drift σ (kHz)",
+        "xlim": [
+          -0.5,
+          4.5
+        ],
+        "ylim": [
+          -0.5,
+          4.5
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.00",
+          "0.02",
+          "0.05",
+          "0.10",
+          "0.20"
+        ],
+        "ylabels": [
+          "0.25",
+          "0.5",
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      {
+        "title": "Two-point dither",
+        "xlabel": "Readout flip probability",
+        "ylabel": "",
+        "xlim": [
+          -0.5,
+          4.5
+        ],
+        "ylim": [
+          -0.5,
+          4.5
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.00",
+          "0.02",
+          "0.05",
+          "0.10",
+          "0.20"
+        ],
+        "ylabels": []
+      },
+      {
+        "title": "Shared-setting check",
+        "xlabel": "Centered Rabi difference (pp)",
+        "ylabel": "",
+        "xlim": [
+          -11.0,
+          9.0
+        ],
+        "ylim": [
+          -0.52,
+          1.52
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "−10",
+          "−5",
+          "0",
+          "5"
+        ],
+        "ylabels": [
+          "Shared prefix",
+          "Outside overlap"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ],
+        "ylabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ],
+        "ylabels": [
+          "0.0",
+          "0.5",
+          "1.0"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "PPO − nominal Bayesian tracker (pp)",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          -20.0,
+          20.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [],
+        "ylabels": [
+          "−20",
+          "−15",
+          "−10",
+          "−5",
+          "0",
+          "5",
+          "10",
+          "15",
+          "20"
+        ]
+      }
+    ],
+    "figure3_lock_tolerance_double": [
+      {
+        "title": "One-factor labels",
+        "xlabel": "Lock half-width (kHz)",
+        "ylabel": "Lock (%)",
+        "xlim": [
+          -0.3815,
+          4.3815
+        ],
+        "ylim": [
+          0.0,
+          101.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.5",
+          "1",
+          "2",
+          "3.333",
+          "5"
+        ],
+        "ylabels": [
+          "0",
+          "20",
+          "40",
+          "60",
+          "80",
+          "100",
+          "120"
+        ]
+      },
+      {
+        "title": "Joint grid",
+        "xlabel": "Lock half-width (kHz)",
+        "ylabel": "Lock (%)",
+        "xlim": [
+          -0.3815,
+          4.3815
+        ],
+        "ylim": [
+          0.0,
+          101.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.5",
+          "1",
+          "2",
+          "3.333",
+          "5"
+        ],
+        "ylabels": [
+          "0",
+          "20",
+          "40",
+          "60",
+          "80",
+          "100",
+          "120"
+        ]
+      },
+      {
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "xlim": [
+          0.0,
+          1.0
+        ],
+        "ylim": [
+          0.0,
+          1.0
+        ],
+        "xscale": "linear",
+        "yscale": "linear",
+        "xlabels": [
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "1.0"
+        ],
+        "ylabels": [
+          "0",
+          "1"
+        ]
+      }
+    ]
+  },
+  "historical_interval_endpoints_over_0_01_pp": 47,
+  "historical_max_endpoint_difference_pp": 0.1715816666666954
+}
