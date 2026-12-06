@@ -1,57 +1,35 @@
-# Quantum Resonator Control — ARCS/QRC Pipeline
+# RMIPR–QRC paper package
 
-This repository contains a curated snapshot of the **PPO-based RL resonator calibration pipeline** developed for the **IEEE Access case study** (Mini Project Sem 4).
+This branch contains the audited inputs for writing Methods and Results for the simulated qubit frequency-tracking benchmark.
 
-## Project Overview
-- **Target**: Quantum resonator frequency locking via PPO RL control
-- **Environment**: Custom BatchEnv + QuantumCalibGym with surrogate/AER engines
-- **Methods**: PPO (dither, rabi, ramsey_iq probes), PID, HillClimb, Bayes (nominal/oracle)
-- **Key Results**: C-1..C-8 confirmatory contrasts (seeds 101-110), TR-1/TR-2/TR-4 sealed, Tier B gap decomposition
+## Methods and evidence tiers
 
-## Repository Contents
+| Evidence tier | Writing inputs |
+| --- | --- |
+| Frozen preregistered comparison | [Protocol and freeze addendum](paper/methods/frozen/PREREG.md), [frozen selection](paper/methods/frozen/selection.json), [analysis settings](paper/methods/frozen/analysis_config.json), [C‑1 source table](paper/results/T1_Z1_contrasts.csv), [applicable condition notes](paper/results/T1_Z1_contrasts.FOOTNOTES.md) |
+| Retrospective archive analysis | [Analysis plan](paper/methods/ANALYSIS_PLAN_FINAL.md), [methods constants](paper/results/methods_numbers.csv), [shared-setting map](paper/results/shared_setting_map.csv) |
+| Prespecified Bayesian flank comparison | [Flank plan](paper/methods/FLANK_PLAN.md), [pilot decision](paper/methods/FLANK_PLAN_ADDENDUM.md), [recorded inputs](paper/methods/flank_plan_inputs.json) |
+| Later targeted Bayesian S2 calibration | [Control plan](paper/methods/S2_CONTROL_PLAN.md), [results and interpretation](paper/methods/S2_CONTROL_RESULTS.md), [exact table](paper/results/s2_readout_calibration_followup.csv) |
 
-### Core Pipeline Code (`qstudy/`)
-- `train_ppo.py`, `evaluate.py`, `eval_set.py`, `envs.py`, `engines.py`, `controllers.py` — frozen pipeline (hash-verified)
-- `contrasts.py`, `stats.py`, `db.py`, `lockstates.py`, `s18_failure_taxonomy.py`, etc. — analysis tools
-- `configs/frozen/` — 9 frozen confirmatory configs + selection.json (PREREG sealed)
-- `configs_tierb/` — Tier B configs (E2=env LB, E3=env RG)
-- `configs_sens2r/` — SENS2R configs
+## Figures and exact results
 
-### Curated Results (`analysis_artifacts/`)
-- `tables_paper/` — 8 CSV tables (T1–T7, CAPTIONS.md)
-- `figs_paper/` — 28 figures (PDF + PNG, 3.5"/7.16" widths)
-- `traj_v3/` — 9 NPZ trajectory files + 18 PNG plots + traj_summary_v3.csv
-- `s18/` — Failure taxonomy: s18_counts.csv (290 rows), s18_summary.md
-- `tierb3_tr4_gap.json` — TR-4 result + 4×4 transfer matrix + gap decomposition
-- `sens2r_p2t.json` — SENS2R P2T result (FTB raw vs E4 200k)
-- `events.md` — Full project event log
-- `RESUME_CARD.md` — Current project state
-- `VERIFY_FINAL_20261118.md` — Pre-paper integrity gate report
-- `tools/` — 91 analysis scripts (.py)
+The [figures directory](paper/figures) contains the corrected PDFs and PNGs at the supplied widths. The [captions directory](paper/captions) contains the archived caption text. Final typesetting should align the captions with the corrected exports.
 
-### Sample Trained Policies (`model_checkpoints/`)
-5 checkpoint pairs (best_model.zip + vec_normalize.pkl, ~0.42 MB each):
-- `E1/` — LG zero-shot (seed 200)
-- `E4/` — RB from-scratch 2M (seed 200)
-- `FTB_200000/` — Fine-tune B 200k steps (seed 200)
-- `E2/` — LB zero-shot (seed 200)
-- `E3/` — RG zero-shot (seed 200)
+| Display | Default PDF | Numerical source |
+| --- | --- | --- |
+| Figure 1 · Absolute lock and probe gains | [Double column](paper/figures/figure1_probe_comparison_double.pdf) | [Absolute scores and gains](paper/results/lock_results.csv) |
+| Figure 2 · Joint grid and shared settings | [Double column](paper/figures/figure2_joint_grid_double.pdf) | [Grid cells](paper/results/grid_cells.csv), [shared settings](paper/results/shared_settings.csv), [absolute scores](paper/results/lock_results.csv) |
+| Figure 3 · Lock against tolerance | [Double column](paper/figures/figure3_lock_tolerance_double.pdf) | [Five retained widths and intervals](paper/results/lock_results.csv) |
+| Analytic probe response | [Double column](paper/figures/figure4_probe_response_double.pdf) | [Response curves](paper/results/probe_response.csv), [nominal information per shot](paper/results/probe_information.csv) |
+| Original Bayesian flank study | [Full width](paper/figures/flank_followup.pdf) | [Original flank table](paper/results/flank_followup.csv) |
+| Calibrated S2 follow-up | Small results table | [S2 lock and MAE contrasts](paper/results/s2_readout_calibration_followup.csv) |
 
-### Prompts (`prompts/`)
-All QSTUDY_PROMPT*.md files documenting the project specification and task history.
+Use the frozen C‑1 interval with the preregistered result and the FIX‑5 intervals with Figures 1–3. The original flank figure uses the original tracker assumptions. Figure 2 colors saturate beyond ±20 percentage points while the cell labels retain their numeric values. Figure 3 treats the tested widths as discrete positions, offsets the markers for readability and includes intervals that can lie within the symbols. The analytic dither observation is the positive-channel probability minus the negative-channel probability.
 
-## What's NOT Included (Size Exclusions)
-- **Full sealed dataset**: 30,106 files / 2.5 GB (available on request)
-- **Training runs**: qstudy/runs/ (1,294 files, 166 MB) + qstudy/runs_snap/ (168 files, 18 MB)
-- **RL training checkpoints**: rl_training/trained_models/ (1,415 .zip files, 1.7 GB)
-- **Raw simulator output**: Schematics_Simulations/Envelope Detector.raw (2.4 GB)
-- **Database**: qstudy/db/qstudy.sqlite (17.5 MB)
+Use equal simulated shots per control step when reporting the comparisons. The PPO policies were trained separately by probe with a simulator-state reward. The ranking comparisons are conditional on the panel and width. Scope the readout intervention to the configured tracker in simulated S2. Its residual interval spans zero. See [citation records](paper/references/references_check.csv) and the [related-work claim check](paper/references/RELATED_WORK_CHECK.md).
 
-These are excluded via `.gitignore`. The curated snapshot above represents the complete paper-worthy deliverable (~50 MB total).
+## Supporting branches
 
-## Verification
-- Code freeze: 6 pipeline files match AS_RUN_v1.zip hashes
-- Prereg integrity: PREREG.md / PREREG2.md hashes match
-- Sealed results: 276/300 random sample matches 26-Oct manifest
-- Database: 21 contrast rows correct (C-1..C-8 FINAL, TR-1/2/4 FINAL, TR-3/5 PENDING)
-- All checkpoints < 1 MB each
+- [Supplement](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-supplement/supplement) holds the seven mapped supplemental displays, captions, and source tables.
+- [Reproducibility and provenance](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-reproducibility/evidence) holds the original corrected ZIP, the sealed result inputs and paired arrays, plus verification records and analysis source.
+- [Previous GitHub main](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-legacy-main) preserves the exact pre-publication repository tree and history.

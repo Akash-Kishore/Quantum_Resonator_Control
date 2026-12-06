@@ -1,0 +1,4 @@
+# Preserve published evidence bytes, including hashes over text artifacts.
+paper/** -text
+evidence/** -text
+supplement/** -text

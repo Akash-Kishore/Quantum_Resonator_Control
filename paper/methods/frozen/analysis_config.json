@@ -1,0 +1,21 @@
+{
+  "bootstrap_seed": 1729,
+  "transfer_bootstrap_seed": 20261012,
+  "bootstrap_draws": 10000,
+  "confidence": 0.95,
+  "ofat_cells": 34,
+  "ramsey_applicable_ofat_cells": 40,
+  "transfer_seeds": [200, 201, 202, 203, 204],
+  "transfer_cells": ["LG", "LB", "RG", "RB"],
+  "transfer_arms": {"E1": "z2", "E2": "z2h", "E3": "z2h", "E4": "z2"},
+  "sample_steps": [50000, 200000, 500000, 1000000],
+  "snapshot_recovered_seeds": [202, 204],
+  "taxonomy": {
+    "lock_width_hz": 1000, "failure_lock_fraction": 0.5,
+    "terminal_loss_steps": 10, "chatter_band_hz": 2000, "chatter_fraction": 0.4,
+    "first_lock_consecutive": 3, "loss_width_hz": 10000, "loss_steps": 20,
+    "static_action_variance": 1e-10
+  },
+  "trajectory": {"episode_index": 0, "n_descriptive_episodes": 5, "burn_in": 20,
+                 "evaluation_seed_base": 500000, "lock_width_hz": 1000}
+}

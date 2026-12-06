@@ -1,0 +1,3 @@
+**EXPLORATORY-RETROSPECTIVE.** Absolute post-burn-in lock at the 5 retained half-widths (0.5, 1, 2, 3.333, 5 kHz) with pointwise 95% bootstrap intervals. PPO intervals vary model seeds and the nominal Bayesian tracker intervals vary episodes. The one-factor centered-Rabi gap was +5.06 pp (+2.87 to +6.99) at 1 kHz and -0.74 pp (-2.52 to +0.70) at 2 kHz. Point offsets are for legibility. Only selected full step-error traces are retained, so the sampled widths support no distribution dominance claim.
+
+Post-burn-in lock · surrogate · centered Rabi and dither · 10 PPO model seeds · 64–16,384 one-factor and 1,024 joint shots per step.
