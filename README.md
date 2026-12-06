@@ -1,57 +1,28 @@
-# Quantum Resonator Control — ARCS/QRC Pipeline
+# Quantum Resonator Control (ARCS / QRC)
 
-This repository contains a curated snapshot of the **PPO-based RL resonator calibration pipeline** developed for the **IEEE Access case study** (Mini Project Sem 4).
+A simulation-based research project exploring frequency tracking in drifting quantum-resonator models. Resonance can shift with disturbances, so a controller must infer the direction and magnitude of detuning from measurements and adjust its drive frequency.
 
-## Project Overview
-- **Target**: Quantum resonator frequency locking via PPO RL control
-- **Environment**: Custom BatchEnv + QuantumCalibGym with surrogate/AER engines
-- **Methods**: PPO (dither, rabi, ramsey_iq probes), PID, HillClimb, Bayes (nominal/oracle)
-- **Key Results**: C-1..C-8 confirmatory contrasts (seeds 101-110), TR-1/TR-2/TR-4 sealed, Tier B gap decomposition
+## Research question
 
-## Repository Contents
+Rather than assuming reinforcement learning is superior, the project compares how the sensing strategy, observation model and controller affect frequency lock. It explores proportional-integral-derivative (PID), hill-climbing, Bayesian tracking and proximal policy optimization (PPO), using single-point Rabi, dither and Ramsey I/Q probes.
 
-### Core Pipeline Code (`qstudy/`)
-- `train_ppo.py`, `evaluate.py`, `eval_set.py`, `envs.py`, `engines.py`, `controllers.py` — frozen pipeline (hash-verified)
-- `contrasts.py`, `stats.py`, `db.py`, `lockstates.py`, `s18_failure_taxonomy.py`, etc. — analysis tools
-- `configs/frozen/` — 9 frozen confirmatory configs + selection.json (PREREG sealed)
-- `configs_tierb/` — Tier B configs (E2=env LB, E3=env RG)
-- `configs_sens2r/` — SENS2R configs
+## Pipeline and contents
 
-### Curated Results (`analysis_artifacts/`)
-- `tables_paper/` — 8 CSV tables (T1–T7, CAPTIONS.md)
-- `figs_paper/` — 28 figures (PDF + PNG, 3.5"/7.16" widths)
-- `traj_v3/` — 9 NPZ trajectory files + 18 PNG plots + traj_summary_v3.csv
-- `s18/` — Failure taxonomy: s18_counts.csv (290 rows), s18_summary.md
-- `tierb3_tr4_gap.json` — TR-4 result + 4×4 transfer matrix + gap decomposition
-- `sens2r_p2t.json` — SENS2R P2T result (FTB raw vs E4 200k)
-- `events.md` — Full project event log
-- `RESUME_CARD.md` — Current project state
-- `VERIFY_FINAL_20261118.md` — Pre-paper integrity gate report
-- `tools/` — 91 analysis scripts (.py)
+| Directory | Contents |
+| --- | --- |
+| [qstudy/](qstudy/) | Training, evaluation, simulated environments and measurement engines, classical controllers, statistics, frozen configurations |
+| [analysis_artifacts/](analysis_artifacts/) | Tables, figures, trajectories, failure taxonomy, analysis utilities and archival verification records |
+| [model_checkpoints/](model_checkpoints/) | Curated trained-policy checkpoint pairs |
+| [prompts/](prompts/) | Historical task specifications and development records |
 
-### Sample Trained Policies (`model_checkpoints/`)
-5 checkpoint pairs (best_model.zip + vec_normalize.pkl, ~0.42 MB each):
-- `E1/` — LG zero-shot (seed 200)
-- `E4/` — RB from-scratch 2M (seed 200)
-- `FTB_200000/` — Fine-tune B 200k steps (seed 200)
-- `E2/` — LB zero-shot (seed 200)
-- `E3/` — RG zero-shot (seed 200)
+Start with [the archival project state](analysis_artifacts/RESUME_CARD.md), [table captions](analysis_artifacts/tables_paper/CAPTIONS.md) and [verification report](analysis_artifacts/VERIFY_FINAL_20261118.md). The repository includes a curated snapshot of the frozen study, not the full sealed dataset, database, raw simulator output or all training checkpoints.
 
-### Prompts (`prompts/`)
-All QSTUDY_PROMPT*.md files documenting the project specification and task history.
+## Current status and interpretation
 
-## What's NOT Included (Size Exclusions)
-- **Full sealed dataset**: 30,106 files / 2.5 GB (available on request)
-- **Training runs**: qstudy/runs/ (1,294 files, 166 MB) + qstudy/runs_snap/ (168 files, 18 MB)
-- **RL training checkpoints**: rl_training/trained_models/ (1,415 .zip files, 1.7 GB)
-- **Raw simulator output**: Schematics_Simulations/Envelope Detector.raw (2.4 GB)
-- **Database**: qstudy/db/qstudy.sqlite (17.5 MB)
+The research has progressed through controller comparisons, transfer experiments, sensing and stress analyses, followed by additional verification and manuscript preparation. This GitHub snapshot does not contain every later follow-up or the full current manuscript evidence package. Historical metrics must be read with their original endpoint, comparison cohort and uncertainty unit; the original lock and near-amplitude measures are not interchangeable.
 
-These are excluded via `.gitignore`. The curated snapshot above represents the complete paper-worthy deliverable (~50 MB total).
+Results are conditional on the simulated environments and tested configurations. They do not establish universal controller superiority, real quantum-hardware validation, or quantum advantage. The paper is in preparation, not claimed as published or accepted.
 
-## Verification
-- Code freeze: 6 pipeline files match AS_RUN_v1.zip hashes
-- Prereg integrity: PREREG.md / PREREG2.md hashes match
-- Sealed results: 276/300 random sample matches 26-Oct manifest
-- Database: 21 contrast rows correct (C-1..C-8 FINAL, TR-1/2/4 FINAL, TR-3/5 PENDING)
-- All checkpoints < 1 MB each
+## Reproduction
+
+Inspect the frozen configurations and archived analysis documentation before running the training or evaluation scripts. Additional data and the matching environment are needed for full reproduction. Avoid changing frozen study inputs or overwriting evidence when experimenting.
