@@ -1,0 +1,3 @@
+Individual points show matched model-seed changes. The circled point identifies dither model seed 102. Diamonds show the paired mean. Bars show 95% percentile bootstrap intervals from 10,000 draws of paired model seeds, seed 1729. P1 nominal Dither -1.35 pp. P1 nominal Rabi -5.65 pp. P1 nominal Ramsey IQ -0.56 pp. P2 OFAT Dither -1.37 pp. P2 OFAT Rabi -4.66 pp. P2 OFAT Ramsey IQ -1.83 pp. Reported effects describe this retraining comparison.
+
+Endpoint nominal and stressed  ·  Engine surrogate  ·  Probe Rabi, dither, Ramsey IQ  ·  Model seeds 10  ·  Budget 1,000 nominal; 300 per stress label.

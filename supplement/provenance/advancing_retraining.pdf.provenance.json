@@ -1,0 +1,43 @@
+{
+  "script": "code/tier_figures.py",
+  "script_sha256": "4d609711280201e7ea6abc4c2b5eaaea0079ff9cde9ab997524e1be076fc9032",
+  "git_commit": "02bef32221a00000a62e3108042eca1138524787",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX\\code\\paperfix\\analysis_config.json": "b41990bcc4e834b19d25612a45c441af89e130e489b05a8fccd1e01f60713344",
+    "C:\\Projects\\PAPERFIX\\code\\paperfix\\expansion_plan.json": "468358f432f3a912ab4532ce46c83e2510134c0da724da5079ea17a1af86dbb9",
+    "C:\\Projects\\PAPERFIX\\code\\paperfix\\experiment_plan.json": "f1a6ee58089e614779d4ceb32f7c7472a0d975cf3816fb6dc09e83f7b6f245b6",
+    "C:\\Projects\\PAPERFIX\\tables\\tier2_D_paired.csv": "23736d10d93de075b0d784e98edae5c146cf109b8ff9a653953d3ffef38b3f69",
+    "C:\\Projects\\PAPERFIX_FIGS\\code\\figstyle.py": "ba4ca541c3bcd94c78ffba114beeb22cb0cff9735210818e3228db92cce8ac4b",
+    "C:\\Projects\\PAPERFIX_FIGS\\code\\settings.json": "10fd5bc40a121486f5721ac57e918dbb71f2fcb29c03b22fec434394ceaeffa3",
+    "C:\\Projects\\PAPERFIX_FIGS\\docs\\FIGURE_PLAN.md": "7cd7a253ba05887331bec223fbbc6bf0fd0dc5bdfc9cc56c9d1ec2c0a5bf1c44"
+  },
+  "output_sha256": "33d80c84848daa72bc8e434924b1bb942f90182273f341e50d24c0aa73203d61",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "scipy": "1.15.3",
+    "python": "3.13.18"
+  },
+  "bootstrap_seed": 1729,
+  "bootstrap_draws": 10000,
+  "date_ist": "2026-12-05T08:03:19.303257+05:30",
+  "perturbation_factor": 1.0,
+  "description": "Paired effects of advancing-reset retraining for all probes and endpoints.",
+  "claims_register_rows": "C03; C14; C15",
+  "figure_metadata": {
+    "endpoint": "nominal and stressed",
+    "engine": "surrogate",
+    "probe": "Rabi, dither, Ramsey IQ",
+    "seeds": "10",
+    "budget": "1,000 nominal; 300 per stress label"
+  },
+  "visual_qa": {
+    "minimum_font_pt": 7.0,
+    "text_count": 25,
+    "out_of_canvas": 0,
+    "overlaps": 0,
+    "print_width_in": 7.16,
+    "print_height_in": 4.0
+  }
+}

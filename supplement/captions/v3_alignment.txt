@@ -1,0 +1,3 @@
+Each segment connects the original and aligned V3 value for one of 5 saved model seeds at the same shots and checkpoint. Horizontal jitter makes pairs visible. Mean paired MAE change spans -5199.7 to -3183.7 Hz and mean paired lock change spans +8.38 to +10.46 pp. The two-sided exact-test floor is 0.0625 with 5 pairs. The corrected paired p-values and guard results are in the frozen tables. Identity rows are tabulated.
+
+Endpoint nominal environment fixed  ·  Engine Aer  ·  Probe Rabi  ·  Model seeds 5  ·  Budget 200 episodes per cell; shots vary by row.

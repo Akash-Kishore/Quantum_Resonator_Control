@@ -1,0 +1,2 @@
+evidence_tier,batch,config,seed,evaluation_cell,engine,probe,all_episodes,all_failures,retained_traces,captured_failures,retained_nonfailures,retained_matched_ok,matched_ok_below_lock_threshold,trace_lock_disagreement,never_acquires,acquires_then_loses,chatter,other,uncategorized_failures,capture_rate,wilson_ci_low,wilson_ci_high
+EXPLORATORY-RETROSPECTIVE,all,all,,all,all,all,3259500,1454356,366406,78105,180969,288183,107332,0,25275,45525,0,7305,1376251,0.0537041824697666,0.0533389811547977,0.0540717414227231

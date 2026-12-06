@@ -1,0 +1,19 @@
+{
+  "path": "tables/supplement/taxonomy_totals.csv",
+  "sha256": "254f1533c3142e0db8631f19e05fa3d79ebeb446351f56a9f8529464420508f9",
+  "script": "supplement.py:run",
+  "commit": "60b38f134550de59b57379164dabce245865ab2e",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX\\tables\\taxonomy_totals.csv": "badc0a3eea7ef9bdca71346aba98626ccfa152f253b2de133b525c7da224603c"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

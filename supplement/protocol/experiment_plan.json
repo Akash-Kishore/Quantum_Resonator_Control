@@ -1,0 +1,22 @@
+{
+  "classification": "EXPLORATORY/POST-HOC",
+  "seed_bases": {"A_measurement": 1000000, "A_timing": 1000500, "A_closed_loop": 1001000, "C_transfer": 1002000, "B_evaluation": 1003000, "D_evaluation": 1004000, "D_training_namespace": 1100000},
+  "A": {
+    "probes": ["rabi", "dither", "ramsey_iq"],
+    "detuning_grid_hz": [-25000, -10000, -5000, -2500, -1000, 0, 1000, 2500, 5000, 10000, 25000],
+    "episodes_per_cell": 200, "total_shots_per_step": 1024, "wall_cap_hours": 24,
+    "evaluation_condition": "nom", "model_seeds": [101, 102, 103, 104, 105],
+    "policy_suffix": "plain", "controllers_by_probe": {"rabi": ["hill", "noctrl"], "dither": ["pid", "noctrl"], "ramsey_iq": ["pid", "noctrl"]},
+    "measurement_mean_tolerance_fraction": 0.02, "closed_loop_lock_tolerance_fraction": 0.05
+  },
+  "C": {"model_family": "v4_gradient_obs", "model_seeds": [0, 1, 2, 3, 4], "versions": ["V2", "V3"],
+        "feature_alignments": [false, true], "episodes_per_cell": 200, "nominal_shots": 1024,
+        "shot_conditions": [256, 1024, 4096, 16384], "include_model_files": ["best_model.zip", "ppo_resonator_final.zip"],
+        "periodic_checkpoint_rule": "Require an explicitly paired VecNormalize snapshot; inventory and report missing pairs"},
+  "B": {"arms": ["confound_A", "confound_B"], "model_seed_labels": [0, 1, 2, 3, 4], "total_steps": 2000000,
+        "drift_regimes": ["gaussian", "ou"], "episodes_per_cell": 1000,
+        "frozen_trainer": "rl_training/train.py"},
+  "D": {"paper_endpoint": "P2", "model_family": "rl__dither__plain", "model_seeds": [101, 102, 103, 104, 105],
+        "episodes_per_ofat_cell": 300, "episodes_nominal": 1000, "total_steps": 2000000,
+        "frozen_config": "configs/frozen/rl__dither__plain.json"}
+}
