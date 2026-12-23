@@ -13,3 +13,5 @@ This branch adds the supplement to the [writing package](https://github.com/Akas
 | Aer implementation checks | [A1 PDF](figures/a1_implementation.pdf), [A2 PDF](figures/a2_implementation.pdf) | [A1 measurements](tables/tier2_A1_fidelity.csv), [A2 paired results](tables/tier2_A2_paired.csv), [A2 conditional episode intervals](tables/tier2_A2_conditional_episode_intervals.csv) |
 
 See [captions](captions), [protocols](protocol), [figure and table receipts](provenance), and the [reproducibility branch](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-reproducibility/evidence). Treat the gradient interaction as exploratory inference on archived labels, the failure examples as descriptive, and A1/A2 as nominal simulator implementation checks.
+
+The three `rl__dither__DR` and `rl__dither__DRcurr` rows in [counts by configuration](tables/taxonomy_by_config.csv) are invalid, because those models were evaluated under randomized conditions. They cover 359,800 of the 3,259,500 episodes in the [taxonomy totals](tables/taxonomy_totals.csv). Neither table has been recalculated. See the [correction note](../paper/results/T1_Z1_CORRECTION.md).
