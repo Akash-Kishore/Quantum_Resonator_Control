@@ -2,6 +2,8 @@
 
 This branch contains the audited inputs for writing Methods and Results for the simulated qubit frequency-tracking benchmark.
 
+> **Correction, 23 December 2026.** Contrasts C‑7 and C‑8 in the frozen contrast table have been replaced, because the domain-randomized models were first evaluated under the wrong conditions. C‑1 and Figures 1–4 are unaffected. See the [correction note](paper/results/T1_Z1_CORRECTION.md).
+
 ## Methods and evidence tiers
 
 | Evidence tier | Writing inputs |
