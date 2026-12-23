@@ -14,3 +14,5 @@ This branch carries the source evidence supporting the [main writing package](ht
 The branch includes 1,298 sealed result/metadata pairs for the two main probes, 25 hill pairs, the additional mapped failure-example source, nine original Bayesian flank arrays and two calibrated S2 arrays. The portable manifests resolve the files in this checkout. The original receipts, reports and scripts retain historical paths and may refer to their former local workspace or private verification copies. The archived scripts reflect that environment. The saved-data package supplies the figures and aggregates without rerunning training or simulations.
 
 The 18 archived replay exports and captions document the old figure versions. Use the corrected bundle or the exports on main for manuscript layout.
+
+The archived `T1_Z1_contrasts.csv` under `archive/PAPERFIX/tables` keeps the first published C‑7 and C‑8 values, which are invalid. Use the [corrected table](../paper/results/T1_Z1_contrasts.csv) and its [correction note](../paper/results/T1_Z1_CORRECTION.md).
