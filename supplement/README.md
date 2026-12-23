@@ -14,4 +14,11 @@ This branch adds the supplement to the [writing package](https://github.com/Akas
 
 See [captions](captions), [protocols](protocol), [figure and table receipts](provenance), and the [reproducibility branch](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-reproducibility/evidence). Treat the gradient interaction as exploratory inference on archived labels, the failure examples as descriptive, and A1/A2 as nominal simulator implementation checks.
 
-The three `rl__dither__DR` and `rl__dither__DRcurr` rows in [counts by configuration](tables/taxonomy_by_config.csv) are invalid, because those models were evaluated under randomized conditions. They cover 359,800 of the 3,259,500 episodes in the [taxonomy totals](tables/taxonomy_totals.csv). Neither table has been recalculated. See the [correction note](../paper/results/T1_Z1_CORRECTION.md).
+The three `rl__dither__DR` and `rl__dither__DRcurr` rows in [counts by configuration](tables/taxonomy_by_config.csv), and the [taxonomy totals](tables/taxonomy_totals.csv), were recalculated on 23 December 2026. Those models had first been evaluated under randomized conditions. All 2,058 of their evaluations were repeated with randomization off, including the 1,000-episode nominal evaluation that the [correction note](../paper/results/T1_Z1_CORRECTION.md) for contrasts C-7 and C-8 leaves out.
+
+| Quantity | First published | Corrected |
+| --- | ---: | ---: |
+| Failed episodes, of 3,259,500 | 1,454,356 | 1,436,709 |
+| Failures classified from a stored trace | 78,105 (5.37%) | 78,301 (5.45%) |
+
+The three rows cover 359,800 episodes. Their counts are a post-hoc re-evaluation, not the original sealed evaluation. All other rows are unchanged.
