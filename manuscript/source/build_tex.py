@@ -40,6 +40,7 @@ PREAMBLE = r"""%% %(what)s
 
 BLACKBOARD, BOLD = r"\mathbb{1}", r"\mathbf{1}"      # the blackboard digit is missing from the LaTeX fonts of the class
 LETTERS = {"ø": r"{\o}", "Ø": r"{\O}", "ß": r"{\ss}", "ı": r"{\i}"}
+ROOM, SIZES = 372.0, [(8.5, "", False), (7.97, r"\footnotesize", False), (8.5, "", True)]      # text width in points; width of an em, size command and split intervals, in the order tried
 MARKS = {"\u0300": "`", "\u0301": "'", "\u0302": "^", "\u0303": "~", "\u0308": '"', "\u0307": ".", "\u030c": "v", "\u0327": "c"}
 SIGNS = {"–": "--", "’": "'", "‘": "`", "“": "``", "”": "''", "×": r"$\times$", "π": r"$\pi$", "µ": r"\textmu{}", "·": r"$\cdot$", "\u00a0": "~"}
 
@@ -126,7 +127,7 @@ def columns(rows, em, gap, split):
     words = [max(wide(w, em, True) for w in h.split() or [""]) + 1.5 for h in rows[0]]
     least = [max(w, max(wide(x, em) for r in rows[1:] for x in (parts(r[j]) if "[" in r[j] else re.split(r"[ ]", r[j]))) + 1.5) for j, w in enumerate(words)]
     want = [max(b, w) for b, w in zip(body, words)]
-    room = 372.0 - gap * (len(want) - 1)
+    room = ROOM - gap * (len(want) - 1)
     if sum(least) > room:
         return None
     if sum(want) <= room:        # everything fits on one line: spare room goes to the headers first, then to all columns
@@ -140,13 +141,13 @@ def columns(rows, em, gap, split):
 
 def table(caption, rows, note, main):
     number, title = re.match(r"\*\*Table (S?\d+)\*\* (.+)", caption, re.S).groups()
-    gap, tries = 8.0, [(8.5, "", False), (7.97, r"\footnotesize", False), (8.5, "", True)]
+    gap, tries = 8.0, SIZES
     if len(rows) > 30:
         tries = tries[1:]
     wrapped = lambda w, em: sum(any(wide(c, em) + 1 > x for c, x in zip(r, w)) for r in rows[1:])
     fits = [(columns(rows, em, gap, split), size, split, em) for em, size, split in tries]
     fits = [f for f in fits if f[0]]
-    widths, size, split, em = min(fits, key=lambda f: (f[2], wrapped(f[0], f[3]) > 0 and f[1] == "" and any(wrapped(g[0], g[3]) == 0 for g in fits if not g[2])))
+    widths, size, split, em = min(fits, key=lambda f: (f[2], wrapped(f[0], f[3]) > 0 and f[1] == SIZES[0][1] and any(wrapped(g[0], g[3]) == 0 for g in fits if not g[2])))
     cell = lambda text: re.sub(r"(?<=\d) (?=\[)", lambda m: r"\newline " if split else "~", inline(text, main)).replace(", $-$", ",~$-$") if "[" in text else inline(text, main)
     cell2 = lambda text: re.sub(r"(\[[^\]]*\d,) ", r"\1~", cell(text))
     lines = [r"\begin{table}[!htbp]", rf"\caption{{{inline(' '.join(title.split()), main)}}}\label{{tab:{number}}}", rf"\setlength{{\tabcolsep}}{{{gap / 2:.0f}pt}}{size}",

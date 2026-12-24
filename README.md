@@ -8,6 +8,7 @@ A simulation study of how to keep a drive on resonance with a qubit whose freque
 | --- | --- |
 | Manuscript | [PDF](manuscript/Manuscript.pdf) · [Word](manuscript/Manuscript.docx) · [LaTeX](manuscript/latex/Manuscript.tex) |
 | Supplement | [PDF](manuscript/Supplement.pdf) · [Word](manuscript/Supplement.docx) · [LaTeX](manuscript/latex/Supplement.tex) |
+| arXiv version, not yet submitted | [PDF](manuscript/arxiv/qrc_probe_controller.pdf) · [LaTeX](manuscript/arxiv/source/qrc_probe_controller.tex) · [ZIP of the source](manuscript/arxiv/qrc_arxiv_source.zip) |
 | Data and code | [data_and_code](data_and_code/README.md) · Zenodo, DOI [10.5281/zenodo.25589074](https://doi.org/10.5281/zenodo.25589074) |
 
 ## Main results
@@ -41,7 +42,7 @@ To compile the paper, put `sn-jnl.cls` and `sn-basic.bst` from the [Springer Nat
 
 | Folder | Contents |
 | --- | --- |
-| `manuscript/` | The paper and the Supplement, the seven figures, and in `source/` the text files and scripts that build and check them |
+| `manuscript/` | The paper and the Supplement, the seven figures, in `arxiv/` the same text as one document for arXiv, and in `source/` the text files and scripts that build and check them |
 | `data_and_code/` | Simulator, trained models, scores of all evaluations, analysis plans, and the scripts behind every table and figure |
 | `paper/` | Earlier writing package of December 2026, with figures of the original PPO models. The manuscript replaces it |
 | `supplement/` | Earlier supplementary displays and their source tables |
