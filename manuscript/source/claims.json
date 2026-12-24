@@ -143,7 +143,9 @@
   "After the original models": "`PAPERFIX/docs/PREREG_AMENDMENT_1.md`; `QRC_TESTER/qstudy/envs.py` reset(), line 131",
   "The interim models correct": "`PAPERFIX/docs/PREREG_AMENDMENT_1.md`; `QRC_TESTER/qstudy/envs.py` reset(), line 131",
   "The new models correct": "second plan, `PAPERFIX_SEEDS/ANALYSIS_PLAN.md`, section on what changed; `logs/seed_check_*.json`",
-  "The joint grid combines": "`QRC_TESTER/qstudy/stress.py` and `results_reference.py` (34 labels, 7 nominal)"
+  "The joint grid combines": "`QRC_TESTER/qstudy/stress.py` and `results_reference.py` (34 labels, 7 nominal)",
+  "The author used Claude (Anthropic)": "statement of the author, 24 December 2026",
+  "The author reviewed and revised all": "statement of the author, to be confirmed on reading the final text"
  },
  "4_results.md": {
   "In both sets of tests, every": "Table 3, checked by `check_text.py`; `supplement_tables.md` Table S8",

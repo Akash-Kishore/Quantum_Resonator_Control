@@ -32,9 +32,7 @@ PREAMBLE = r"""%% %(what)s
 \usepackage{placeins}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-%% Passages that the authors still have to complete. Remove the command and its uses before submission.
-\newcommand{\authortodo}[1]{\par\noindent\colorbox{yellow}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\medskip}
-%(extra)s
+%(todo)s%(extra)s
 \raggedbottom
 
 \begin{document}
@@ -86,6 +84,7 @@ def inline(text, main):
         kept.append(tex)
         return f"\x00{len(kept) - 1}\x01"
     text = re.sub(r"\$[^$]+\$", lambda m: keep(m[0]), text)
+    text = re.sub(r"<(https?://[^>\s]+)>", lambda m: keep(rf"\url{{{m[1]}}}"), text)
     text = re.sub(r"\[((?:@[a-z]+\d{4}[a-z]?(?:; )?)+)\]", lambda m: keep(r"\citep{" + m[1].replace("@", "").replace("; ", ",") + "}"), text)
     text = re.sub(r"(?<![\w.])@([a-z]+\d{4}[a-z]?)", lambda m: keep(rf"\citet{{{m[1]}}}"), text)
     text = re.sub(r"\]\{custom-style=[^}]*\}", "]", text)
@@ -226,17 +225,31 @@ def bibliography():
     (OUT / "references.bib").write_text(text, encoding="utf-8", newline="\n")
 
 
+TODO = r"""%% Passages that the author still has to complete. Remove the command and its uses before submission.
+\newcommand{\authortodo}[1]{\par\noindent\colorbox{yellow}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\medskip}
+"""
+
+
+def author_block(front):
+    """The author, affiliation, e-mail address and ORCID from the title page, in the commands of the class."""
+    name = re.search(r'Author Name"\}\n(.+?)\n:::', front)[1]
+    place, mail, orcid = re.findall(r'Author Details"\}\n(.+?)\n:::', front)
+    first, last = name.rsplit(" ", 1)
+    college, city, country = place.rsplit(", ", 2)
+    mail, orcid = mail.removeprefix("Corresponding author: "), orcid.removeprefix("ORCID: ")
+    return [rf"\author*[1]{{\fnm{{{first}}} \sur{{{last}}}}}\email{{{mail}}}", "",
+            rf"\affil*[1]{{\orgname{{{college}}}, \orgaddress{{\city{{{city}}}, \country{{{country}}}}}}}", "",
+            rf"\affil[]{{ORCID: \href{{https://orcid.org/{orcid}}}{{{orcid}}}}}", ""]
+
+
 def manuscript():
     front = (HERE / PAPER[0]).read_text(encoding="utf-8")
     title = re.search(r'Paper Title"\}\n(.+?)\n:::', front, re.S)[1]
-    note = re.search(r'Author Note"\}\n(.+?)\n:::', front, re.S)[1]
     abstract = front.split("Abstract\n:::")[1].split("**Keywords**")[0].strip()
     keywords = front.split("**Keywords**")[1].strip().replace(" · ", ", ")
-    text = PREAMBLE % {"what": "Manuscript", "extra": ""}
+    text = PREAMBLE % {"what": "Manuscript", "extra": "", "todo": TODO if any("Author Note" in (HERE / f).read_text(encoding="utf-8") for f in PAPER) else ""}
     text += "\n".join([rf"\title[Probe and controller effects in simulated qubit frequency tracking]{{{inline(title, True)}}}", "",
-                       "%% " + note.strip("[]"),
-                       r"\author*[1]{\fnm{[First name]} \sur{[Surname]}}\email{[corresponding author's e-mail]}", "",
-                       r"\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}", "",
+                       *author_block(front),
                        rf"\abstract{{{inline(abstract, True)}}}", "", rf"\keywords{{{inline(keywords, True)}}}", "", r"\maketitle", "", ""])
     text += body("\n\n".join((HERE / f).read_text(encoding="utf-8").strip() for f in PAPER[1:-1]), True) + "\n\n\\backmatter\n\n"
     back = (HERE / PAPER[-1]).read_text(encoding="utf-8")
@@ -256,9 +269,9 @@ def supplement():
     front = (HERE / PAPER[0]).read_text(encoding="utf-8")
     title = re.search(r'Paper Title"\}\n(.+?)\n:::', front, re.S)[1]
     extra = "\\renewcommand{\\thesection}{S\\arabic{section}}\n\\renewcommand{\\thetable}{S\\arabic{table}}\n"
-    out = PREAMBLE % {"what": "Supplementary information", "extra": extra}
-    out += "\n".join([rf"\title[{head}]{{{head}}}", "", rf"\subtitle{{{inline(title, False)}}}", "", r"\author*[1]{\fnm{[First name]} \sur{[Surname]}}\email{[corresponding author's e-mail]}", "",
-                      r"\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}", "", r"\maketitle", "", inline(intro, False), "", ""])
+    out = PREAMBLE % {"what": "Supplementary information", "extra": extra, "todo": ""}
+    out += "\n".join([rf"\title[{head}]{{{head}}}", "", rf"\subtitle{{{inline(title, False)}}}", "", *author_block(front),
+                      r"\maketitle", "", inline(intro, False), "", ""])
     (OUT / "Supplement.tex").write_text(out + body(rest, False) + "\n\n\\FloatBarrier\n\\bibliography{references}\n\n\\end{document}\n", encoding="ascii", newline="\n")
 
 

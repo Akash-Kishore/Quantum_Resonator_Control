@@ -277,6 +277,7 @@ def number_tokens(text):
 
 def check(name, say, rows=()):
     text = (HERE / name).read_text(encoding="utf-8")
+    text = re.sub(r'(?s)::: \{custom-style="Author (?:Name|Details)"\}.*?:::', "", text)      # name, address and ORCID hold no results
     body = "\n".join(line for line in text.splitlines() if not line.startswith(("|", "{{", ":::", "#")))
     missing = [x for x in say if x not in body]
     for x in missing:

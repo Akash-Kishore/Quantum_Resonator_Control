@@ -221,6 +221,8 @@ Written by `claims.py`. Paths are relative to `C:/Projects`.
 | The simulations used Python 3.10.19, NumPy 1.26.4 [@harris2020], PyTorch 2.1.2 [@paszke2019], Stable-Baselines3 2.2.1 [@raffin2021] and Gymnasium 0.29.1 [@towers2024]. | rebuilt from the scores or settings by `check_methods.py`; source opened: harris2020, paszke2019, raffin2021, towers2024 |
 | The intervals were computed with SciPy 1.11.4 [@virtanen2020]. | source opened: virtanen2020 |
 | Training one new model took 8 to 27 minutes on a laptop processor. | rebuilt from the scores or settings by `check_methods.py` |
+| The author used Claude (Anthropic) to write and check analysis code, search the literature, prepare the figures and draft the text of this article, and Codex (OpenAI) to clean up the project files and run audits. | statement of the author, 24 December 2026 |
+| The author reviewed and revised all of it and takes full responsibility for the content. | statement of the author, to be confirmed on reading the final text |
 
 ## 4_results.md
 
