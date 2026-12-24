@@ -135,6 +135,9 @@ def styles(root):
         style("paragraph", "TableNote", "Table Note", gap(80, 280), size(9)),
         style("paragraph", "PaperTitle", "Paper Title", gap(0, 240, 288), "<w:b/>" + size(17)),
         style("paragraph", "FrontHeading", "Front Heading", "<w:keepNext/>" + gap(300, 100), "<w:b/>" + size(12)),
+        style("paragraph", "AuthorName", "Author Name", gap(0, 60), size(12)),
+        style("paragraph", "AuthorDetails", "Author Details", gap(0, 40)),
+        style("paragraph", "AuthorEnd", "Author End", gap(0, 240)),
         style("paragraph", "AuthorNote", "Author Note", gap(0, 140, 336), '<w:highlight w:val="yellow"/>'),
         style("paragraph", "Bibliography", "Bibliography", gap(0, 100, 264) + '<w:ind w:left="360" w:hanging="360"/>'),
         style("paragraph", "Footer", "footer", gap(0, 0) + '<w:jc w:val="center"/>', size(9)),
@@ -205,6 +208,11 @@ def main():
         if len(sys.argv) > 1 and target not in sys.argv[1:]:
             continue
         text = fill_tables(fill_figures("\n\n".join((HERE / s).read_text(encoding="utf-8").strip() for s in sources)))
+        if target == "Supplement.docx":       # title, author and address from the title page of the paper
+            front = (HERE / PAPER[0]).read_text(encoding="utf-8").split('::: {custom-style="Front Heading"}')[0].strip()
+            front = "Author End".join(front.rsplit("Author Details", 1))
+            heading, rest = text.split("\n\n", 1)
+            text = f"{heading}\n\n{front}\n\n{rest}"
         text += "\n\n# References\n" if re.search(r"@[a-z]+\d{4}", text) else ""
         with tempfile.TemporaryDirectory() as folder:
             raw = Path(folder) / "raw.docx"

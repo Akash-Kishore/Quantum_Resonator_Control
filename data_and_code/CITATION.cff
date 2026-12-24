@@ -1,4 +1,3 @@
-# AUTHOR TO COMPLETE before the deposit: all authors, ORCID numbers, the DOI of the archive and the DOI of the paper.
 cff-version: 1.2.0
 message: "If you use this archive, please cite it and the paper it belongs to."
 type: dataset
@@ -6,10 +5,15 @@ title: "Data and code for: Separating probe and controller effects in simulated 
 authors:
   - family-names: "Kishore"
     given-names: "Akash"
+    affiliation: "Dayananda Sagar College of Engineering, Bengaluru, India"
+    orcid: "https://orcid.org/0009-0005-8128-5355"
 license:
   - CC-BY-4.0
   - MIT
-date-released: "2026-12-23"
+version: "1.0.0"
+date-released: "2026-12-24"
+doi: "10.5281/zenodo.25589074"
+repository-code: "https://github.com/Akash-Kishore/Quantum_Resonator_Control"
 keywords:
   - qubit frequency drift
   - feedback control
@@ -17,4 +21,3 @@ keywords:
   - proximal policy optimization
   - Bayesian estimation
   - quantum control
-# doi: AUTHOR TO COMPLETE

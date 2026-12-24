@@ -2,8 +2,20 @@
 Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control
 :::
 
-::: {custom-style="Author Note"}
-[Author to complete: names of all authors, affiliations with city and country, ORCID numbers, and the name and e-mail address of the corresponding author.]
+::: {custom-style="Author Name"}
+Akash Kishore
+:::
+
+::: {custom-style="Author Details"}
+Dayananda Sagar College of Engineering, Bengaluru, India
+:::
+
+::: {custom-style="Author Details"}
+Corresponding author: dsce.akashkishore@gmail.com
+:::
+
+::: {custom-style="Author Details"}
+ORCID: 0009-0005-8128-5355
 :::
 
 ::: {custom-style="Front Heading"}

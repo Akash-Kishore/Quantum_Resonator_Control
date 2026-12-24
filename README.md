@@ -2,13 +2,13 @@
 
 A simulation study of how to keep a drive on resonance with a qubit whose frequency drifts. It compares agents trained with proximal policy optimization (PPO), a Bayesian tracker and a PID controller, and it changes the measurement as well as the controller.
 
-**Paper:** *Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control*. It is a draft for submission. It has not been peer reviewed or published, and the author details and declarations still have to be completed.
+**Paper:** *Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control*. Author: Akash Kishore ([ORCID 0009-0005-8128-5355](https://orcid.org/0009-0005-8128-5355)), Dayananda Sagar College of Engineering, Bengaluru, India. It is a draft for submission and has not been peer reviewed or published.
 
 | Read | Format |
 | --- | --- |
 | Manuscript | [PDF](manuscript/Manuscript.pdf) · [Word](manuscript/Manuscript.docx) · [LaTeX](manuscript/latex/Manuscript.tex) |
 | Supplement | [PDF](manuscript/Supplement.pdf) · [Word](manuscript/Supplement.docx) · [LaTeX](manuscript/latex/Supplement.tex) |
-| Data and code | [data_and_code](data_and_code/README.md) |
+| Data and code | [data_and_code](data_and_code/README.md) · Zenodo, DOI [10.5281/zenodo.25589074](https://doi.org/10.5281/zenodo.25589074). The DOI is reserved and starts to work once the Zenodo record is published |
 
 ## Main results
 

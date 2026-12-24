@@ -11,18 +11,17 @@
 \usepackage{placeins}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-% Passages that the authors still have to complete. Remove the command and its uses before submission.
-\newcommand{\authortodo}[1]{\par\noindent\colorbox{yellow}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\medskip}
 
 \raggedbottom
 
 \begin{document}
 \title[Probe and controller effects in simulated qubit frequency tracking]{Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control}
 
-%% Author to complete: names of all authors, affiliations with city and country, ORCID numbers, and the name and e-mail address of the corresponding author.
-\author*[1]{\fnm{[First name]} \sur{[Surname]}}\email{[corresponding author's e-mail]}
+\author*[1]{\fnm{Akash} \sur{Kishore}}\email{dsce.akashkishore@gmail.com}
 
-\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}
+\affil*[1]{\orgname{Dayananda Sagar College of Engineering}, \orgaddress{\city{Bengaluru}, \country{India}}}
+
+\affil[]{ORCID: \href{https://orcid.org/0009-0005-8128-5355}{0009-0005-8128-5355}}
 
 \abstract{The frequency of a qubit drifts, and feedback can keep the drive on resonance. Reinforcement learning is one way to design this feedback, but its success also depends on what is measured. To separate the influence of the measurement from that of the controller, we compare, in simulation, agents trained with proximal policy optimization (PPO), a Bayesian tracker and a proportional--integral--derivative (PID) controller, all under the same drift and with the same number of shots. The measurement is either a single Rabi probe at the drive frequency or a two-point dither, which measures on both sides of it. The main outcome is the share of time steps with an error within $\pm$1~kHz. With ten newly trained models per probe, the dither raised this share for PPO by 24.5 percentage points (95\% interval 22.5 to 26.5) in 34 tests that change one factor at a time, and by 20.2 points (17.7 to 22.7) on a grid of 25 combinations of drift and readout error. For a given probe, PPO and the classical controllers differed by 2.5 to 7.8 points. PPO was behind both of them with the dither, and with the single probe its order relative to the tracker depended on the tests. In three further settings, measuring on one fixed side served the Bayesian tracker about as well as the dither once the readout error was calibrated. The pulses were ideal, so these results do not predict the performance of a real device.}
 
@@ -248,7 +247,7 @@ The departures from the first plan that affect the main text are the repeated an
 
 The simulations used Python 3.10.19, NumPy 1.26.4 \citep{harris2020}, PyTorch 2.1.2 \citep{paszke2019}, Stable-Baselines3 2.2.1 \citep{raffin2021} and Gymnasium 0.29.1 \citep{towers2024}. The intervals were computed with SciPy 1.11.4 \citep{virtanen2020}. Training one new model took 8 to 27 minutes on a laptop processor.
 
-\authortodo{[Author to complete and confirm. The journal requires this statement for any use beyond copy editing. Suggested wording: ``The authors used Claude (Anthropic) to write and check analysis code, search the literature, prepare the figures and draft the text of this article. The authors reviewed and revised all of it and take full responsibility for the content.'' Add any other AI tools used in the project.]}
+The author used Claude (Anthropic) to write and check analysis code, search the literature, prepare the figures and draft the text of this article, and Codex (OpenAI) to clean up the project files and run audits. The author reviewed and revised all of it and takes full responsibility for the content.
 
 \section{Results}\label{sec:4}
 
@@ -428,23 +427,20 @@ The Supplement lists the departures from the analysis plans, reports the compari
 
 \section*{Declarations}
 
-\paragraph{Acknowledgements}
-\authortodo{[Author to complete, or remove.]}
-
 \paragraph{Author contributions}
-\authortodo{[Author to complete: who designed the study, wrote the code, ran the simulations, analyzed the results and wrote the paper. All authors must have read and approved the final text.]}
+Akash Kishore is the only author and is responsible for the design of the study, the code, the simulations, the analysis and the text. Section~\ref{sec:3.8} describes the use of AI tools.
 
 \paragraph{Funding}
-\authortodo{[Author to complete. If there was none, the journal's usual wording is: ``No funding was received for conducting this study.'']}
+No funding was received for conducting this study.
 
 \paragraph{Data availability}
-\authortodo{[Author to complete once the data are deposited. The folder 2\_data\_and\_code of the publisher package holds everything named here. Suggested wording: ``The scores of all tests, the trained models, the analysis plans with their file hashes and the numbers behind the figures are available at (archive and DOI).'']}
+The scores of all tests, the trained models, the analysis plans with their file hashes and the numbers behind the figures are available on Zenodo at \url{https://doi.org/10.5281/zenodo.25589074}.
 
 \paragraph{Code availability}
-\authortodo{[Author to complete. Suggested wording: ``The simulator, the training and evaluation code and the scripts for all tables and figures are available in the same archive (DOI).'']}
+The simulator, the training and evaluation code and the scripts for all tables and figures are in the same archive and at \url{https://github.com/Akash-Kishore/Quantum_Resonator_Control}.
 
 \paragraph{Competing interests}
-\authortodo{[Author to confirm. If there are none, the usual wording is: ``The authors have no relevant financial or non-financial interests to disclose.'']}
+The author has no relevant financial or non-financial interests to disclose.
 
 \paragraph{Ethics approval, consent to participate and consent to publish}
 Not applicable. The study uses only computer simulations.

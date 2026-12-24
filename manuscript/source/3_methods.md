@@ -145,6 +145,4 @@ The departures from the first plan that affect the main text are the repeated an
 
 The simulations used Python 3.10.19, NumPy 1.26.4 [@harris2020], PyTorch 2.1.2 [@paszke2019], Stable-Baselines3 2.2.1 [@raffin2021] and Gymnasium 0.29.1 [@towers2024]. The intervals were computed with SciPy 1.11.4 [@virtanen2020]. Training one new model took 8 to 27 minutes on a laptop processor.
 
-::: {custom-style="Author Note"}
-[Author to complete and confirm. The journal requires this statement for any use beyond copy editing. Suggested wording: "The authors used Claude (Anthropic) to write and check analysis code, search the literature, prepare the figures and draft the text of this article. The authors reviewed and revised all of it and take full responsibility for the content." Add any other AI tools used in the project.]
-:::
+The author used Claude (Anthropic) to write and check analysis code, search the literature, prepare the figures and draft the text of this article, and Codex (OpenAI) to clean up the project files and run audits. The author reviewed and revised all of it and takes full responsibility for the content.
