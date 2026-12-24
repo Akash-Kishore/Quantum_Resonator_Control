@@ -41,9 +41,7 @@ This paper makes that comparison in simulation. The probe is either a single Rab
 
 The comparison covers 34 tests that change one factor at a time and a grid of 25 combinations of drift and readout error. We score each controller by its lock, the share of time steps with an error within $\pm$1~kHz. The dither raised the average lock of PPO by 24.5 percentage points on the first set of tests and by 20.2 on the second. The gap between PPO and a classical controller on the same probe was smaller, 2.5 to 7.8 points. With dither, PPO trailed both classical controllers on both sets, and with centered Rabi it led the tracker on the first set but not on the second.
 
-Our original PPO models turned out to have been trained on repeated and shared data. We therefore trained new models without this fault. The numbers above are theirs, and we report every set. We also tested the Bayesian tracker with a probe on one fixed side of the resonance, called the fixed flank. In the three settings tested, the advantage of the dither over this flank came from an uncalibrated readout.
-
-The dither itself is not new, and all results come from simulation. We make no claim about the performance of a real device or about a quantum advantage.
+Our original PPO models turned out to have been trained on repeated and shared data. We therefore trained new models without this fault. The numbers above are theirs, and we report every set. We also tested the Bayesian tracker with a probe on one fixed side of the resonance, called the fixed flank. In the three settings tested, the advantage of the dither over this flank came from an uncalibrated readout. The dither itself is not new, and all results come from simulation. We make no claim about the performance of a real device or about a quantum advantage.
 
 \section{Related work}\label{sec:2}
 
@@ -71,14 +69,14 @@ Results of reinforcement learning vary between training runs. Changing only the 
 
 \subsection{Tracking task}\label{sec:3.1}
 
-We simulate one qubit whose transition frequency drifts, and a controller that tries to keep the drive on resonance. All frequencies are offsets from a fixed nominal frequency. At step $t$ the qubit has the true offset $x_t$, the drive has the offset $u_t$, and the tracking error is
+The simulation has one qubit, whose transition frequency drifts, and one controller, which tries to keep the drive on resonance with it. We give all frequencies as offsets from a fixed nominal frequency. At step $t$ the true offset of the qubit is $x_t$, that of the drive is $u_t$, and the tracking error is
 
 \begin{equation}
 e_t = x_t - u_t\label{eq:1}
 \end{equation}
 
 \noindent
-Each step follows the same order (Fig.~\ref{fig:1}a). From the measurements made so far, the controller chooses an action $a_t$ between $-$1 and 1, which moves the drive by up to $\Delta_{\max} = 3$ kHz:
+Within a step the controller acts first (Fig.~\ref{fig:1}a). Based on the measurements made so far, it chooses an action $a_t$ between $-$1 and 1, and the drive moves by up to $\Delta_{\max} = 3$ kHz:
 
 \begin{equation}
 u_t = Q\left( u_{t-1} + \Delta_{\max} a_t \right)\label{eq:2}
@@ -109,7 +107,7 @@ P(\Delta) = \frac{\Omega^2}{\Omega^2 + \Delta^2} \sin^2\left( \frac{\pi}{2} \sqr
 \end{equation}
 
 \noindent
-Readout errors change this to $p = \varepsilon_{01} + (1 - \varepsilon_{01} - \varepsilon_{10}) P$, where $\varepsilon_{01}$ is the chance of reading 1 from state 0 and $\varepsilon_{10}$ the chance of reading 0 from state 1. Both are 2\% in the nominal condition. The counts are binomial draws with probability $p$.
+Because of readout errors, the measured probability is $p = \varepsilon_{01} + (1 - \varepsilon_{01} - \varepsilon_{10}) P$, with $\varepsilon_{01}$ the chance of reading 1 from state 0 and $\varepsilon_{10}$ that of reading 0 from state 1. Both are 2\% in the nominal condition, and the counts are binomial draws with this probability.
 
 \begin{figure}[!htbp]
 \centering
@@ -121,14 +119,14 @@ We compare three ways to spend the shots of one step (Fig.~\ref{fig:1}b). Center
 
 The third probe, the fixed flank, takes all 1,024 shots with the drive shifted by $+\delta$. It was tested only with the Bayesian tracker, in the follow-up described in Section~\ref{sec:3.6}.
 
-To compare the probes without a controller, we calculate the Fisher information about the error in one shot. It sets the lower bound on the uncertainty of any unbiased estimate \citep{degen2017}. For a readout of 0 or 1 it is
+The probes can also be compared without a controller, by the Fisher information that one shot carries about the error. This quantity sets the lower bound on the uncertainty of any unbiased estimate \citep{degen2017}, and for a readout of 0 or 1 it is
 
 \begin{equation}
 I(e) = \frac{1}{p\,(1 - p)} \left( \frac{\partial p}{\partial e} \right)^2\label{eq:6}
 \end{equation}
 
 \noindent
-For dither, $I$ is the average over its two sides. The result in Fig.~\ref{fig:1}d describes the measurement alone and does not show what a trained controller uses.
+For dither, $I$ is the average over its two sides. The values in Fig.~\ref{fig:1}d belong to the measurement alone, and they do not show what a trained controller uses.
 
 The measurement model is idealized. The pulse has no relaxation, dephasing or amplitude error, and at the nominal Rabi rate of 5~kHz it lasts 100~\textmu{}s, so real qubits would need coherence times well above that for the model to hold. The drift per step is fixed, which means that a test with more shots does not include the extra drift that a longer measurement would allow. We also match the number of shots rather than the measurement time. The pulses alone take 0.1 s per step at 1,024 shots, before any reset, readout or frequency switching.
 
@@ -195,7 +193,7 @@ r_t = 1 - \min\left( 1, \frac{\left| e_t \right|}{4\ \mathrm{kHz}} \right) - 0.0
 \end{equation}
 
 \noindent
-It uses the true error, which only a simulator can supply. The trained policy never observes that error, but a laboratory system would not have this training signal.
+Only a simulator can supply the true error that this reward uses. A laboratory system would not have this training signal, although the trained policy itself never observes the error.
 
 We used the PPO implementation in Stable-Baselines3 \citep{raffin2021}. The policy and the value function are separate networks, each with two hidden layers of 128 tanh units. Eight simulators run in parallel, and each update uses 256 steps from each of them, ten passes over the data and minibatches of 256. The learning rate is 3 $\times$ $10^{-4}$, the discount factor 0.99, the advantage parameter 0.95, the clipping range 0.2, the entropy coefficient 0, the value coefficient 0.5 and the gradient norm limit 0.5. Observations and rewards are scaled by running statistics.
 
@@ -346,7 +344,7 @@ On the joint grid, PPO gained from dither in all 25 conditions, by 1.5 to 52.9 p
 
 PPO with centered Rabi was ahead of the tracker in six of the 25 conditions, by 5.7 to 14.5 points (Fig.~\ref{fig:5}b). All six combine a drift step of 500~Hz or less with a readout error of 5\% or less. In the other 19 conditions it was behind, by up to 34.5 points. The two sets of tests cover this region very differently. In 29 of the 34 one-factor tests, the drift step and the readout error lie in the region where PPO leads, while only six of the 25 joint conditions do. This helps to explain why the order of the two controllers differs between the sets.
 
-With dither, PPO was behind the tracker in all 25 conditions, by 0.2 to 18.5 points (Fig.~\ref{fig:5}c). The gap was at most 0.4 points with the slowest drift and up to 10\% readout error, and it was widest at a drift step of 2~kHz and 20\% readout error. PPO was also behind the PID in all 25 conditions, by 0.2 to 13.7 points.
+With dither, PPO was behind both classical controllers in all 25 conditions, by 0.2 to 18.5 points for the tracker (Fig.~\ref{fig:5}c) and by 0.2 to 13.7 points for the PID. The gap to the tracker was at most 0.4 points with the slowest drift and up to 10\% readout error, and it was widest at a drift step of 2~kHz and 20\% readout error.
 
 \subsection{Other tolerances}\label{sec:4.5}
 
@@ -380,9 +378,7 @@ The tracker assumed 2\% readout error in that setting. When we gave it the true 
 
 \subsection{The probe}\label{sec:5.1}
 
-In this benchmark, replacing the centered probe with a dither changed the average lock more than replacing PPO with a classical controller on the same probe. The physics behind this is well known. Because the response to a centered pulse is symmetric about the resonance (Eq.~\ref{eq:5}), a small shift changes the signal only in proportion to its square, and the sign of the shift is lost. On the side of the line, the signal changes in proportion to the shift and keeps its sign \citep{degen2017}. Dither takes half of its shots on each side, as optical clocks have long done \citep{nicholson2015,ludlow2015}. Our comparison measures the size of this effect, and that of a change of controller, under the same simulated drift.
-
-For a laboratory that wants to hold a drifting qubit on resonance, the results suggest checking whether the measurement shows the direction of a small error before replacing the controller. We have not tested this on a device.
+In this benchmark, replacing the centered probe with a dither changed the average lock more than replacing PPO with a classical controller on the same probe. The physics behind this is well known. Because the response to a centered pulse is symmetric about the resonance (Eq.~\ref{eq:5}), a small shift changes the signal only in proportion to its square, and the sign of the shift is lost. On the side of the line, the signal changes in proportion to the shift and keeps its sign \citep{degen2017}. Dither takes half of its shots on each side, as optical clocks have long done \citep{nicholson2015,ludlow2015}. Our comparison measures the size of this effect, and that of a change of controller, under the same simulated drift. For a laboratory that wants to hold a drifting qubit on resonance, the results suggest checking whether the measurement shows the direction of a small error before replacing the controller. We have not tested this on a device.
 
 The direction can also be obtained from one side of the line. In clocks this would be enough in principle, but probing both sides makes the lock insensitive to slow changes in the probe intensity, the line width and the detection efficiency \citep{ludlow2015}. Our follow-up showed a similar pattern for the readout. When the readout error was the 2\% that the Bayesian tracker assumed, the flank and the dither were practically equal. When it was 20\%, the lock fell to 26.5\% with the flank but stayed at 91.8\% with dither. \citet{berritta2025} describe a related effect in simulations of a Bayesian frequency estimator: when errors of state preparation and measurement were left out of its model, some estimation errors became very large, and using the correct values made such cases rarer. A fixed flank with a calibrated readout may therefore be a workable alternative to dither, although we tested it only with the Bayesian tracker and in three settings.
 
@@ -418,7 +414,7 @@ The three sets of models were scored on the same test episodes, and the averages
 
 We compared probes and controllers for keeping a simulated qubit on resonance while its frequency drifts. Changing from a centered Rabi probe to a two-point dither raised the average lock of PPO within $\pm$1~kHz by 24.5 points in the one-factor tests and by 20.2 points on the joint grid. With dither, PPO remained behind a nominal Bayesian tracker and a configured PID, by 2.5 to 7.8 points. With centered Rabi, the order of PPO and the tracker differed between the two sets of tests. The values come from ten newly trained models per probe that share no training data, and they agree in direction with those of the original models. For the tracker, a fixed flank matched the dither as long as the readout error was known.
 
-These results hold for simulation only. The next step is to repeat the comparison on a device with equal measurement time. In simulation, PPO could also be trained with the fixed flank, and with a reward taken from the measurements instead of the true error.
+These results hold for simulation only, and the next step is to repeat the comparison on a device with equal measurement time. PPO could also be trained, still in simulation, with the fixed flank and with a reward taken from the measurements instead of the true error.
 
 \backmatter
 

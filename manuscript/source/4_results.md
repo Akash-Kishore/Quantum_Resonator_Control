@@ -78,7 +78,7 @@ On the joint grid, PPO gained from dither in all 25 conditions, by 1.5 to 52.9 p
 
 PPO with centered Rabi was ahead of the tracker in six of the 25 conditions, by 5.7 to 14.5 points (Fig. 5b). All six combine a drift step of 500 Hz or less with a readout error of 5% or less. In the other 19 conditions it was behind, by up to 34.5 points. The two sets of tests cover this region very differently. In 29 of the 34 one-factor tests, the drift step and the readout error lie in the region where PPO leads, while only six of the 25 joint conditions do. This helps to explain why the order of the two controllers differs between the sets.
 
-With dither, PPO was behind the tracker in all 25 conditions, by 0.2 to 18.5 points (Fig. 5c). The gap was at most 0.4 points with the slowest drift and up to 10% readout error, and it was widest at a drift step of 2 kHz and 20% readout error. PPO was also behind the PID in all 25 conditions, by 0.2 to 13.7 points.
+With dither, PPO was behind both classical controllers in all 25 conditions, by 0.2 to 18.5 points for the tracker (Fig. 5c) and by 0.2 to 13.7 points for the PID. The gap to the tracker was at most 0.4 points with the slowest drift and up to 10% readout error, and it was widest at a drift step of 2 kHz and 20% readout error.
 
 ## 4.5 Other tolerances
 

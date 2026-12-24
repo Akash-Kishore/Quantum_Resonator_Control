@@ -2,11 +2,11 @@
 
 ## 3.1 Tracking task
 
-We simulate one qubit whose transition frequency drifts, and a controller that tries to keep the drive on resonance. All frequencies are offsets from a fixed nominal frequency. At step $t$ the qubit has the true offset $x_t$, the drive has the offset $u_t$, and the tracking error is
+The simulation has one qubit, whose transition frequency drifts, and one controller, which tries to keep the drive on resonance with it. We give all frequencies as offsets from a fixed nominal frequency. At step $t$ the true offset of the qubit is $x_t$, that of the drive is $u_t$, and the tracking error is
 
 $$e_t = x_t - u_t$$ {#1}
 
-Each step follows the same order (Fig. 1a). From the measurements made so far, the controller chooses an action $a_t$ between −1 and 1, which moves the drive by up to $\Delta_{\max} = 3$ kHz:
+Within a step the controller acts first (Fig. 1a). Based on the measurements made so far, it chooses an action $a_t$ between −1 and 1, and the drive moves by up to $\Delta_{\max} = 3$ kHz:
 
 $$u_t = Q\left( u_{t-1} + \Delta_{\max} a_t \right)$$ {#2}
 
@@ -26,7 +26,7 @@ Every probe uses the same rectangular π pulse. For a drive detuned by $\Delta$ 
 
 $$P(\Delta) = \frac{\Omega^2}{\Omega^2 + \Delta^2} \sin^2\left( \frac{\pi}{2} \sqrt{1 + \frac{\Delta^2}{\Omega^2}} \right)$$ {#5}
 
-Readout errors change this to $p = \varepsilon_{01} + (1 - \varepsilon_{01} - \varepsilon_{10}) P$, where $\varepsilon_{01}$ is the chance of reading 1 from state 0 and $\varepsilon_{10}$ the chance of reading 0 from state 1. Both are 2% in the nominal condition. The counts are binomial draws with probability $p$.
+Because of readout errors, the measured probability is $p = \varepsilon_{01} + (1 - \varepsilon_{01} - \varepsilon_{10}) P$, with $\varepsilon_{01}$ the chance of reading 1 from state 0 and $\varepsilon_{10}$ that of reading 0 from state 1. Both are 2% in the nominal condition, and the counts are binomial draws with this probability.
 
 {{figure 1}}
 
@@ -34,11 +34,11 @@ We compare three ways to spend the shots of one step (Fig. 1b). Centered Rabi ta
 
 The third probe, the fixed flank, takes all 1,024 shots with the drive shifted by $+\delta$. It was tested only with the Bayesian tracker, in the follow-up described in Section 3.6.
 
-To compare the probes without a controller, we calculate the Fisher information about the error in one shot. It sets the lower bound on the uncertainty of any unbiased estimate [@degen2017]. For a readout of 0 or 1 it is
+The probes can also be compared without a controller, by the Fisher information that one shot carries about the error. This quantity sets the lower bound on the uncertainty of any unbiased estimate [@degen2017], and for a readout of 0 or 1 it is
 
 $$I(e) = \frac{1}{p\,(1 - p)} \left( \frac{\partial p}{\partial e} \right)^2$$ {#6}
 
-For dither, $I$ is the average over its two sides. The result in Fig. 1d describes the measurement alone and does not show what a trained controller uses.
+For dither, $I$ is the average over its two sides. The values in Fig. 1d belong to the measurement alone, and they do not show what a trained controller uses.
 
 The measurement model is idealized. The pulse has no relaxation, dephasing or amplitude error, and at the nominal Rabi rate of 5 kHz it lasts 100 µs, so real qubits would need coherence times well above that for the model to hold. The drift per step is fixed, which means that a test with more shots does not include the extra drift that a longer measurement would allow. We also match the number of shots rather than the measurement time. The pulses alone take 0.1 s per step at 1,024 shots, before any reset, readout or frequency switching.
 
@@ -96,7 +96,7 @@ The reward at each step is
 
 $$r_t = 1 - \min\left( 1, \frac{\left| e_t \right|}{4\ \mathrm{kHz}} \right) - 0.01 \left| a_t \right|$$ {#7}
 
-It uses the true error, which only a simulator can supply. The trained policy never observes that error, but a laboratory system would not have this training signal.
+Only a simulator can supply the true error that this reward uses. A laboratory system would not have this training signal, although the trained policy itself never observes the error.
 
 We used the PPO implementation in Stable-Baselines3 [@raffin2021]. The policy and the value function are separate networks, each with two hidden layers of 128 tanh units. Eight simulators run in parallel, and each update uses 256 steps from each of them, ten passes over the data and minibatches of 256. The learning rate is 3 × 10^−4^, the discount factor 0.99, the advantage parameter 0.95, the clipping range 0.2, the entropy coefficient 0, the value coefficient 0.5 and the gradient norm limit 0.5. Observations and rewards are scaled by running statistics.
 

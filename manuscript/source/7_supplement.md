@@ -4,7 +4,7 @@ As in the main text, all scores are the lock within ±1 kHz unless another toler
 
 # S1 Departures from the plans
 
-The first plan was fixed on 15 October 2026 and the second on 23 December 2026 (Section 3.7 of the main text). We departed from the first plan in eight ways:
+The two plans were fixed on 15 October 2026 and on 23 December 2026 (Section 3.7 of the main text). We departed from the first one in eight ways:
 
 1. Each training simulator replayed one episode, and models with neighboring seeds shared most of these episodes. This concerns every PPO model of the first plan, including the variants in Section S2.
 2. In the test with Ornstein–Uhlenbeck drift, the PID controller used gains tuned for that type of drift.
