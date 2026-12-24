@@ -1,0 +1,9 @@
+No.,Comparison,Difference,U,Cliff’s delta,p,p after Holm
+1,"Plain, dither − plain, Rabi","20.6 [18.5, 23.0]",100,1.00,1.1 × 10^−5,8.7 × 10^−5
+2,"Plain, Ramsey − plain, dither","−2.2 [−4.4, −0.1]",27,−0.46,0.089,0.27
+3,"Plain, dither − PID","−5.7 [−7.3, −4.2]",–,–,–,–
+4,"Plain, dither − nominal tracker","−4.1 [−5.7, −2.6]",–,–,–,–
+5,"Tracker inputs − plain, dither","−10.0 [−14.5, −5.9]",8,−0.84,7.3 × 10^−4,0.0044
+6,"Memory − plain, Rabi","−13.3 [−16.0, −10.7]",0,−1.00,1.1 × 10^−5,8.7 × 10^−5
+7,"Gradual randomization − plain, dither","−10.1 [−16.9, −4.2]",9,−0.82,0.0011,0.0053
+8,Gradual − immediate randomization,"13.9 [6.3, 22.3]",86,0.72,0.0052,0.021

@@ -2,3 +2,5 @@
 paper/** -text
 evidence/** -text
 supplement/** -text
+manuscript/** -text
+data_and_code/** -text

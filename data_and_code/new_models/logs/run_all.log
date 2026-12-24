@@ -1,0 +1,83 @@
+2026-12-23 06:26:03 START 20 models
+2026-12-23 06:26:03 TRAIN 1/20 dither 2010 attempt 1
+2026-12-23 06:36:58   exit 0 after 10.9 min
+2026-12-23 06:38:01   evaluation exit 0 after 1.1 min
+2026-12-23 06:38:01 TRAIN 2/20 rabi 2010 attempt 1
+2026-12-23 06:51:44   exit 0 after 13.7 min
+2026-12-23 06:52:45   evaluation exit 0 after 1.0 min
+2026-12-23 06:52:45 TRAIN 3/20 dither 2020 attempt 1
+2026-12-23 07:05:59   exit 0 after 13.2 min
+2026-12-23 07:07:07   evaluation exit 0 after 1.1 min
+2026-12-23 07:07:07 TRAIN 4/20 rabi 2020 attempt 1
+2026-12-23 07:33:48   exit 0 after 26.7 min
+2026-12-23 07:34:56   evaluation exit 0 after 1.1 min
+2026-12-23 07:34:56 waiting for free memory
+2026-12-23 07:35:56 TRAIN 5/20 dither 2030 attempt 1
+2026-12-23 08:03:05   exit 0 after 27.1 min
+2026-12-23 08:05:02   evaluation exit 0 after 1.9 min
+2026-12-23 08:05:02 TRAIN 6/20 rabi 2030 attempt 1
+2026-12-23 08:24:39   exit 0 after 19.6 min
+2026-12-23 08:26:06   evaluation exit 0 after 1.4 min
+2026-12-23 08:26:06 TRAIN 7/20 dither 2040 attempt 1
+2026-12-23 08:40:09   exit 0 after 14.0 min
+2026-12-23 08:41:18   evaluation exit 0 after 1.2 min
+2026-12-23 08:41:18 TRAIN 8/20 rabi 2040 attempt 1
+2026-12-23 08:53:29   exit 0 after 12.2 min
+2026-12-23 08:54:12   evaluation exit 0 after 0.7 min
+2026-12-23 08:54:12 TRAIN 9/20 dither 2050 attempt 1
+2026-12-23 09:09:17   exit 0 after 15.1 min
+2026-12-23 09:10:25   evaluation exit 0 after 1.1 min
+2026-12-23 09:10:25 TRAIN 10/20 rabi 2050 attempt 1
+2026-12-23 09:24:33   exit 0 after 14.1 min
+2026-12-23 09:25:25   evaluation exit 0 after 0.9 min
+2026-12-23 09:25:25 TRAIN 11/20 dither 2060 attempt 1
+2026-12-23 09:40:07   exit 0 after 14.7 min
+2026-12-23 09:41:13   evaluation exit 0 after 1.1 min
+2026-12-23 09:41:13 TRAIN 12/20 rabi 2060 attempt 1
+2026-12-23 09:55:22   exit 0 after 14.2 min
+2026-12-23 09:56:15   evaluation exit 0 after 0.9 min
+2026-12-23 09:56:15 TRAIN 13/20 dither 2070 attempt 1
+2026-12-23 10:07:53   exit 0 after 11.6 min
+2026-12-23 10:09:06   evaluation exit 0 after 1.2 min
+2026-12-23 10:09:06 TRAIN 14/20 rabi 2070 attempt 1
+2026-12-23 10:17:44   exit 0 after 8.6 min
+2026-12-23 10:18:17   evaluation exit 0 after 0.6 min
+2026-12-23 10:18:17 TRAIN 15/20 dither 2080 attempt 1
+2026-12-23 10:27:08   exit 0 after 8.8 min
+2026-12-23 10:27:51   evaluation exit 0 after 0.7 min
+2026-12-23 10:27:51 TRAIN 16/20 rabi 2080 attempt 1
+2026-12-23 10:36:31   exit 0 after 8.7 min
+2026-12-23 10:37:04   evaluation exit 0 after 0.6 min
+2026-12-23 10:37:04 TRAIN 17/20 dither 2090 attempt 1
+2026-12-23 10:45:53   exit 0 after 8.8 min
+2026-12-23 10:46:35   evaluation exit 0 after 0.7 min
+2026-12-23 10:46:35 TRAIN 18/20 rabi 2090 attempt 1
+2026-12-23 10:55:11   exit 0 after 8.6 min
+2026-12-23 10:55:44   evaluation exit 0 after 0.6 min
+2026-12-23 10:55:44 TRAIN 19/20 dither 2100 attempt 1
+2026-12-23 11:04:35   exit 0 after 8.8 min
+2026-12-23 11:05:16   evaluation exit 0 after 0.7 min
+2026-12-23 11:05:16 TRAIN 20/20 rabi 2100 attempt 1
+2026-12-23 11:13:51   exit 0 after 8.6 min
+2026-12-23 11:14:24   evaluation exit 0 after 0.6 min
+2026-12-23 11:15:07 EVAL earlier dither 101 exit 0
+2026-12-23 11:15:49 EVAL earlier dither 102 exit 0
+2026-12-23 11:16:30 EVAL earlier dither 103 exit 0
+2026-12-23 11:17:12 EVAL earlier dither 104 exit 0
+2026-12-23 11:17:53 EVAL earlier dither 105 exit 0
+2026-12-23 11:18:34 EVAL earlier dither 106 exit 0
+2026-12-23 11:19:16 EVAL earlier dither 107 exit 0
+2026-12-23 11:19:58 EVAL earlier dither 108 exit 0
+2026-12-23 11:20:41 EVAL earlier dither 109 exit 0
+2026-12-23 11:21:23 EVAL earlier dither 110 exit 0
+2026-12-23 11:21:56 EVAL earlier rabi 101 exit 0
+2026-12-23 11:22:29 EVAL earlier rabi 102 exit 0
+2026-12-23 11:23:01 EVAL earlier rabi 103 exit 0
+2026-12-23 11:23:33 EVAL earlier rabi 104 exit 0
+2026-12-23 11:24:06 EVAL earlier rabi 105 exit 0
+2026-12-23 11:24:38 EVAL earlier rabi 106 exit 0
+2026-12-23 11:25:11 EVAL earlier rabi 107 exit 0
+2026-12-23 11:25:44 EVAL earlier rabi 108 exit 0
+2026-12-23 11:26:17 EVAL earlier rabi 109 exit 0
+2026-12-23 11:26:51 EVAL earlier rabi 110 exit 0
+2026-12-23 11:27:29 ALL DONE, analysis exit 0

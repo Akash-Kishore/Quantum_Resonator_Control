@@ -1,0 +1,126 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Agarwal et~al.(2021)Agarwal, Schwarzer, Castro, Courville, and Bellemare}]{agarwal2021}
+Agarwal R, Schwarzer M, Castro PS, et~al (2021) {Deep reinforcement learning at the edge of the statistical precipice}. Adv Neural Inf Process Syst 34:29304--29320. \urlprefix\url{https://papers.nips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html}
+
+\bibitem[{Baum et~al.(2021)Baum, Amico, Howell, Hush, Liuzzi, Mundada, Merkh, Carvalho, and Biercuk}]{baum2021}
+Baum Y, Amico M, Howell S, et~al (2021) {Experimental deep reinforcement learning for error-robust gate-set design on a superconducting quantum computer}. PRX Quantum 2:040324. \doi{10.1103/PRXQuantum.2.040324}
+
+\bibitem[{Belliardo et~al.(2024)Belliardo, Zoratti, Marquardt, and Giovannetti}]{belliardo2024}
+Belliardo F, Zoratti F, Marquardt F, et~al (2024) {Model-aware reinforcement learning for high-performance Bayesian experimental design in quantum metrology}. Quantum 8:1555. \doi{10.22331/q-2024-12-10-1555}
+
+\bibitem[{Berritta et~al.(2024{\natexlab{a}})Berritta, Krzywda, Benestad, van~der Heijden, Fedele, Fallahi, Gardner, Manfra, van Nieuwenburg, Danon, Chatterjee, and Kuemmeth}]{berritta2024b}
+Berritta F, Krzywda JA, Benestad J, et~al (2024{\natexlab{a}}) {Physics-informed tracking of qubit fluctuations}. Phys Rev Appl 22:014033. \doi{10.1103/PhysRevApplied.22.014033}
+
+\bibitem[{Berritta et~al.(2024{\natexlab{b}})Berritta, Rasmussen, Krzywda, van~der Heijden, Fedele, Fallahi, Gardner, Manfra, van Nieuwenburg, Danon, Chatterjee, and Kuemmeth}]{berritta2024a}
+Berritta F, Rasmussen T, Krzywda JA, et~al (2024{\natexlab{b}}) {Real-time two-axis control of a spin qubit}. Nat Commun 15:1676. \doi{10.1038/s41467-024-45857-0}
+
+\bibitem[{Berritta et~al.(2025)Berritta, Benestad, Pahl, Mathews, Krzywda, Assouly, Sung, Kim, Niedzielski, Serniak, Schwartz, Yoder, Chatterjee, Grover, Danon, Oliver, and Kuemmeth}]{berritta2025}
+Berritta F, Benestad J, Pahl L, et~al (2025) {Efficient qubit calibration by binary-search Hamiltonian tracking}. PRX Quantum 6:030335. \doi{10.1103/77qg-p68k}
+
+\bibitem[{Berritta et~al.(2026{\natexlab{a}})Berritta, Benestad, Krzywda, Krause, Marciniak, Kr{\o}jer, Warren, Hogedal, Nylander, Ahmad, Osman, Bizn{\'a}rov{\'a}, Rommel, Roudsari, Bylander, Tancredi, Danon, Hastrup, Kuemmeth, and Kjaergaard}]{berritta2026a}
+Berritta F, Benestad J, Krzywda JA, et~al (2026{\natexlab{a}}) {Real-time adaptive tracking of fluctuating relaxation rates in superconducting qubits}. Phys Rev X 16:011025. \doi{10.1103/gk1b-stl3}
+
+\bibitem[{Berritta et~al.(2026{\natexlab{b}})Berritta, Krzywda, Dvir, Buttles, Eilhart, Danon, and Kuemmeth}]{berritta2026b}
+Berritta F, Krzywda JA, Dvir T, et~al (2026{\natexlab{b}}) {Operating a bistable qubit}. Appl Phys Rev 13:041412. \doi{10.1063/5.0340790}
+
+\bibitem[{Borah et~al.(2021)Borah, Sarma, Kewming, Milburn, and Twamley}]{borah2021}
+Borah S, Sarma B, Kewming M, et~al (2021) {Measurement-based feedback quantum control with deep reinforcement learning for a double-well nonlinear potential}. Phys Rev Lett 127:190403. \doi{10.1103/PhysRevLett.127.190403}
+
+\bibitem[{Burnett et~al.(2019)Burnett, Bengtsson, Scigliuzzo, Niepce, Kudra, Delsing, and Bylander}]{burnett2019}
+Burnett JJ, Bengtsson A, Scigliuzzo M, et~al (2019) {Decoherence benchmarking of superconducting qubits}. npj Quantum Inf 5:54. \doi{10.1038/s41534-019-0168-5}
+
+\bibitem[{Degen et~al.(2017)Degen, Reinhard, and Cappellaro}]{degen2017}
+Degen C, Reinhard F, Cappellaro P (2017) {Quantum sensing}. Rev Mod Phys 89:035002. \doi{10.1103/RevModPhys.89.035002}
+
+\bibitem[{Delacre et~al.(2017)Delacre, Lakens, and Leys}]{delacre2017}
+Delacre M, Lakens D, Leys C (2017) {Why psychologists should by default use Welch's t-test instead of Student's t-test}. Int Rev Soc Psychol 30:92--101. \doi{10.5334/irsp.82}
+
+\bibitem[{Efron(1979)}]{efron1979}
+Efron B (1979) {Bootstrap methods: another look at the jackknife}. Ann Stat 7:1--26. \doi{10.1214/aos/1176344552}
+
+\bibitem[{Fazzari et~al.(2024)Fazzari, Loughlin, and Stoughton}]{fazzari2024}
+Fazzari E, Loughlin HA, Stoughton C (2024) {Controlling optical-cavity locking using reinforcement learning}. Mach Learn Sci Technol 5:035027. \doi{10.1088/2632-2153/ad638f}
+
+\bibitem[{Fiderer et~al.(2021)Fiderer, Schuff, and Braun}]{fiderer2021}
+Fiderer LJ, Schuff J, Braun D (2021) {Neural-network heuristics for adaptive Bayesian quantum estimation}. PRX Quantum 2:020303. \doi{10.1103/PRXQuantum.2.020303}
+
+\bibitem[{Harris et~al.(2020)Harris, Millman, van~der Walt, Gommers, Virtanen, Cournapeau, Wieser, Taylor, Berg, Smith, Kern, Picus, Hoyer, van Kerkwijk, Brett, Haldane, del R{\'{\i}}o, Wiebe, Peterson, G{\'e}rard-Marchant, Sheppard, Reddy, Weckesser, Abbasi, Gohlke, and Oliphant}]{harris2020}
+Harris CR, Millman KJ, van~der Walt SJ, et~al (2020) {Array programming with NumPy}. Nature 585:357--362. \doi{10.1038/s41586-020-2649-2}
+
+\bibitem[{Henderson et~al.(2018)Henderson, Islam, Bachman, Pineau, Precup, and Meger}]{henderson2018}
+Henderson P, Islam R, Bachman P, et~al (2018) {Deep reinforcement learning that matters}. Proc AAAI Conf Artif Intell 32. \doi{10.1609/aaai.v32i1.11694}
+
+\bibitem[{Krenn et~al.(2023)Krenn, Landgraf, Foesel, and Marquardt}]{krenn2023}
+Krenn M, Landgraf J, Foesel T, et~al (2023) {Artificial intelligence and machine learning for quantum technologies}. Phys Rev A 107:010101. \doi{10.1103/PhysRevA.107.010101}
+
+\bibitem[{Lindvall et~al.(2023)Lindvall, Wallin, Hanhij{\"a}rvi, and Fordell}]{lindvall2023}
+Lindvall T, Wallin A, Hanhij{\"a}rvi K, et~al (2023) {Noise-induced servo errors in optical clocks utilizing Rabi interrogation}. Metrologia 60:045008. \doi{10.1088/1681-7575/acdfd4}
+
+\bibitem[{Ludlow et~al.(2015)Ludlow, Boyd, Ye, Peik, and Schmidt}]{ludlow2015}
+Ludlow AD, Boyd MM, Ye J, et~al (2015) {Optical atomic clocks}. Rev Mod Phys 87:637--701. \doi{10.1103/revmodphys.87.637}
+
+\bibitem[{Magann et~al.(2025)Magann, Miller, Blume-Kohout, Maunz, and Young}]{magann2025}
+Magann AB, Miller NE, Blume-Kohout R, et~al (2025) {Fast-feedback protocols for calibration and drift control in quantum computers}. arXiv preprint 2512.07815, \doi{10.48550/arXiv.2512.07815}
+
+\bibitem[{Mania et~al.(2018)Mania, Guy, and Recht}]{mania2018}
+Mania H, Guy A, Recht B (2018) {Simple random search of static linear policies is competitive for reinforcement learning}. Adv Neural Inf Process Syst 31. \urlprefix\url{https://papers.nips.cc/paper_files/paper/2018/hash/7634ea65a4e6d9041cfd3f7de18e334a-Abstract.html}
+
+\bibitem[{Marceaux et~al.(2026)Marceaux, Hashim, Fruitwala, Rudinger, Whaley, and Young}]{marceaux2026}
+Marceaux J, Hashim A, Fruitwala N, et~al (2026) {Optimal regulation of quantum gate fidelity with linear-quadratic-Gaussian control}. arXiv preprint 2612.15901, \doi{10.48550/arXiv.2612.15901}
+
+\bibitem[{Nicholson et~al.(2015)Nicholson, Campbell, Hutson, Marti, Bloom, McNally, Zhang, Barrett, Safronova, Strouse, Tew, and Ye}]{nicholson2015}
+Nicholson T, Campbell S, Hutson R, et~al (2015) {Systematic evaluation of an atomic clock at 2 $\times$ $10^{-18}$ total uncertainty}. Nat Commun 6:6896. \doi{10.1038/ncomms7896}
+
+\bibitem[{Oren et~al.(2026)Oren, Dyer, Holker, Paz-Silva, and Yang}]{oren2026}
+Oren I, Dyer LI, Holker C, et~al (2026) {Approaching the fundamental limit of single-shot qubit frequency tracking with an adiabatic tangentially-modulated pulse}. arXiv preprint 2608.06636, \doi{10.48550/arXiv.2608.06636}
+
+\bibitem[{Paladino et~al.(2014)Paladino, Galperin, Falci, and Altshuler}]{paladino2014}
+Paladino E, Galperin Y, Falci G, et~al (2014) {1/f noise: implications for solid-state quantum information}. Rev Mod Phys 86:361--418. \doi{10.1103/RevModPhys.86.361}
+
+\bibitem[{Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan, Killeen, Lin, Gimelshein, Antiga, Desmaison, Kopf, Yang, DeVito, Raison, Tejani, Chilamkurthy, Steiner, Fang, Bai, and Chintala}]{paszke2019}
+Paszke A, Gross S, Massa F, et~al (2019) {PyTorch: an imperative style, high-performance deep learning library}. Adv Neural Inf Process Syst 32. \urlprefix\url{https://papers.nips.cc/paper_files/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html}
+
+\bibitem[{Proctor et~al.(2020)Proctor, Revelle, Nielsen, Rudinger, Lobser, Maunz, Blume-Kohout, and Young}]{proctor2020}
+Proctor T, Revelle M, Nielsen E, et~al (2020) {Detecting and tracking drift in quantum information processors}. Nat Commun 11:5396. \doi{10.1038/s41467-020-19074-4}
+
+\bibitem[{Raffin et~al.(2021)Raffin, Hill, Gleave, Kanervisto, Ernestus, and Dormann}]{raffin2021}
+Raffin A, Hill A, Gleave A, et~al (2021) {Stable-Baselines3: reliable reinforcement learning implementations}. J Mach Learn Res 22(268):1--8. \urlprefix\url{https://jmlr.org/papers/v22/20-1364.html}
+
+\bibitem[{Reuer et~al.(2023)Reuer, Landgraf, F{\"o}sel, O'Sullivan, Beltr{\'a}n, Akin, Norris, Remm, Kerschbaum, Besse, Marquardt, Wallraff, and Eichler}]{reuer2023}
+Reuer K, Landgraf J, F{\"o}sel T, et~al (2023) {Realizing a deep reinforcement learning agent for real-time quantum feedback}. Nat Commun 14:7138. \doi{10.1038/s41467-023-42901-3}
+
+\bibitem[{Schl{\"o}r et~al.(2019)Schl{\"o}r, Lisenfeld, M{\"u}ller, Bilmes, Schneider, Pappas, Ustinov, and Weides}]{schlor2019}
+Schl{\"o}r S, Lisenfeld J, M{\"u}ller C, et~al (2019) {Correlating decoherence in transmon qubits: low frequency noise by single fluctuators}. Phys Rev Lett 123:190502. \doi{10.1103/PhysRevLett.123.190502}
+
+\bibitem[{Schulman et~al.(2017)Schulman, Wolski, Dhariwal, Radford, and Klimov}]{schulman2017}
+Schulman J, Wolski F, Dhariwal P, et~al (2017) {Proximal policy optimization algorithms}. arXiv preprint 1707.06347, \doi{10.48550/arXiv.1707.06347}
+
+\bibitem[{Shulman et~al.(2014)Shulman, Harvey, Nichol, Bartlett, Doherty, Umansky, and Yacoby}]{shulman2014}
+Shulman M, Harvey S, Nichol J, et~al (2014) {Suppressing qubit dephasing using real-time Hamiltonian estimation}. Nat Commun 5:5156. \doi{10.1038/ncomms6156}
+
+\bibitem[{Sivak et~al.(2022)Sivak, Eickbusch, Liu, Royer, Tsioutsios, and Devoret}]{sivak2022}
+Sivak V, Eickbusch A, Liu H, et~al (2022) {Model-free quantum control with reinforcement learning}. Phys Rev X 12:011059. \doi{10.1103/PhysRevX.12.011059}
+
+\bibitem[{Sivak et~al.(2026)Sivak, Morvan, Broughton, Corti{\~n}as, Bausch, Senior, Neeley, Eickbusch, Shutty, Beni, Spencer, Heras, Edlich, Abanin, Abbas, Acharya, Aigeldinger, Alcaraz, Alcaraz, Andersen, Ansmann, Arute, Arya, Askew, Astrakhantsev, Atalaya, Ballard, Bardin, Bates, Bengtsson, Karimi, Bilmes, Bilodeau, Borjans, Bourassa, Bovaird, Bowers, Brill, Brooks, Browne, Buchea, Buckley, Burger, Burkett, Bushnell, Busnaina, Cabrera, Campero, Chang, Chen, Chiaro, Chih, Cleland, Cochrane, Cockrell, Cogan, Collins, Conner, Cook, Courtney, Crook, Curtin, Damyanov, Das, Debroy, Demura, Donohoe, Drozdov, Dunsworth, Ehimhen, Elbag, Ella, Elzouka, Enriquez, Erickson, Ferreira, Flores, Burgos, Forati, Ford, Fowler, Foxen, Fukami, Fung, Fuste, Ganjam, Garcia, Garrick, Gasca, Gehring, Geiger, Genois, Giang, Gilboa, Goeders, Gonzales, Gosula, de~Graaf, Dau, Graumann, Grebel, Greene, Gross, Guerrero, Le~Guevel, Ha, Habegger, Hadick, Hadjikhani, Hamilton, Harrigan, Harrington, Hartshorn, Heslin, Heu, Higgott, Hiltermann, Huang, Hucka, Hudspeth, Huff, Huggins, Jeffrey, Jevons, Jiang, Jin, Joshi, Juhas, Kabel, Kafri, Kang, Kang, Karamlou, Kaufman, Kechedzhi, Khattar, Khezri, Kim, Knaut, Kobrin, Kostritsa, Kreikebaum, Kudo, Kueffler, Kumar, Kurilovich, Kutsko, Lacroix, Landhuis, Lange-Dei, Langley, Laptev, Lau, Ledford, Lee, Lee, Lester, Leung, Li, Li, Li, Lill, Livingston, Lloyd, Locharla, De~Lorenzo, Lundahl, Lunt, Madhuk, Maiti, Maloney, Mandr{\'a}, Martin, Martin, Mascot, Das, Maslov, Mathews, Maxfield, McClean, McEwen, Meeks, Miao, Minev, Molavi, Molina, Montazeri, Neill, Newman, Nguyen, Nguyen, Ni, Niu, Oas, Orosco, Ottosson, Pagano, Di~Paolo, Peek, Peterson, Pizzuto, Portoles, Potter, Pritchard, Qian, Quintana, Ranadive, Reagor, Resnick, Rhodes, Riley, Roberts, Rodriguez, Ropes, De~Rose, Rosenberg, Rosenfeld, Rosenstock, Rossi, Roushan, Rower, Salazar, Sankaragomathi, Sarihan, Satzinger, Schaefer, Schroeder, Schurkus, Shahingohar, Shearn, Shorter, Shvarts, Small, Smith, Sobel, Spells, Springer, Sterling, Suchard, Szasz, Sztein, Taylor, Thiruraman, Thor, Timucin, Tomita, Torres, Torunbalci, Tran, Vaishnav, Vargas, Vdovichev, Vidal, Heidweiller, Voorhees, Waltman, Waltz, Wang, Ware, Watson, Wei, Weidel, White, Wong, Woo, Wood, Woodson, Xing, Yao, Yeh, Ying, Yoo, Yosri, Young, Young, Zalcman, Zhang, Zhang, Zhu, Zobrist, Zou, Babbush, Bacon, Boixo, Chen, Chen, Devoret, Hansen, Hilton, Jones, Kelly, Korotkov, Lucero, Megrant, Neven, Oliver, Ramachandran, Smelyanskiy, and Klimov}]{sivak2026}
+Sivak V, Morvan A, Broughton M, et~al (2026) {Reinforcement learning control of quantum error correction}. Nature 655:879--884. \doi{10.1038/s41586-026-10759-2}
+
+\bibitem[{Tobin et~al.(2017)Tobin, Fong, Ray, Schneider, Zaremba, and Abbeel}]{tobin2017}
+Tobin J, Fong R, Ray A, et~al (2017) {Domain randomization for transferring deep neural networks from simulation to the real world}. In: 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems, pp 23--30, \doi{10.1109/IROS.2017.8202133}
+
+\bibitem[{Towers et~al.(2024)Towers, Kwiatkowski, Terry, Balis, De~Cola, Deleu, Goul{\~a}o, Kallinteris, Krimmel, KG, Perez-Vicente, Pierr{\'e}, Schulhoff, Tai, Tan, and Younis}]{towers2024}
+Towers M, Kwiatkowski A, Terry J, et~al (2024) {Gymnasium: a standard interface for reinforcement learning environments}. arXiv preprint 2407.17032, \doi{10.48550/arXiv.2407.17032}
+
+\bibitem[{Veps{\"a}l{\"a}inen et~al.(2022)Veps{\"a}l{\"a}inen, Winik, Karamlou, Braum{\"u}ller, Di~Paolo, Sung, Kannan, Kjaergaard, Kim, Melville, Niedzielski, Yoder, Gustavsson, and Oliver}]{vepsalainen2022}
+Veps{\"a}l{\"a}inen A, Winik R, Karamlou AH, et~al (2022) {Improving qubit coherence using closed-loop feedback}. Nat Commun 13:1932. \doi{10.1038/s41467-022-29287-4}
+
+\bibitem[{Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, Haberland, Reddy, Cournapeau, Burovski, Peterson, Weckesser, Bright, van~der Walt, Brett, Wilson, Millman, Mayorov, Nelson, Jones, Kern, Larson, Carey, Polat, Feng, Moore, VanderPlas, Laxalde, Perktold, Cimrman, Henriksen, Quintero, Harris, Archibald, Ribeiro, Pedregosa, van Mulbregt, Vijaykumar, Bardelli, Rothberg, Hilboll, Kloeckner, Scopatz, Lee, Rokem, Woods, Fulton, Masson, H{\"a}ggstr{\"o}m, Fitzgerald, Nicholson, Hagen, Pasechnik, Olivetti, Martin, Wieser, Silva, Lenders, Wilhelm, Young, Price, Ingold, Allen, Lee, Audren, Probst, Dietrich, Silterra, Webber, Slavi{\v{c}}, Nothman, Buchner, Kulick, Sch{\"o}nberger, de~Miranda~Cardoso, Reimer, Harrington, Rodr{\'{\i}}guez, Nunez-Iglesias, Kuczynski, Tritz, Thoma, Newville, K{\"u}mmerer, Bolingbroke, Tartre, Pak, Smith, Nowaczyk, Shebanov, Pavlyk, Brodtkorb, Lee, McGibbon, Feldbauer, Lewis, Tygier, Sievert, Vigna, Peterson, More, Pudlik, Oshima, Pingel, Robitaille, Spura, Jones, Cera, Leslie, Zito, Krauss, Upadhyay, Halchenko, and V{\'a}zquez-Baeza}]{virtanen2020}
+Virtanen P, Gommers R, Oliphant TE, et~al (2020) {SciPy 1.0: fundamental algorithms for scientific computing in Python}. Nat Methods 17:261--272. \doi{10.1038/s41592-019-0686-2}
+
+\end{thebibliography}

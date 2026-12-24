@@ -1,0 +1,44 @@
+[14:38:18] TRAIN start config=C:\Projects\PAPERFIX\data_new\D\dither_advancing_config.json seed=102 out=C:\Projects\PAPERFIX\data_new\D\runs\rl__dither__plain\seed_102 cfg_hash=156096cee17b7dca algo=ppo init_from=None
+[14:38:54] PROGRESS steps=88072 fps=2920 RSS_MB=410
+[14:38:59] VAL steps=100000 score=0.4270 best=0.4270 cells=['0.408', '0.474', '0.418', '0.408'] (1.4s)
+[14:39:24] PROGRESS steps=176632 fps=2952 RSS_MB=411
+[14:39:33] VAL steps=200000 score=0.3952 best=0.4270 cells=['0.379', '0.440', '0.382', '0.379'] (1.3s)
+[14:39:54] PROGRESS steps=264200 fps=2912 RSS_MB=411
+[14:40:07] VAL steps=300000 score=0.3980 best=0.4270 cells=['0.364', '0.484', '0.380', '0.364'] (1.4s)
+[14:40:24] PROGRESS steps=354312 fps=2988 RSS_MB=411
+[14:40:40] VAL steps=400000 score=0.4659 best=0.4659 cells=['0.454', '0.504', '0.452', '0.454'] (1.4s)
+[14:40:54] PROGRESS steps=443848 fps=2984 RSS_MB=411
+[14:41:15] VAL steps=500000 score=0.4699 best=0.4699 cells=['0.463', '0.504', '0.449', '0.463'] (2.0s)
+[14:41:24] PROGRESS steps=528392 fps=2808 RSS_MB=411
+[14:41:48] VAL steps=600000 score=0.4601 best=0.4699 cells=['0.481', '0.409', '0.469', '0.481'] (1.4s)
+[14:41:54] PROGRESS steps=617032 fps=2955 RSS_MB=411
+[14:42:23] VAL steps=700000 score=0.5066 best=0.5066 cells=['0.514', '0.495', '0.504', '0.514'] (1.3s)
+[14:42:25] PROGRESS steps=704520 fps=2903 RSS_MB=411
+[14:42:55] PROGRESS steps=797312 fps=3093 RSS_MB=411
+[14:42:57] VAL steps=800000 score=0.4526 best=0.5066 cells=['0.430', '0.502', '0.448', '0.430'] (1.4s)
+[14:43:25] PROGRESS steps=888840 fps=3025 RSS_MB=411
+[14:43:30] VAL steps=900000 score=0.4659 best=0.5066 cells=['0.467', '0.476', '0.453', '0.467'] (1.3s)
+[14:43:55] PROGRESS steps=978952 fps=2991 RSS_MB=411
+[14:44:03] VAL steps=1000000 score=0.4827 best=0.5066 cells=['0.481', '0.496', '0.473', '0.481'] (1.4s)
+[14:44:25] PROGRESS steps=1060872 fps=2706 RSS_MB=274
+[14:44:39] VAL steps=1100000 score=0.5269 best=0.5269 cells=['0.536', '0.521', '0.515', '0.536'] (1.3s)
+[14:44:55] PROGRESS steps=1148936 fps=2934 RSS_MB=169
+[14:45:13] VAL steps=1200000 score=0.4908 best=0.5269 cells=['0.486', '0.509', '0.481', '0.486'] (1.4s)
+[14:45:25] PROGRESS steps=1239048 fps=2986 RSS_MB=169
+[14:45:46] VAL steps=1300000 score=0.4884 best=0.5269 cells=['0.500', '0.472', '0.481', '0.500'] (1.3s)
+[14:45:55] PROGRESS steps=1327152 fps=2937 RSS_MB=169
+[14:46:20] VAL steps=1400000 score=0.4636 best=0.5269 cells=['0.460', '0.466', '0.468', '0.460'] (1.6s)
+[14:46:25] PROGRESS steps=1413968 fps=2894 RSS_MB=169
+[14:46:54] VAL steps=1500000 score=0.4443 best=0.5269 cells=['0.440', '0.467', '0.430', '0.440'] (1.3s)
+[14:46:55] PROGRESS steps=1503704 fps=2991 RSS_MB=166
+[14:47:25] PROGRESS steps=1597808 fps=3137 RSS_MB=166
+[14:47:27] VAL steps=1600000 score=0.4318 best=0.5269 cells=['0.443', '0.402', '0.438', '0.443'] (1.3s)
+[14:47:56] PROGRESS steps=1687560 fps=2981 RSS_MB=166
+[14:48:01] VAL steps=1700000 score=0.4424 best=0.5269 cells=['0.445', '0.444', '0.436', '0.445'] (1.4s)
+[14:48:26] PROGRESS steps=1775624 fps=2928 RSS_MB=166
+[14:48:35] VAL steps=1800000 score=0.4248 best=0.5269 cells=['0.415', '0.457', '0.412', '0.415'] (1.4s)
+[14:48:56] PROGRESS steps=1866064 fps=3014 RSS_MB=167
+[14:49:08] VAL steps=1900000 score=0.3894 best=0.5269 cells=['0.377', '0.421', '0.383', '0.377'] (1.3s)
+[14:49:26] PROGRESS steps=1950872 fps=2827 RSS_MB=167
+[14:49:44] VAL steps=2000000 score=0.4919 best=0.5269 cells=['0.507', '0.482', '0.472', '0.507'] (1.4s)
+[14:49:44] TRAIN DONE best_val=0.5269 wall=680s RSS_MB=167

@@ -1,0 +1,3750 @@
+[
+ {
+  "id": "agarwal2021",
+  "type": "article-journal",
+  "title": "Deep reinforcement learning at the edge of the statistical precipice",
+  "author": [
+   {
+    "family": "Agarwal",
+    "given": "Rishabh"
+   },
+   {
+    "family": "Schwarzer",
+    "given": "Max"
+   },
+   {
+    "family": "Castro",
+    "given": "Pablo Samuel"
+   },
+   {
+    "family": "Courville",
+    "given": "Aaron C."
+   },
+   {
+    "family": "Bellemare",
+    "given": "Marc G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "volume": "34",
+  "page": "29304-29320",
+  "URL": "https://papers.nips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html",
+  "container-title": "Adv Neural Inf Process Syst"
+ },
+ {
+  "id": "baum2021",
+  "type": "article-journal",
+  "title": "Experimental deep reinforcement learning for error-robust gate-set design on a superconducting quantum computer",
+  "author": [
+   {
+    "family": "Baum",
+    "given": "Yuval"
+   },
+   {
+    "family": "Amico",
+    "given": "Mirko"
+   },
+   {
+    "family": "Howell",
+    "given": "Sean"
+   },
+   {
+    "family": "Hush",
+    "given": "Michael"
+   },
+   {
+    "family": "Liuzzi",
+    "given": "Maggie"
+   },
+   {
+    "family": "Mundada",
+    "given": "Pranav"
+   },
+   {
+    "family": "Merkh",
+    "given": "Thomas"
+   },
+   {
+    "family": "Carvalho",
+    "given": "Andre R.R."
+   },
+   {
+    "family": "Biercuk",
+    "given": "Michael J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1103/PRXQuantum.2.040324",
+  "container-title": "PRX Quantum",
+  "volume": "2",
+  "page": "040324"
+ },
+ {
+  "id": "belliardo2024",
+  "type": "article-journal",
+  "title": "Model-aware reinforcement learning for high-performance Bayesian experimental design in quantum metrology",
+  "author": [
+   {
+    "family": "Belliardo",
+    "given": "Federico"
+   },
+   {
+    "family": "Zoratti",
+    "given": "Fabio"
+   },
+   {
+    "family": "Marquardt",
+    "given": "Florian"
+   },
+   {
+    "family": "Giovannetti",
+    "given": "Vittorio"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.22331/q-2024-12-10-1555",
+  "container-title": "Quantum",
+  "volume": "8",
+  "page": "1555"
+ },
+ {
+  "id": "berritta2024a",
+  "type": "article-journal",
+  "title": "Real-time two-axis control of a spin qubit",
+  "author": [
+   {
+    "family": "Berritta",
+    "given": "Fabrizio"
+   },
+   {
+    "family": "Rasmussen",
+    "given": "Torbjørn"
+   },
+   {
+    "family": "Krzywda",
+    "given": "Jan A."
+   },
+   {
+    "family": "van der Heijden",
+    "given": "Joost"
+   },
+   {
+    "family": "Fedele",
+    "given": "Federico"
+   },
+   {
+    "family": "Fallahi",
+    "given": "Saeed"
+   },
+   {
+    "family": "Gardner",
+    "given": "Geoffrey C."
+   },
+   {
+    "family": "Manfra",
+    "given": "Michael J."
+   },
+   {
+    "family": "van Nieuwenburg",
+    "given": "Evert"
+   },
+   {
+    "family": "Danon",
+    "given": "Jeroen"
+   },
+   {
+    "family": "Chatterjee",
+    "given": "Anasua"
+   },
+   {
+    "family": "Kuemmeth",
+    "given": "Ferdinand"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41467-024-45857-0",
+  "container-title": "Nat Commun",
+  "volume": "15",
+  "page": "1676"
+ },
+ {
+  "id": "berritta2024b",
+  "type": "article-journal",
+  "title": "Physics-informed tracking of qubit fluctuations",
+  "author": [
+   {
+    "family": "Berritta",
+    "given": "Fabrizio"
+   },
+   {
+    "family": "Krzywda",
+    "given": "Jan A."
+   },
+   {
+    "family": "Benestad",
+    "given": "Jacob"
+   },
+   {
+    "family": "van der Heijden",
+    "given": "Joost"
+   },
+   {
+    "family": "Fedele",
+    "given": "Federico"
+   },
+   {
+    "family": "Fallahi",
+    "given": "Saeed"
+   },
+   {
+    "family": "Gardner",
+    "given": "Geoffrey C."
+   },
+   {
+    "family": "Manfra",
+    "given": "Michael J."
+   },
+   {
+    "family": "van Nieuwenburg",
+    "given": "Evert"
+   },
+   {
+    "family": "Danon",
+    "given": "Jeroen"
+   },
+   {
+    "family": "Chatterjee",
+    "given": "Anasua"
+   },
+   {
+    "family": "Kuemmeth",
+    "given": "Ferdinand"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.1103/PhysRevApplied.22.014033",
+  "container-title": "Phys Rev Appl",
+  "volume": "22",
+  "page": "014033"
+ },
+ {
+  "id": "berritta2025",
+  "type": "article-journal",
+  "title": "Efficient qubit calibration by binary-search Hamiltonian tracking",
+  "author": [
+   {
+    "family": "Berritta",
+    "given": "Fabrizio"
+   },
+   {
+    "family": "Benestad",
+    "given": "Jacob"
+   },
+   {
+    "family": "Pahl",
+    "given": "Lukas"
+   },
+   {
+    "family": "Mathews",
+    "given": "Melvin"
+   },
+   {
+    "family": "Krzywda",
+    "given": "Jan A."
+   },
+   {
+    "family": "Assouly",
+    "given": "Réouven"
+   },
+   {
+    "family": "Sung",
+    "given": "Youngkyu"
+   },
+   {
+    "family": "Kim",
+    "given": "David K."
+   },
+   {
+    "family": "Niedzielski",
+    "given": "Bethany M."
+   },
+   {
+    "family": "Serniak",
+    "given": "Kyle"
+   },
+   {
+    "family": "Schwartz",
+    "given": "Mollie E."
+   },
+   {
+    "family": "Yoder",
+    "given": "Jonilyn L."
+   },
+   {
+    "family": "Chatterjee",
+    "given": "Anasua"
+   },
+   {
+    "family": "Grover",
+    "given": "Jeffrey A."
+   },
+   {
+    "family": "Danon",
+    "given": "Jeroen"
+   },
+   {
+    "family": "Oliver",
+    "given": "William D."
+   },
+   {
+    "family": "Kuemmeth",
+    "given": "Ferdinand"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1103/77qg-p68k",
+  "container-title": "PRX Quantum",
+  "volume": "6",
+  "page": "030335"
+ },
+ {
+  "id": "berritta2026a",
+  "type": "article-journal",
+  "title": "Real-time adaptive tracking of fluctuating relaxation rates in superconducting qubits",
+  "author": [
+   {
+    "family": "Berritta",
+    "given": "Fabrizio"
+   },
+   {
+    "family": "Benestad",
+    "given": "Jacob"
+   },
+   {
+    "family": "Krzywda",
+    "given": "Jan A."
+   },
+   {
+    "family": "Krause",
+    "given": "Oswin"
+   },
+   {
+    "family": "Marciniak",
+    "given": "Malthe A."
+   },
+   {
+    "family": "Krøjer",
+    "given": "Svend"
+   },
+   {
+    "family": "Warren",
+    "given": "Christopher W."
+   },
+   {
+    "family": "Hogedal",
+    "given": "Emil"
+   },
+   {
+    "family": "Nylander",
+    "given": "Andreas"
+   },
+   {
+    "family": "Ahmad",
+    "given": "Irshad"
+   },
+   {
+    "family": "Osman",
+    "given": "Amr"
+   },
+   {
+    "family": "Biznárová",
+    "given": "Janka"
+   },
+   {
+    "family": "Rommel",
+    "given": "Marcus"
+   },
+   {
+    "family": "Roudsari",
+    "given": "Anita Fadavi"
+   },
+   {
+    "family": "Bylander",
+    "given": "Jonas"
+   },
+   {
+    "family": "Tancredi",
+    "given": "Giovanna"
+   },
+   {
+    "family": "Danon",
+    "given": "Jeroen"
+   },
+   {
+    "family": "Hastrup",
+    "given": "Jacob"
+   },
+   {
+    "family": "Kuemmeth",
+    "given": "Ferdinand"
+   },
+   {
+    "family": "Kjaergaard",
+    "given": "Morten"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1103/gk1b-stl3",
+  "container-title": "Phys Rev X",
+  "volume": "16",
+  "page": "011025"
+ },
+ {
+  "id": "berritta2026b",
+  "type": "article-journal",
+  "title": "Operating a bistable qubit",
+  "author": [
+   {
+    "family": "Berritta",
+    "given": "Fabrizio"
+   },
+   {
+    "family": "Krzywda",
+    "given": "Jan A."
+   },
+   {
+    "family": "Dvir",
+    "given": "Tom"
+   },
+   {
+    "family": "Buttles",
+    "given": "Paul"
+   },
+   {
+    "family": "Eilhart",
+    "given": "Stanislav"
+   },
+   {
+    "family": "Danon",
+    "given": "Jeroen"
+   },
+   {
+    "family": "Kuemmeth",
+    "given": "Ferdinand"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1063/5.0340790",
+  "container-title": "Appl Phys Rev",
+  "volume": "13",
+  "page": "041412"
+ },
+ {
+  "id": "burnett2019",
+  "type": "article-journal",
+  "title": "Decoherence benchmarking of superconducting qubits",
+  "author": [
+   {
+    "family": "Burnett",
+    "given": "Jonathan J."
+   },
+   {
+    "family": "Bengtsson",
+    "given": "Andreas"
+   },
+   {
+    "family": "Scigliuzzo",
+    "given": "Marco"
+   },
+   {
+    "family": "Niepce",
+    "given": "David"
+   },
+   {
+    "family": "Kudra",
+    "given": "Marina"
+   },
+   {
+    "family": "Delsing",
+    "given": "Per"
+   },
+   {
+    "family": "Bylander",
+    "given": "Jonas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41534-019-0168-5",
+  "container-title": "npj Quantum Inf",
+  "volume": "5",
+  "page": "54"
+ },
+ {
+  "id": "cho2014",
+  "type": "paper-conference",
+  "title": "Learning phrase representations using RNN encoder–decoder for statistical machine translation",
+  "author": [
+   {
+    "family": "Cho",
+    "given": "Kyunghyun"
+   },
+   {
+    "family": "van Merrienboer",
+    "given": "Bart"
+   },
+   {
+    "family": "Gulcehre",
+    "given": "Caglar"
+   },
+   {
+    "family": "Bahdanau",
+    "given": "Dzmitry"
+   },
+   {
+    "family": "Bougares",
+    "given": "Fethi"
+   },
+   {
+    "family": "Schwenk",
+    "given": "Holger"
+   },
+   {
+    "family": "Bengio",
+    "given": "Yoshua"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "DOI": "10.3115/v1/D14-1179",
+  "page": "1724-1734",
+  "container-title": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing"
+ },
+ {
+  "id": "cliff1993",
+  "type": "article-journal",
+  "title": "Dominance statistics: ordinal analyses to answer ordinal questions",
+  "author": [
+   {
+    "family": "Cliff",
+    "given": "Norman"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1993
+    ]
+   ]
+  },
+  "DOI": "10.1037/0033-2909.114.3.494",
+  "container-title": "Psychol Bull",
+  "volume": "114",
+  "page": "494-509"
+ },
+ {
+  "id": "degen2017",
+  "type": "article-journal",
+  "title": "Quantum sensing",
+  "author": [
+   {
+    "family": "Degen",
+    "given": "C.L."
+   },
+   {
+    "family": "Reinhard",
+    "given": "F."
+   },
+   {
+    "family": "Cappellaro",
+    "given": "P."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.1103/RevModPhys.89.035002",
+  "container-title": "Rev Mod Phys",
+  "volume": "89",
+  "page": "035002"
+ },
+ {
+  "id": "delacre2017",
+  "type": "article-journal",
+  "title": "Why psychologists should by default use Welch's t-test instead of Student's t-test",
+  "author": [
+   {
+    "family": "Delacre",
+    "given": "Marie"
+   },
+   {
+    "family": "Lakens",
+    "given": "Daniël"
+   },
+   {
+    "family": "Leys",
+    "given": "Christophe"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.5334/irsp.82",
+  "volume": "30",
+  "page": "92-101",
+  "container-title": "Int Rev Soc Psychol"
+ },
+ {
+  "id": "efron1979",
+  "type": "article-journal",
+  "title": "Bootstrap methods: another look at the jackknife",
+  "author": [
+   {
+    "family": "Efron",
+    "given": "B."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "DOI": "10.1214/aos/1176344552",
+  "container-title": "Ann Stat",
+  "volume": "7",
+  "page": "1-26"
+ },
+ {
+  "id": "fazzari2024",
+  "type": "article-journal",
+  "title": "Controlling optical-cavity locking using reinforcement learning",
+  "author": [
+   {
+    "family": "Fazzari",
+    "given": "Edoardo"
+   },
+   {
+    "family": "Loughlin",
+    "given": "Hudson A"
+   },
+   {
+    "family": "Stoughton",
+    "given": "Chris"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.1088/2632-2153/ad638f",
+  "volume": "5",
+  "page": "035027",
+  "container-title": "Mach Learn Sci Technol"
+ },
+ {
+  "id": "fiderer2021",
+  "type": "article-journal",
+  "title": "Neural-network heuristics for adaptive Bayesian quantum estimation",
+  "author": [
+   {
+    "family": "Fiderer",
+    "given": "Lukas J."
+   },
+   {
+    "family": "Schuff",
+    "given": "Jonas"
+   },
+   {
+    "family": "Braun",
+    "given": "Daniel"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1103/PRXQuantum.2.020303",
+  "container-title": "PRX Quantum",
+  "volume": "2",
+  "page": "020303"
+ },
+ {
+  "id": "harris2020",
+  "type": "article-journal",
+  "title": "Array programming with NumPy",
+  "author": [
+   {
+    "family": "Harris",
+    "given": "Charles R."
+   },
+   {
+    "family": "Millman",
+    "given": "K. Jarrod"
+   },
+   {
+    "family": "van der Walt",
+    "given": "Stéfan J."
+   },
+   {
+    "family": "Gommers",
+    "given": "Ralf"
+   },
+   {
+    "family": "Virtanen",
+    "given": "Pauli"
+   },
+   {
+    "family": "Cournapeau",
+    "given": "David"
+   },
+   {
+    "family": "Wieser",
+    "given": "Eric"
+   },
+   {
+    "family": "Taylor",
+    "given": "Julian"
+   },
+   {
+    "family": "Berg",
+    "given": "Sebastian"
+   },
+   {
+    "family": "Smith",
+    "given": "Nathaniel J."
+   },
+   {
+    "family": "Kern",
+    "given": "Robert"
+   },
+   {
+    "family": "Picus",
+    "given": "Matti"
+   },
+   {
+    "family": "Hoyer",
+    "given": "Stephan"
+   },
+   {
+    "family": "van Kerkwijk",
+    "given": "Marten H."
+   },
+   {
+    "family": "Brett",
+    "given": "Matthew"
+   },
+   {
+    "family": "Haldane",
+    "given": "Allan"
+   },
+   {
+    "family": "del Río",
+    "given": "Jaime Fernández"
+   },
+   {
+    "family": "Wiebe",
+    "given": "Mark"
+   },
+   {
+    "family": "Peterson",
+    "given": "Pearu"
+   },
+   {
+    "family": "Gérard-Marchant",
+    "given": "Pierre"
+   },
+   {
+    "family": "Sheppard",
+    "given": "Kevin"
+   },
+   {
+    "family": "Reddy",
+    "given": "Tyler"
+   },
+   {
+    "family": "Weckesser",
+    "given": "Warren"
+   },
+   {
+    "family": "Abbasi",
+    "given": "Hameer"
+   },
+   {
+    "family": "Gohlke",
+    "given": "Christoph"
+   },
+   {
+    "family": "Oliphant",
+    "given": "Travis E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-020-2649-2",
+  "container-title": "Nature",
+  "volume": "585",
+  "page": "357-362"
+ },
+ {
+  "id": "henderson2018",
+  "type": "article-journal",
+  "title": "Deep reinforcement learning that matters",
+  "author": [
+   {
+    "family": "Henderson",
+    "given": "Peter"
+   },
+   {
+    "family": "Islam",
+    "given": "Riashat"
+   },
+   {
+    "family": "Bachman",
+    "given": "Philip"
+   },
+   {
+    "family": "Pineau",
+    "given": "Joelle"
+   },
+   {
+    "family": "Precup",
+    "given": "Doina"
+   },
+   {
+    "family": "Meger",
+    "given": "David"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1609/aaai.v32i1.11694",
+  "volume": "32",
+  "container-title": "Proc AAAI Conf Artif Intell"
+ },
+ {
+  "id": "holm1979",
+  "type": "article-journal",
+  "title": "A simple sequentially rejective multiple test procedure",
+  "author": [
+   {
+    "family": "Holm",
+    "given": "Sture"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "volume": "6",
+  "page": "65-70",
+  "URL": "https://www.jstor.org/stable/4615733",
+  "container-title": "Scand J Stat"
+ },
+ {
+  "id": "javadi2024",
+  "type": "article",
+  "title": "Quantum computing with Qiskit",
+  "author": [
+   {
+    "family": "Javadi-Abhari",
+    "given": "Ali"
+   },
+   {
+    "family": "Treinish",
+    "given": "Matthew"
+   },
+   {
+    "family": "Krsulich",
+    "given": "Kevin"
+   },
+   {
+    "family": "Wood",
+    "given": "Christopher J."
+   },
+   {
+    "family": "Lishman",
+    "given": "Jake"
+   },
+   {
+    "family": "Gacon",
+    "given": "Julien"
+   },
+   {
+    "family": "Martiel",
+    "given": "Simon"
+   },
+   {
+    "family": "Nation",
+    "given": "Paul D."
+   },
+   {
+    "family": "Bishop",
+    "given": "Lev S."
+   },
+   {
+    "family": "Cross",
+    "given": "Andrew W."
+   },
+   {
+    "family": "Johnson",
+    "given": "Blake R."
+   },
+   {
+    "family": "Gambetta",
+    "given": "Jay M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.48550/arXiv.2405.08810",
+  "container-title": "arXiv preprint"
+ },
+ {
+  "id": "krenn2023",
+  "type": "article-journal",
+  "title": "Artificial intelligence and machine learning for quantum technologies",
+  "author": [
+   {
+    "family": "Krenn",
+    "given": "Mario"
+   },
+   {
+    "family": "Landgraf",
+    "given": "Jonas"
+   },
+   {
+    "family": "Foesel",
+    "given": "Thomas"
+   },
+   {
+    "family": "Marquardt",
+    "given": "Florian"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1103/PhysRevA.107.010101",
+  "container-title": "Phys Rev A",
+  "volume": "107",
+  "page": "010101"
+ },
+ {
+  "id": "lindvall2023",
+  "type": "article-journal",
+  "title": "Noise-induced servo errors in optical clocks utilizing Rabi interrogation",
+  "author": [
+   {
+    "family": "Lindvall",
+    "given": "T."
+   },
+   {
+    "family": "Wallin",
+    "given": "A.E."
+   },
+   {
+    "family": "Hanhijärvi",
+    "given": "K.J."
+   },
+   {
+    "family": "Fordell",
+    "given": "T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1088/1681-7575/acdfd4",
+  "container-title": "Metrologia",
+  "volume": "60",
+  "page": "045008"
+ },
+ {
+  "id": "ludlow2015",
+  "type": "article-journal",
+  "title": "Optical atomic clocks",
+  "author": [
+   {
+    "family": "Ludlow",
+    "given": "Andrew D."
+   },
+   {
+    "family": "Boyd",
+    "given": "Martin M."
+   },
+   {
+    "family": "Ye",
+    "given": "Jun"
+   },
+   {
+    "family": "Peik",
+    "given": "E."
+   },
+   {
+    "family": "Schmidt",
+    "given": "Piet O."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "DOI": "10.1103/revmodphys.87.637",
+  "container-title": "Rev Mod Phys",
+  "volume": "87",
+  "page": "637-701"
+ },
+ {
+  "id": "magann2025",
+  "type": "article",
+  "title": "Fast-feedback protocols for calibration and drift control in quantum computers",
+  "author": [
+   {
+    "family": "Magann",
+    "given": "Alicia B."
+   },
+   {
+    "family": "Miller",
+    "given": "Nathan E."
+   },
+   {
+    "family": "Blume-Kohout",
+    "given": "Robin"
+   },
+   {
+    "family": "Maunz",
+    "given": "Peter"
+   },
+   {
+    "family": "Young",
+    "given": "Kevin C."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.48550/arXiv.2512.07815",
+  "container-title": "arXiv preprint"
+ },
+ {
+  "id": "mania2018",
+  "type": "article-journal",
+  "title": "Simple random search of static linear policies is competitive for reinforcement learning",
+  "author": [
+   {
+    "family": "Mania",
+    "given": "Horia"
+   },
+   {
+    "family": "Guy",
+    "given": "Aurelia"
+   },
+   {
+    "family": "Recht",
+    "given": "Benjamin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "volume": "31",
+  "URL": "https://papers.nips.cc/paper_files/paper/2018/hash/7634ea65a4e6d9041cfd3f7de18e334a-Abstract.html",
+  "container-title": "Adv Neural Inf Process Syst"
+ },
+ {
+  "id": "mann1947",
+  "type": "article-journal",
+  "title": "On a test of whether one of two random variables is stochastically larger than the other",
+  "author": [
+   {
+    "family": "Mann",
+    "given": "H.B."
+   },
+   {
+    "family": "Whitney",
+    "given": "D.R."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1947
+    ]
+   ]
+  },
+  "DOI": "10.1214/aoms/1177730491",
+  "container-title": "Ann Math Stat",
+  "volume": "18",
+  "page": "50-60"
+ },
+ {
+  "id": "marceaux2026",
+  "type": "article",
+  "title": "Optimal regulation of quantum gate fidelity with linear-quadratic-Gaussian control",
+  "author": [
+   {
+    "family": "Marceaux",
+    "given": "J.P."
+   },
+   {
+    "family": "Hashim",
+    "given": "Akel"
+   },
+   {
+    "family": "Fruitwala",
+    "given": "Neelay"
+   },
+   {
+    "family": "Rudinger",
+    "given": "Kenneth"
+   },
+   {
+    "family": "Whaley",
+    "given": "K. Birgitta"
+   },
+   {
+    "family": "Young",
+    "given": "Kevin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.48550/arXiv.2612.15901",
+  "container-title": "arXiv preprint"
+ },
+ {
+  "id": "nicholson2015",
+  "type": "article-journal",
+  "title": "Systematic evaluation of an atomic clock at 2 × 10⁻¹⁸ total uncertainty",
+  "author": [
+   {
+    "family": "Nicholson",
+    "given": "T.L."
+   },
+   {
+    "family": "Campbell",
+    "given": "S.L."
+   },
+   {
+    "family": "Hutson",
+    "given": "R.B."
+   },
+   {
+    "family": "Marti",
+    "given": "G.E."
+   },
+   {
+    "family": "Bloom",
+    "given": "B.J."
+   },
+   {
+    "family": "McNally",
+    "given": "R.L."
+   },
+   {
+    "family": "Zhang",
+    "given": "W."
+   },
+   {
+    "family": "Barrett",
+    "given": "M.D."
+   },
+   {
+    "family": "Safronova",
+    "given": "M.S."
+   },
+   {
+    "family": "Strouse",
+    "given": "G.F."
+   },
+   {
+    "family": "Tew",
+    "given": "W.L."
+   },
+   {
+    "family": "Ye",
+    "given": "J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "DOI": "10.1038/ncomms7896",
+  "container-title": "Nat Commun",
+  "volume": "6",
+  "page": "6896"
+ },
+ {
+  "id": "paladino2014",
+  "type": "article-journal",
+  "title": "1/f noise: implications for solid-state quantum information",
+  "author": [
+   {
+    "family": "Paladino",
+    "given": "E."
+   },
+   {
+    "family": "Galperin",
+    "given": "Y.M."
+   },
+   {
+    "family": "Falci",
+    "given": "G."
+   },
+   {
+    "family": "Altshuler",
+    "given": "B.L."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "DOI": "10.1103/RevModPhys.86.361",
+  "container-title": "Rev Mod Phys",
+  "volume": "86",
+  "page": "361-418"
+ },
+ {
+  "id": "paszke2019",
+  "type": "article-journal",
+  "title": "PyTorch: an imperative style, high-performance deep learning library",
+  "author": [
+   {
+    "family": "Paszke",
+    "given": "Adam"
+   },
+   {
+    "family": "Gross",
+    "given": "Sam"
+   },
+   {
+    "family": "Massa",
+    "given": "Francisco"
+   },
+   {
+    "family": "Lerer",
+    "given": "Adam"
+   },
+   {
+    "family": "Bradbury",
+    "given": "James"
+   },
+   {
+    "family": "Chanan",
+    "given": "Gregory"
+   },
+   {
+    "family": "Killeen",
+    "given": "Trevor"
+   },
+   {
+    "family": "Lin",
+    "given": "Zeming"
+   },
+   {
+    "family": "Gimelshein",
+    "given": "Natalia"
+   },
+   {
+    "family": "Antiga",
+    "given": "Luca"
+   },
+   {
+    "family": "Desmaison",
+    "given": "Alban"
+   },
+   {
+    "family": "Kopf",
+    "given": "Andreas"
+   },
+   {
+    "family": "Yang",
+    "given": "Edward"
+   },
+   {
+    "family": "DeVito",
+    "given": "Zachary"
+   },
+   {
+    "family": "Raison",
+    "given": "Martin"
+   },
+   {
+    "family": "Tejani",
+    "given": "Alykhan"
+   },
+   {
+    "family": "Chilamkurthy",
+    "given": "Sasank"
+   },
+   {
+    "family": "Steiner",
+    "given": "Benoit"
+   },
+   {
+    "family": "Fang",
+    "given": "Lu"
+   },
+   {
+    "family": "Bai",
+    "given": "Junjie"
+   },
+   {
+    "family": "Chintala",
+    "given": "Soumith"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "volume": "32",
+  "URL": "https://papers.nips.cc/paper_files/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html",
+  "container-title": "Adv Neural Inf Process Syst"
+ },
+ {
+  "id": "pinto2018",
+  "type": "paper-conference",
+  "title": "Asymmetric actor critic for image-based robot learning",
+  "author": [
+   {
+    "family": "Pinto",
+    "given": "Lerrel"
+   },
+   {
+    "family": "Andrychowicz",
+    "given": "Marcin"
+   },
+   {
+    "family": "Welinder",
+    "given": "Peter"
+   },
+   {
+    "family": "Zaremba",
+    "given": "Wojciech"
+   },
+   {
+    "family": "Abbeel",
+    "given": "Pieter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.15607/RSS.2018.XIV.008",
+  "container-title": "Robotics: Science and Systems XIV"
+ },
+ {
+  "id": "proctor2020",
+  "type": "article-journal",
+  "title": "Detecting and tracking drift in quantum information processors",
+  "author": [
+   {
+    "family": "Proctor",
+    "given": "Timothy"
+   },
+   {
+    "family": "Revelle",
+    "given": "Melissa"
+   },
+   {
+    "family": "Nielsen",
+    "given": "Erik"
+   },
+   {
+    "family": "Rudinger",
+    "given": "Kenneth"
+   },
+   {
+    "family": "Lobser",
+    "given": "Daniel"
+   },
+   {
+    "family": "Maunz",
+    "given": "Peter"
+   },
+   {
+    "family": "Blume-Kohout",
+    "given": "Robin"
+   },
+   {
+    "family": "Young",
+    "given": "Kevin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41467-020-19074-4",
+  "container-title": "Nat Commun",
+  "volume": "11",
+  "page": "5396"
+ },
+ {
+  "id": "raffin2021",
+  "type": "article-journal",
+  "title": "Stable-Baselines3: reliable reinforcement learning implementations",
+  "author": [
+   {
+    "family": "Raffin",
+    "given": "Antonin"
+   },
+   {
+    "family": "Hill",
+    "given": "Ashley"
+   },
+   {
+    "family": "Gleave",
+    "given": "Adam"
+   },
+   {
+    "family": "Kanervisto",
+    "given": "Anssi"
+   },
+   {
+    "family": "Ernestus",
+    "given": "Maximilian"
+   },
+   {
+    "family": "Dormann",
+    "given": "Noah"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "volume": "22",
+  "issue": "268",
+  "page": "1-8",
+  "URL": "https://jmlr.org/papers/v22/20-1364.html",
+  "container-title": "J Mach Learn Res"
+ },
+ {
+  "id": "reuer2023",
+  "type": "article-journal",
+  "title": "Realizing a deep reinforcement learning agent for real-time quantum feedback",
+  "author": [
+   {
+    "family": "Reuer",
+    "given": "Kevin"
+   },
+   {
+    "family": "Landgraf",
+    "given": "Jonas"
+   },
+   {
+    "family": "Fösel",
+    "given": "Thomas"
+   },
+   {
+    "family": "O’Sullivan",
+    "given": "James"
+   },
+   {
+    "family": "Beltrán",
+    "given": "Liberto"
+   },
+   {
+    "family": "Akin",
+    "given": "Abdulkadir"
+   },
+   {
+    "family": "Norris",
+    "given": "Graham J."
+   },
+   {
+    "family": "Remm",
+    "given": "Ants"
+   },
+   {
+    "family": "Kerschbaum",
+    "given": "Michael"
+   },
+   {
+    "family": "Besse",
+    "given": "Jean-Claude"
+   },
+   {
+    "family": "Marquardt",
+    "given": "Florian"
+   },
+   {
+    "family": "Wallraff",
+    "given": "Andreas"
+   },
+   {
+    "family": "Eichler",
+    "given": "Christopher"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41467-023-42901-3",
+  "container-title": "Nat Commun",
+  "volume": "14",
+  "page": "7138"
+ },
+ {
+  "id": "schlor2019",
+  "type": "article-journal",
+  "title": "Correlating decoherence in transmon qubits: low frequency noise by single fluctuators",
+  "author": [
+   {
+    "family": "Schlör",
+    "given": "Steffen"
+   },
+   {
+    "family": "Lisenfeld",
+    "given": "Jürgen"
+   },
+   {
+    "family": "Müller",
+    "given": "Clemens"
+   },
+   {
+    "family": "Bilmes",
+    "given": "Alexander"
+   },
+   {
+    "family": "Schneider",
+    "given": "Andre"
+   },
+   {
+    "family": "Pappas",
+    "given": "David P."
+   },
+   {
+    "family": "Ustinov",
+    "given": "Alexey V."
+   },
+   {
+    "family": "Weides",
+    "given": "Martin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1103/PhysRevLett.123.190502",
+  "container-title": "Phys Rev Lett",
+  "volume": "123",
+  "page": "190502"
+ },
+ {
+  "id": "schulman2017",
+  "type": "article",
+  "title": "Proximal policy optimization algorithms",
+  "author": [
+   {
+    "family": "Schulman",
+    "given": "John"
+   },
+   {
+    "family": "Wolski",
+    "given": "Filip"
+   },
+   {
+    "family": "Dhariwal",
+    "given": "Prafulla"
+   },
+   {
+    "family": "Radford",
+    "given": "Alec"
+   },
+   {
+    "family": "Klimov",
+    "given": "Oleg"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.48550/arXiv.1707.06347",
+  "container-title": "arXiv preprint"
+ },
+ {
+  "id": "shulman2014",
+  "type": "article-journal",
+  "title": "Suppressing qubit dephasing using real-time Hamiltonian estimation",
+  "author": [
+   {
+    "family": "Shulman",
+    "given": "M.D."
+   },
+   {
+    "family": "Harvey",
+    "given": "S.P."
+   },
+   {
+    "family": "Nichol",
+    "given": "J.M."
+   },
+   {
+    "family": "Bartlett",
+    "given": "S.D."
+   },
+   {
+    "family": "Doherty",
+    "given": "A.C."
+   },
+   {
+    "family": "Umansky",
+    "given": "V."
+   },
+   {
+    "family": "Yacoby",
+    "given": "A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "DOI": "10.1038/ncomms6156",
+  "container-title": "Nat Commun",
+  "volume": "5",
+  "page": "5156"
+ },
+ {
+  "id": "sivak2022",
+  "type": "article-journal",
+  "title": "Model-free quantum control with reinforcement learning",
+  "author": [
+   {
+    "family": "Sivak",
+    "given": "V.V."
+   },
+   {
+    "family": "Eickbusch",
+    "given": "A."
+   },
+   {
+    "family": "Liu",
+    "given": "H."
+   },
+   {
+    "family": "Royer",
+    "given": "B."
+   },
+   {
+    "family": "Tsioutsios",
+    "given": "I."
+   },
+   {
+    "family": "Devoret",
+    "given": "M.H."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.1103/PhysRevX.12.011059",
+  "container-title": "Phys Rev X",
+  "volume": "12",
+  "page": "011059"
+ },
+ {
+  "id": "sivak2026",
+  "type": "article-journal",
+  "title": "Reinforcement learning control of quantum error correction",
+  "author": [
+   {
+    "family": "Sivak",
+    "given": "Volodymyr"
+   },
+   {
+    "family": "Morvan",
+    "given": "Alexis"
+   },
+   {
+    "family": "Broughton",
+    "given": "Michael"
+   },
+   {
+    "family": "Cortiñas",
+    "given": "Rodrigo G."
+   },
+   {
+    "family": "Bausch",
+    "given": "Johannes"
+   },
+   {
+    "family": "Senior",
+    "given": "Andrew W."
+   },
+   {
+    "family": "Neeley",
+    "given": "Matthew"
+   },
+   {
+    "family": "Eickbusch",
+    "given": "Alec"
+   },
+   {
+    "family": "Shutty",
+    "given": "Noah"
+   },
+   {
+    "family": "Beni",
+    "given": "Laleh Aghababaie"
+   },
+   {
+    "family": "Spencer",
+    "given": "James S."
+   },
+   {
+    "family": "Heras",
+    "given": "Francisco J."
+   },
+   {
+    "family": "Edlich",
+    "given": "Thomas"
+   },
+   {
+    "family": "Abanin",
+    "given": "Dmitry"
+   },
+   {
+    "family": "Abbas",
+    "given": "Amira"
+   },
+   {
+    "family": "Acharya",
+    "given": "Rajeev"
+   },
+   {
+    "family": "Aigeldinger",
+    "given": "Georg"
+   },
+   {
+    "family": "Alcaraz",
+    "given": "Ross"
+   },
+   {
+    "family": "Alcaraz",
+    "given": "Sayra"
+   },
+   {
+    "family": "Andersen",
+    "given": "Trond I."
+   },
+   {
+    "family": "Ansmann",
+    "given": "Markus"
+   },
+   {
+    "family": "Arute",
+    "given": "Frank"
+   },
+   {
+    "family": "Arya",
+    "given": "Kunal"
+   },
+   {
+    "family": "Askew",
+    "given": "Walt"
+   },
+   {
+    "family": "Astrakhantsev",
+    "given": "Nikita"
+   },
+   {
+    "family": "Atalaya",
+    "given": "Juan"
+   },
+   {
+    "family": "Ballard",
+    "given": "Brian"
+   },
+   {
+    "family": "Bardin",
+    "given": "Joseph C."
+   },
+   {
+    "family": "Bates",
+    "given": "Hector"
+   },
+   {
+    "family": "Bengtsson",
+    "given": "Andreas"
+   },
+   {
+    "family": "Karimi",
+    "given": "Majid Bigdeli"
+   },
+   {
+    "family": "Bilmes",
+    "given": "Alexander"
+   },
+   {
+    "family": "Bilodeau",
+    "given": "Simon"
+   },
+   {
+    "family": "Borjans",
+    "given": "Felix"
+   },
+   {
+    "family": "Bourassa",
+    "given": "Alexandre"
+   },
+   {
+    "family": "Bovaird",
+    "given": "Jenna"
+   },
+   {
+    "family": "Bowers",
+    "given": "Dylan"
+   },
+   {
+    "family": "Brill",
+    "given": "Leon"
+   },
+   {
+    "family": "Brooks",
+    "given": "Peter"
+   },
+   {
+    "family": "Browne",
+    "given": "David A."
+   },
+   {
+    "family": "Buchea",
+    "given": "Brett"
+   },
+   {
+    "family": "Buckley",
+    "given": "Bob B."
+   },
+   {
+    "family": "Burger",
+    "given": "Tim"
+   },
+   {
+    "family": "Burkett",
+    "given": "Brian"
+   },
+   {
+    "family": "Bushnell",
+    "given": "Nicholas"
+   },
+   {
+    "family": "Busnaina",
+    "given": "Jamal"
+   },
+   {
+    "family": "Cabrera",
+    "given": "Anthony"
+   },
+   {
+    "family": "Campero",
+    "given": "Juan"
+   },
+   {
+    "family": "Chang",
+    "given": "Hung-Shen"
+   },
+   {
+    "family": "Chen",
+    "given": "Silas"
+   },
+   {
+    "family": "Chiaro",
+    "given": "Ben"
+   },
+   {
+    "family": "Chih",
+    "given": "Liang-Ying"
+   },
+   {
+    "family": "Cleland",
+    "given": "Agnetta Y."
+   },
+   {
+    "family": "Cochrane",
+    "given": "Bryan"
+   },
+   {
+    "family": "Cockrell",
+    "given": "Matt"
+   },
+   {
+    "family": "Cogan",
+    "given": "Josh"
+   },
+   {
+    "family": "Collins",
+    "given": "Roberto"
+   },
+   {
+    "family": "Conner",
+    "given": "Paul"
+   },
+   {
+    "family": "Cook",
+    "given": "Harold"
+   },
+   {
+    "family": "Courtney",
+    "given": "William"
+   },
+   {
+    "family": "Crook",
+    "given": "Alexander L."
+   },
+   {
+    "family": "Curtin",
+    "given": "Ben"
+   },
+   {
+    "family": "Damyanov",
+    "given": "Martin"
+   },
+   {
+    "family": "Das",
+    "given": "Sayan"
+   },
+   {
+    "family": "Debroy",
+    "given": "Dripto M."
+   },
+   {
+    "family": "Demura",
+    "given": "Sean"
+   },
+   {
+    "family": "Donohoe",
+    "given": "Paul"
+   },
+   {
+    "family": "Drozdov",
+    "given": "Ilya"
+   },
+   {
+    "family": "Dunsworth",
+    "given": "Andrew"
+   },
+   {
+    "family": "Ehimhen",
+    "given": "Valerie"
+   },
+   {
+    "family": "Elbag",
+    "given": "Aviv Moshe"
+   },
+   {
+    "family": "Ella",
+    "given": "Lior"
+   },
+   {
+    "family": "Elzouka",
+    "given": "Mahmoud"
+   },
+   {
+    "family": "Enriquez",
+    "given": "David"
+   },
+   {
+    "family": "Erickson",
+    "given": "Catherine"
+   },
+   {
+    "family": "Ferreira",
+    "given": "Vinicius S."
+   },
+   {
+    "family": "Flores",
+    "given": "Marcos"
+   },
+   {
+    "family": "Burgos",
+    "given": "Leslie Flores"
+   },
+   {
+    "family": "Forati",
+    "given": "Ebrahim"
+   },
+   {
+    "family": "Ford",
+    "given": "Jeremiah"
+   },
+   {
+    "family": "Fowler",
+    "given": "Austin G."
+   },
+   {
+    "family": "Foxen",
+    "given": "Brooks"
+   },
+   {
+    "family": "Fukami",
+    "given": "Masaya"
+   },
+   {
+    "family": "Fung",
+    "given": "Alan Wing Lun"
+   },
+   {
+    "family": "Fuste",
+    "given": "Lenny"
+   },
+   {
+    "family": "Ganjam",
+    "given": "Suhas"
+   },
+   {
+    "family": "Garcia",
+    "given": "Gonzalo"
+   },
+   {
+    "family": "Garrick",
+    "given": "Christopher"
+   },
+   {
+    "family": "Gasca",
+    "given": "Robert"
+   },
+   {
+    "family": "Gehring",
+    "given": "Helge"
+   },
+   {
+    "family": "Geiger",
+    "given": "Robert"
+   },
+   {
+    "family": "Genois",
+    "given": "Élie"
+   },
+   {
+    "family": "Giang",
+    "given": "William"
+   },
+   {
+    "family": "Gilboa",
+    "given": "Dar"
+   },
+   {
+    "family": "Goeders",
+    "given": "James E."
+   },
+   {
+    "family": "Gonzales",
+    "given": "Edward C."
+   },
+   {
+    "family": "Gosula",
+    "given": "Raja"
+   },
+   {
+    "family": "de Graaf",
+    "given": "Stijn J."
+   },
+   {
+    "family": "Dau",
+    "given": "Alejandro Grajales"
+   },
+   {
+    "family": "Graumann",
+    "given": "Dietrich"
+   },
+   {
+    "family": "Grebel",
+    "given": "Joel"
+   },
+   {
+    "family": "Greene",
+    "given": "Alex"
+   },
+   {
+    "family": "Gross",
+    "given": "Jonathan A."
+   },
+   {
+    "family": "Guerrero",
+    "given": "Jose"
+   },
+   {
+    "family": "Le Guevel",
+    "given": "Loïck"
+   },
+   {
+    "family": "Ha",
+    "given": "Tan"
+   },
+   {
+    "family": "Habegger",
+    "given": "Steve"
+   },
+   {
+    "family": "Hadick",
+    "given": "Tanner"
+   },
+   {
+    "family": "Hadjikhani",
+    "given": "Ali"
+   },
+   {
+    "family": "Hamilton",
+    "given": "Michael C."
+   },
+   {
+    "family": "Harrigan",
+    "given": "Matthew P."
+   },
+   {
+    "family": "Harrington",
+    "given": "Sean D."
+   },
+   {
+    "family": "Hartshorn",
+    "given": "Jeanne"
+   },
+   {
+    "family": "Heslin",
+    "given": "Stephen"
+   },
+   {
+    "family": "Heu",
+    "given": "Paula"
+   },
+   {
+    "family": "Higgott",
+    "given": "Oscar"
+   },
+   {
+    "family": "Hiltermann",
+    "given": "Reno"
+   },
+   {
+    "family": "Huang",
+    "given": "Hsin-Yuan"
+   },
+   {
+    "family": "Hucka",
+    "given": "Mike"
+   },
+   {
+    "family": "Hudspeth",
+    "given": "Christopher"
+   },
+   {
+    "family": "Huff",
+    "given": "Ashley"
+   },
+   {
+    "family": "Huggins",
+    "given": "William J."
+   },
+   {
+    "family": "Jeffrey",
+    "given": "Evan"
+   },
+   {
+    "family": "Jevons",
+    "given": "Shaun"
+   },
+   {
+    "family": "Jiang",
+    "given": "Zhang"
+   },
+   {
+    "family": "Jin",
+    "given": "Xiaoxuan"
+   },
+   {
+    "family": "Joshi",
+    "given": "Chaitali"
+   },
+   {
+    "family": "Juhas",
+    "given": "Pavol"
+   },
+   {
+    "family": "Kabel",
+    "given": "Andreas"
+   },
+   {
+    "family": "Kafri",
+    "given": "Dvir"
+   },
+   {
+    "family": "Kang",
+    "given": "Hui"
+   },
+   {
+    "family": "Kang",
+    "given": "Kiseo"
+   },
+   {
+    "family": "Karamlou",
+    "given": "Amir H."
+   },
+   {
+    "family": "Kaufman",
+    "given": "Ryan"
+   },
+   {
+    "family": "Kechedzhi",
+    "given": "Kostyantyn"
+   },
+   {
+    "family": "Khattar",
+    "given": "Tanuj"
+   },
+   {
+    "family": "Khezri",
+    "given": "Mostafa"
+   },
+   {
+    "family": "Kim",
+    "given": "Seon"
+   },
+   {
+    "family": "Knaut",
+    "given": "Can M."
+   },
+   {
+    "family": "Kobrin",
+    "given": "Bryce"
+   },
+   {
+    "family": "Kostritsa",
+    "given": "Fedor"
+   },
+   {
+    "family": "Kreikebaum",
+    "given": "John Mark"
+   },
+   {
+    "family": "Kudo",
+    "given": "Ryuho"
+   },
+   {
+    "family": "Kueffler",
+    "given": "Ben"
+   },
+   {
+    "family": "Kumar",
+    "given": "Arun"
+   },
+   {
+    "family": "Kurilovich",
+    "given": "Vladislav D."
+   },
+   {
+    "family": "Kutsko",
+    "given": "Vitali"
+   },
+   {
+    "family": "Lacroix",
+    "given": "Nathan"
+   },
+   {
+    "family": "Landhuis",
+    "given": "David"
+   },
+   {
+    "family": "Lange-Dei",
+    "given": "Tiano"
+   },
+   {
+    "family": "Langley",
+    "given": "Brandon W."
+   },
+   {
+    "family": "Laptev",
+    "given": "Pavel"
+   },
+   {
+    "family": "Lau",
+    "given": "Kim-Ming"
+   },
+   {
+    "family": "Ledford",
+    "given": "Justin"
+   },
+   {
+    "family": "Lee",
+    "given": "Joy"
+   },
+   {
+    "family": "Lee",
+    "given": "Kenny"
+   },
+   {
+    "family": "Lester",
+    "given": "Brian J."
+   },
+   {
+    "family": "Leung",
+    "given": "Wendy"
+   },
+   {
+    "family": "Li",
+    "given": "Lily"
+   },
+   {
+    "family": "Li",
+    "given": "Wing Yan"
+   },
+   {
+    "family": "Li",
+    "given": "Ming"
+   },
+   {
+    "family": "Lill",
+    "given": "Alexander T."
+   },
+   {
+    "family": "Livingston",
+    "given": "William P."
+   },
+   {
+    "family": "Lloyd",
+    "given": "Matthew T."
+   },
+   {
+    "family": "Locharla",
+    "given": "Aditya"
+   },
+   {
+    "family": "De Lorenzo",
+    "given": "Laura"
+   },
+   {
+    "family": "Lundahl",
+    "given": "Daniel"
+   },
+   {
+    "family": "Lunt",
+    "given": "Aaron"
+   },
+   {
+    "family": "Madhuk",
+    "given": "Sid"
+   },
+   {
+    "family": "Maiti",
+    "given": "Aniket"
+   },
+   {
+    "family": "Maloney",
+    "given": "Ashley"
+   },
+   {
+    "family": "Mandrá",
+    "given": "Salvatore"
+   },
+   {
+    "family": "Martin",
+    "given": "Leigh S."
+   },
+   {
+    "family": "Martin",
+    "given": "Orion"
+   },
+   {
+    "family": "Mascot",
+    "given": "Eric"
+   },
+   {
+    "family": "Das",
+    "given": "Paul Masih"
+   },
+   {
+    "family": "Maslov",
+    "given": "Dmitri"
+   },
+   {
+    "family": "Mathews",
+    "given": "Melvin"
+   },
+   {
+    "family": "Maxfield",
+    "given": "Cameron"
+   },
+   {
+    "family": "McClean",
+    "given": "Jarrod R."
+   },
+   {
+    "family": "McEwen",
+    "given": "Matt"
+   },
+   {
+    "family": "Meeks",
+    "given": "Seneca"
+   },
+   {
+    "family": "Miao",
+    "given": "Kevin C."
+   },
+   {
+    "family": "Minev",
+    "given": "Zlatko K."
+   },
+   {
+    "family": "Molavi",
+    "given": "Reza"
+   },
+   {
+    "family": "Molina",
+    "given": "Sebastian"
+   },
+   {
+    "family": "Montazeri",
+    "given": "Shirin"
+   },
+   {
+    "family": "Neill",
+    "given": "Charles"
+   },
+   {
+    "family": "Newman",
+    "given": "Michael"
+   },
+   {
+    "family": "Nguyen",
+    "given": "Anthony"
+   },
+   {
+    "family": "Nguyen",
+    "given": "Murray"
+   },
+   {
+    "family": "Ni",
+    "given": "Chia-Hung"
+   },
+   {
+    "family": "Niu",
+    "given": "Murphy Yuezhen"
+   },
+   {
+    "family": "Oas",
+    "given": "Logan"
+   },
+   {
+    "family": "Orosco",
+    "given": "Raymond"
+   },
+   {
+    "family": "Ottosson",
+    "given": "Kristoffer"
+   },
+   {
+    "family": "Pagano",
+    "given": "Alice"
+   },
+   {
+    "family": "Di Paolo",
+    "given": "Agustin"
+   },
+   {
+    "family": "Peek",
+    "given": "Sherman"
+   },
+   {
+    "family": "Peterson",
+    "given": "David"
+   },
+   {
+    "family": "Pizzuto",
+    "given": "Alex"
+   },
+   {
+    "family": "Portoles",
+    "given": "Elias"
+   },
+   {
+    "family": "Potter",
+    "given": "Rebecca"
+   },
+   {
+    "family": "Pritchard",
+    "given": "Orion"
+   },
+   {
+    "family": "Qian",
+    "given": "Michael"
+   },
+   {
+    "family": "Quintana",
+    "given": "Chris"
+   },
+   {
+    "family": "Ranadive",
+    "given": "Arpit"
+   },
+   {
+    "family": "Reagor",
+    "given": "Matthew J."
+   },
+   {
+    "family": "Resnick",
+    "given": "Rachel"
+   },
+   {
+    "family": "Rhodes",
+    "given": "David M."
+   },
+   {
+    "family": "Riley",
+    "given": "Daniel"
+   },
+   {
+    "family": "Roberts",
+    "given": "Gabrielle"
+   },
+   {
+    "family": "Rodriguez",
+    "given": "Roberto"
+   },
+   {
+    "family": "Ropes",
+    "given": "Emma"
+   },
+   {
+    "family": "De Rose",
+    "given": "Lucia B."
+   },
+   {
+    "family": "Rosenberg",
+    "given": "Eliott"
+   },
+   {
+    "family": "Rosenfeld",
+    "given": "Emma"
+   },
+   {
+    "family": "Rosenstock",
+    "given": "Dario"
+   },
+   {
+    "family": "Rossi",
+    "given": "Elizabeth"
+   },
+   {
+    "family": "Roushan",
+    "given": "Pedram"
+   },
+   {
+    "family": "Rower",
+    "given": "David A."
+   },
+   {
+    "family": "Salazar",
+    "given": "Robert"
+   },
+   {
+    "family": "Sankaragomathi",
+    "given": "Kannan"
+   },
+   {
+    "family": "Sarihan",
+    "given": "Murat Can"
+   },
+   {
+    "family": "Satzinger",
+    "given": "Kevin J."
+   },
+   {
+    "family": "Schaefer",
+    "given": "Max"
+   },
+   {
+    "family": "Schroeder",
+    "given": "Sebastian"
+   },
+   {
+    "family": "Schurkus",
+    "given": "Henry F."
+   },
+   {
+    "family": "Shahingohar",
+    "given": "Aria"
+   },
+   {
+    "family": "Shearn",
+    "given": "Michael J."
+   },
+   {
+    "family": "Shorter",
+    "given": "Aaron"
+   },
+   {
+    "family": "Shvarts",
+    "given": "Vladimir"
+   },
+   {
+    "family": "Small",
+    "given": "Spencer"
+   },
+   {
+    "family": "Smith",
+    "given": "W. Clarke"
+   },
+   {
+    "family": "Sobel",
+    "given": "David A."
+   },
+   {
+    "family": "Spells",
+    "given": "Barrett"
+   },
+   {
+    "family": "Springer",
+    "given": "Sofia"
+   },
+   {
+    "family": "Sterling",
+    "given": "George"
+   },
+   {
+    "family": "Suchard",
+    "given": "Jordan"
+   },
+   {
+    "family": "Szasz",
+    "given": "Aaron"
+   },
+   {
+    "family": "Sztein",
+    "given": "Alexander"
+   },
+   {
+    "family": "Taylor",
+    "given": "Madeline"
+   },
+   {
+    "family": "Thiruraman",
+    "given": "Jothi Priyanka"
+   },
+   {
+    "family": "Thor",
+    "given": "Douglas"
+   },
+   {
+    "family": "Timucin",
+    "given": "Dogan"
+   },
+   {
+    "family": "Tomita",
+    "given": "Eifu"
+   },
+   {
+    "family": "Torres",
+    "given": "Alfredo"
+   },
+   {
+    "family": "Torunbalci",
+    "given": "M. Mert"
+   },
+   {
+    "family": "Tran",
+    "given": "Hao"
+   },
+   {
+    "family": "Vaishnav",
+    "given": "Abeer"
+   },
+   {
+    "family": "Vargas",
+    "given": "Justin"
+   },
+   {
+    "family": "Vdovichev",
+    "given": "Sergey"
+   },
+   {
+    "family": "Vidal",
+    "given": "Guifre"
+   },
+   {
+    "family": "Heidweiller",
+    "given": "Catherine Vollgraff"
+   },
+   {
+    "family": "Voorhees",
+    "given": "Meghan"
+   },
+   {
+    "family": "Waltman",
+    "given": "Steven"
+   },
+   {
+    "family": "Waltz",
+    "given": "Jonathan"
+   },
+   {
+    "family": "Wang",
+    "given": "Shannon X."
+   },
+   {
+    "family": "Ware",
+    "given": "Brayden"
+   },
+   {
+    "family": "Watson",
+    "given": "James D."
+   },
+   {
+    "family": "Wei",
+    "given": "Yonghua"
+   },
+   {
+    "family": "Weidel",
+    "given": "Travis"
+   },
+   {
+    "family": "White",
+    "given": "Theodore"
+   },
+   {
+    "family": "Wong",
+    "given": "Kristi"
+   },
+   {
+    "family": "Woo",
+    "given": "Bryan W. K."
+   },
+   {
+    "family": "Wood",
+    "given": "Christopher J."
+   },
+   {
+    "family": "Woodson",
+    "given": "Maddy"
+   },
+   {
+    "family": "Xing",
+    "given": "Cheng"
+   },
+   {
+    "family": "Yao",
+    "given": "Z. Jamie"
+   },
+   {
+    "family": "Yeh",
+    "given": "Ping"
+   },
+   {
+    "family": "Ying",
+    "given": "Bicheng"
+   },
+   {
+    "family": "Yoo",
+    "given": "Juhwan"
+   },
+   {
+    "family": "Yosri",
+    "given": "Noureldin"
+   },
+   {
+    "family": "Young",
+    "given": "Elliot"
+   },
+   {
+    "family": "Young",
+    "given": "Grayson"
+   },
+   {
+    "family": "Zalcman",
+    "given": "Adam"
+   },
+   {
+    "family": "Zhang",
+    "given": "Ran"
+   },
+   {
+    "family": "Zhang",
+    "given": "Yaxing"
+   },
+   {
+    "family": "Zhu",
+    "given": "Ningfeng"
+   },
+   {
+    "family": "Zobrist",
+    "given": "Nicholas"
+   },
+   {
+    "family": "Zou",
+    "given": "Zhenjie"
+   },
+   {
+    "family": "Babbush",
+    "given": "Ryan"
+   },
+   {
+    "family": "Bacon",
+    "given": "Dave"
+   },
+   {
+    "family": "Boixo",
+    "given": "Sergio"
+   },
+   {
+    "family": "Chen",
+    "given": "Yu"
+   },
+   {
+    "family": "Chen",
+    "given": "Zijun"
+   },
+   {
+    "family": "Devoret",
+    "given": "Michel"
+   },
+   {
+    "family": "Hansen",
+    "given": "Monica"
+   },
+   {
+    "family": "Hilton",
+    "given": "Jeremy"
+   },
+   {
+    "family": "Jones",
+    "given": "Cody"
+   },
+   {
+    "family": "Kelly",
+    "given": "Julian"
+   },
+   {
+    "family": "Korotkov",
+    "given": "Alexander N."
+   },
+   {
+    "family": "Lucero",
+    "given": "Erik"
+   },
+   {
+    "family": "Megrant",
+    "given": "Anthony"
+   },
+   {
+    "family": "Neven",
+    "given": "Hartmut"
+   },
+   {
+    "family": "Oliver",
+    "given": "William D."
+   },
+   {
+    "family": "Ramachandran",
+    "given": "Ganesh"
+   },
+   {
+    "family": "Smelyanskiy",
+    "given": "Vadim"
+   },
+   {
+    "family": "Klimov",
+    "given": "Paul V."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-026-10759-2",
+  "container-title": "Nature",
+  "volume": "655",
+  "page": "879-884"
+ },
+ {
+  "id": "tobin2017",
+  "type": "paper-conference",
+  "title": "Domain randomization for transferring deep neural networks from simulation to the real world",
+  "author": [
+   {
+    "family": "Tobin",
+    "given": "Josh"
+   },
+   {
+    "family": "Fong",
+    "given": "Rachel"
+   },
+   {
+    "family": "Ray",
+    "given": "Alex"
+   },
+   {
+    "family": "Schneider",
+    "given": "Jonas"
+   },
+   {
+    "family": "Zaremba",
+    "given": "Wojciech"
+   },
+   {
+    "family": "Abbeel",
+    "given": "Pieter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.1109/IROS.2017.8202133",
+  "page": "23-30",
+  "container-title": "2017 IEEE/RSJ International Conference on Intelligent Robots and Systems"
+ },
+ {
+  "id": "towers2024",
+  "type": "article",
+  "title": "Gymnasium: a standard interface for reinforcement learning environments",
+  "author": [
+   {
+    "family": "Towers",
+    "given": "Mark"
+   },
+   {
+    "family": "Kwiatkowski",
+    "given": "Ariel"
+   },
+   {
+    "family": "Terry",
+    "given": "Jordan"
+   },
+   {
+    "family": "Balis",
+    "given": "John U."
+   },
+   {
+    "family": "De Cola",
+    "given": "Gianluca"
+   },
+   {
+    "family": "Deleu",
+    "given": "Tristan"
+   },
+   {
+    "family": "Goulão",
+    "given": "Manuel"
+   },
+   {
+    "family": "Kallinteris",
+    "given": "Andreas"
+   },
+   {
+    "family": "Krimmel",
+    "given": "Markus"
+   },
+   {
+    "family": "KG",
+    "given": "Arjun"
+   },
+   {
+    "family": "Perez-Vicente",
+    "given": "Rodrigo"
+   },
+   {
+    "family": "Pierré",
+    "given": "Andrea"
+   },
+   {
+    "family": "Schulhoff",
+    "given": "Sander"
+   },
+   {
+    "family": "Tai",
+    "given": "Jun Jet"
+   },
+   {
+    "family": "Tan",
+    "given": "Hannah"
+   },
+   {
+    "family": "Younis",
+    "given": "Omar G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.48550/arXiv.2407.17032",
+  "container-title": "arXiv preprint"
+ },
+ {
+  "id": "vepsalainen2022",
+  "type": "article-journal",
+  "title": "Improving qubit coherence using closed-loop feedback",
+  "author": [
+   {
+    "family": "Vepsäläinen",
+    "given": "Antti"
+   },
+   {
+    "family": "Winik",
+    "given": "Roni"
+   },
+   {
+    "family": "Karamlou",
+    "given": "Amir H."
+   },
+   {
+    "family": "Braumüller",
+    "given": "Jochen"
+   },
+   {
+    "family": "Di Paolo",
+    "given": "Agustin"
+   },
+   {
+    "family": "Sung",
+    "given": "Youngkyu"
+   },
+   {
+    "family": "Kannan",
+    "given": "Bharath"
+   },
+   {
+    "family": "Kjaergaard",
+    "given": "Morten"
+   },
+   {
+    "family": "Kim",
+    "given": "David K."
+   },
+   {
+    "family": "Melville",
+    "given": "Alexander J."
+   },
+   {
+    "family": "Niedzielski",
+    "given": "Bethany M."
+   },
+   {
+    "family": "Yoder",
+    "given": "Jonilyn L."
+   },
+   {
+    "family": "Gustavsson",
+    "given": "Simon"
+   },
+   {
+    "family": "Oliver",
+    "given": "William D."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41467-022-29287-4",
+  "container-title": "Nat Commun",
+  "volume": "13",
+  "page": "1932"
+ },
+ {
+  "id": "virtanen2020",
+  "type": "article-journal",
+  "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+  "author": [
+   {
+    "family": "Virtanen",
+    "given": "Pauli"
+   },
+   {
+    "family": "Gommers",
+    "given": "Ralf"
+   },
+   {
+    "family": "Oliphant",
+    "given": "Travis E."
+   },
+   {
+    "family": "Haberland",
+    "given": "Matt"
+   },
+   {
+    "family": "Reddy",
+    "given": "Tyler"
+   },
+   {
+    "family": "Cournapeau",
+    "given": "David"
+   },
+   {
+    "family": "Burovski",
+    "given": "Evgeni"
+   },
+   {
+    "family": "Peterson",
+    "given": "Pearu"
+   },
+   {
+    "family": "Weckesser",
+    "given": "Warren"
+   },
+   {
+    "family": "Bright",
+    "given": "Jonathan"
+   },
+   {
+    "family": "van der Walt",
+    "given": "Stéfan J."
+   },
+   {
+    "family": "Brett",
+    "given": "Matthew"
+   },
+   {
+    "family": "Wilson",
+    "given": "Joshua"
+   },
+   {
+    "family": "Millman",
+    "given": "K. Jarrod"
+   },
+   {
+    "family": "Mayorov",
+    "given": "Nikolay"
+   },
+   {
+    "family": "Nelson",
+    "given": "Andrew R. J."
+   },
+   {
+    "family": "Jones",
+    "given": "Eric"
+   },
+   {
+    "family": "Kern",
+    "given": "Robert"
+   },
+   {
+    "family": "Larson",
+    "given": "Eric"
+   },
+   {
+    "family": "Carey",
+    "given": "C.J."
+   },
+   {
+    "family": "Polat",
+    "given": "İlhan"
+   },
+   {
+    "family": "Feng",
+    "given": "Yu"
+   },
+   {
+    "family": "Moore",
+    "given": "Eric W."
+   },
+   {
+    "family": "VanderPlas",
+    "given": "Jake"
+   },
+   {
+    "family": "Laxalde",
+    "given": "Denis"
+   },
+   {
+    "family": "Perktold",
+    "given": "Josef"
+   },
+   {
+    "family": "Cimrman",
+    "given": "Robert"
+   },
+   {
+    "family": "Henriksen",
+    "given": "Ian"
+   },
+   {
+    "family": "Quintero",
+    "given": "E.A."
+   },
+   {
+    "family": "Harris",
+    "given": "Charles R."
+   },
+   {
+    "family": "Archibald",
+    "given": "Anne M."
+   },
+   {
+    "family": "Ribeiro",
+    "given": "Antônio H."
+   },
+   {
+    "family": "Pedregosa",
+    "given": "Fabian"
+   },
+   {
+    "family": "van Mulbregt",
+    "given": "Paul"
+   },
+   {
+    "family": "Vijaykumar",
+    "given": "Aditya"
+   },
+   {
+    "family": "Bardelli",
+    "given": "Alessandro Pietro"
+   },
+   {
+    "family": "Rothberg",
+    "given": "Alex"
+   },
+   {
+    "family": "Hilboll",
+    "given": "Andreas"
+   },
+   {
+    "family": "Kloeckner",
+    "given": "Andreas"
+   },
+   {
+    "family": "Scopatz",
+    "given": "Anthony"
+   },
+   {
+    "family": "Lee",
+    "given": "Antony"
+   },
+   {
+    "family": "Rokem",
+    "given": "Ariel"
+   },
+   {
+    "family": "Woods",
+    "given": "C. Nathan"
+   },
+   {
+    "family": "Fulton",
+    "given": "Chad"
+   },
+   {
+    "family": "Masson",
+    "given": "Charles"
+   },
+   {
+    "family": "Häggström",
+    "given": "Christian"
+   },
+   {
+    "family": "Fitzgerald",
+    "given": "Clark"
+   },
+   {
+    "family": "Nicholson",
+    "given": "David A."
+   },
+   {
+    "family": "Hagen",
+    "given": "David R."
+   },
+   {
+    "family": "Pasechnik",
+    "given": "Dmitrii V."
+   },
+   {
+    "family": "Olivetti",
+    "given": "Emanuele"
+   },
+   {
+    "family": "Martin",
+    "given": "Eric"
+   },
+   {
+    "family": "Wieser",
+    "given": "Eric"
+   },
+   {
+    "family": "Silva",
+    "given": "Fabrice"
+   },
+   {
+    "family": "Lenders",
+    "given": "Felix"
+   },
+   {
+    "family": "Wilhelm",
+    "given": "Florian"
+   },
+   {
+    "family": "Young",
+    "given": "G."
+   },
+   {
+    "family": "Price",
+    "given": "Gavin A."
+   },
+   {
+    "family": "Ingold",
+    "given": "Gert-Ludwig"
+   },
+   {
+    "family": "Allen",
+    "given": "Gregory E."
+   },
+   {
+    "family": "Lee",
+    "given": "Gregory R."
+   },
+   {
+    "family": "Audren",
+    "given": "Hervé"
+   },
+   {
+    "family": "Probst",
+    "given": "Irvin"
+   },
+   {
+    "family": "Dietrich",
+    "given": "Jörg P."
+   },
+   {
+    "family": "Silterra",
+    "given": "Jacob"
+   },
+   {
+    "family": "Webber",
+    "given": "James T"
+   },
+   {
+    "family": "Slavič",
+    "given": "Janko"
+   },
+   {
+    "family": "Nothman",
+    "given": "Joel"
+   },
+   {
+    "family": "Buchner",
+    "given": "Johannes"
+   },
+   {
+    "family": "Kulick",
+    "given": "Johannes"
+   },
+   {
+    "family": "Schönberger",
+    "given": "Johannes L."
+   },
+   {
+    "family": "de Miranda Cardoso",
+    "given": "José Vinícius"
+   },
+   {
+    "family": "Reimer",
+    "given": "Joscha"
+   },
+   {
+    "family": "Harrington",
+    "given": "Joseph"
+   },
+   {
+    "family": "Rodríguez",
+    "given": "Juan Luis Cano"
+   },
+   {
+    "family": "Nunez-Iglesias",
+    "given": "Juan"
+   },
+   {
+    "family": "Kuczynski",
+    "given": "Justin"
+   },
+   {
+    "family": "Tritz",
+    "given": "Kevin"
+   },
+   {
+    "family": "Thoma",
+    "given": "Martin"
+   },
+   {
+    "family": "Newville",
+    "given": "Matthew"
+   },
+   {
+    "family": "Kümmerer",
+    "given": "Matthias"
+   },
+   {
+    "family": "Bolingbroke",
+    "given": "Maximilian"
+   },
+   {
+    "family": "Tartre",
+    "given": "Michael"
+   },
+   {
+    "family": "Pak",
+    "given": "Mikhail"
+   },
+   {
+    "family": "Smith",
+    "given": "Nathaniel J."
+   },
+   {
+    "family": "Nowaczyk",
+    "given": "Nikolai"
+   },
+   {
+    "family": "Shebanov",
+    "given": "Nikolay"
+   },
+   {
+    "family": "Pavlyk",
+    "given": "Oleksandr"
+   },
+   {
+    "family": "Brodtkorb",
+    "given": "Per A."
+   },
+   {
+    "family": "Lee",
+    "given": "Perry"
+   },
+   {
+    "family": "McGibbon",
+    "given": "Robert T."
+   },
+   {
+    "family": "Feldbauer",
+    "given": "Roman"
+   },
+   {
+    "family": "Lewis",
+    "given": "Sam"
+   },
+   {
+    "family": "Tygier",
+    "given": "Sam"
+   },
+   {
+    "family": "Sievert",
+    "given": "Scott"
+   },
+   {
+    "family": "Vigna",
+    "given": "Sebastiano"
+   },
+   {
+    "family": "Peterson",
+    "given": "Stefan"
+   },
+   {
+    "family": "More",
+    "given": "Surhud"
+   },
+   {
+    "family": "Pudlik",
+    "given": "Tadeusz"
+   },
+   {
+    "family": "Oshima",
+    "given": "Takuya"
+   },
+   {
+    "family": "Pingel",
+    "given": "Thomas J."
+   },
+   {
+    "family": "Robitaille",
+    "given": "Thomas P."
+   },
+   {
+    "family": "Spura",
+    "given": "Thomas"
+   },
+   {
+    "family": "Jones",
+    "given": "Thouis R."
+   },
+   {
+    "family": "Cera",
+    "given": "Tim"
+   },
+   {
+    "family": "Leslie",
+    "given": "Tim"
+   },
+   {
+    "family": "Zito",
+    "given": "Tiziano"
+   },
+   {
+    "family": "Krauss",
+    "given": "Tom"
+   },
+   {
+    "family": "Upadhyay",
+    "given": "Utkarsh"
+   },
+   {
+    "family": "Halchenko",
+    "given": "Yaroslav O."
+   },
+   {
+    "family": "Vázquez-Baeza",
+    "given": "Yoshiki"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41592-019-0686-2",
+  "container-title": "Nat Methods",
+  "volume": "17",
+  "page": "261-272"
+ },
+ {
+  "id": "oren2026",
+  "type": "article",
+  "title": "Approaching the fundamental limit of single-shot qubit frequency tracking with an adiabatic tangentially-modulated pulse",
+  "author": [
+   {
+    "family": "Oren",
+    "given": "Itamar"
+   },
+   {
+    "family": "Dyer",
+    "given": "Luke I."
+   },
+   {
+    "family": "Holker",
+    "given": "Calum"
+   },
+   {
+    "family": "Paz-Silva",
+    "given": "Gerardo A."
+   },
+   {
+    "family": "Yang",
+    "given": "Chih Hwan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.48550/arXiv.2608.06636",
+  "container-title": "arXiv preprint"
+ },
+ {
+  "id": "borah2021",
+  "type": "article-journal",
+  "title": "Measurement-based feedback quantum control with deep reinforcement learning for a double-well nonlinear potential",
+  "author": [
+   {
+    "family": "Borah",
+    "given": "Sangkha"
+   },
+   {
+    "family": "Sarma",
+    "given": "Bijita"
+   },
+   {
+    "family": "Kewming",
+    "given": "Michael"
+   },
+   {
+    "family": "Milburn",
+    "given": "Gerard J."
+   },
+   {
+    "family": "Twamley",
+    "given": "Jason"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1103/PhysRevLett.127.190403",
+  "volume": "127",
+  "page": "190403",
+  "container-title": "Phys Rev Lett"
+ }
+]
