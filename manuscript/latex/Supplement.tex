@@ -1,0 +1,539 @@
+% Supplementary information
+% Written by build_tex.py from the same text as the Word file. Compile with: pdflatex, bibtex, pdflatex, pdflatex
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{placeins}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Passages that the authors still have to complete. Remove the command and its uses before submission.
+\newcommand{\authortodo}[1]{\par\noindent\colorbox{yellow}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\medskip}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\raggedbottom
+
+\begin{document}
+\title[Supplementary information]{Supplementary information}
+
+\subtitle{Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control}
+
+\author*[1]{\fnm{[First name]} \sur{[Surname]}}\email{[corresponding author's e-mail]}
+
+\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}
+
+\maketitle
+
+As in the main text, all scores are the lock within $\pm$1~kHz unless another tolerance is named, and differences are in percentage points.
+
+\section{Departures from the plans}\label{sec:S1}
+
+The first plan was fixed on 15 October 2026 and the second on 23 December 2026 (Section 3.7 of the main text). We departed from the first plan in eight ways:
+
+\begin{enumerate}[1.]
+\item Each training simulator replayed one episode, and models with neighboring seeds shared most of these episodes. This concerns every PPO model of the first plan, including the variants in Section~\ref{sec:S2}.
+\item In the test with Ornstein--Uhlenbeck drift, the PID controller used gains tuned for that type of drift.
+\item The two variants with randomized training were first scored with the randomization still switched on. Their episodes therefore had random conditions instead of those of each test. We found this on 23 December 2026 and repeated all 2,058 evaluations with the same models and episodes. This paper uses only the corrected scores. The correction changed comparison 7 of Table~\ref{tab:S2} from $-$15.4 to $-$10.1 points and comparison 8 from 10.3 to 13.9 points. Two related faults remain, because they can only be removed by training again. The saved version of each model was chosen on one set of random conditions instead of the four intended ones. Each of the eight simulators also kept one random condition throughout training, because episodes were replayed. Both also concern the combined variant.
+\item The main text gives t and Welch intervals, which the second plan specified, and no correction for multiple comparisons. Table~\ref{tab:S2} gives the tests of the first plan.
+\item The first plan allowed one evaluation on the test episodes. The corrected scores in item 3 and the scores of the interim and new models used the same episodes again.
+\item A set of test runs that was meant to use Qiskit Aer used our own simulator by mistake. We do not use these runs. The check in Section~\ref{sec:S8} was done later with Qiskit Aer itself.
+\item The first plan also listed a second grid, which varied the number of shots and the coherence time. The coherence time has no effect on centered Rabi or dither in our simulator, so for these probes the grid only repeats the tests of the number of shots. We do not report it.
+\item The first plan also listed other measures: the root mean square, the median and the 95th percentile of the error, the rate of lost lock and the mean reward. We report only the lock. The score files of the first plan contain the other measures.
+\end{enumerate}
+
+Three faults in the exploratory runs were found and repaired before the first plan was fixed, and the runs concerned were repeated. The gradual form of randomized training had not been applied, all tests of the readout error had used the same value, and the nominal Bayesian tracker had received the true drift step.
+
+The project also includes studies of other questions, such as the transfer of models between simulated devices. They are not part of this paper.
+
+\FloatBarrier
+\section{Ramsey probe and PPO variants}\label{sec:S2}
+
+\paragraph{Ramsey probe}
+This probe takes two Ramsey measurements \citep{degen2017} of 512 shots each, with a waiting time $\tau$ of 50~\textmu{}s. The phases of their last pulses differ, so that one fraction follows the cosine of $2\pi\Delta\tau$ and the other the sine. The contrast is $\exp(-\tau/T_2)$ with a coherence time $T_2$ of 200~\textmu{}s. Together the two fractions give the size and the direction of errors up to $\pm$10~kHz. PPO receives both fractions and the phase calculated from them. The one-factor average for this probe covers 40 tests: the three tests of the Rabi rate are replaced by three waiting times from 25 to 100~\textmu{}s and six coherence times from 25~\textmu{}s to infinity.
+
+\paragraph{PPO variants}
+The first plan included four changes to plain PPO. In the variant with memory, the agent sees the last eight steps through a gated recurrent unit \citep{cho2014} with 64~units, a form chosen from four in exploratory runs. In the variant with tracker inputs, it also receives the estimate of the nominal Bayesian tracker, relative to the drive, and its standard deviation.
+
+Randomized training follows an idea from robotics, where the simulator is varied during training \citep{tobin2017}. Each training simulator draws the shots per step (64 to 4,096), the two readout errors (up to 5\% and 8\%), the drift step (250 to 1,500~Hz), the type of drift, the delay (0 to 2 steps) and the control resolution (8, 10 or 12~bits) at random. The coherence time is drawn as well, which has no effect with dither. In the gradual form, the conditions move from the nominal values to the drawn ones over the first half of training. The combined variant has the memory, the tracker inputs and gradual randomization. All variants used the learning rate and discount factor chosen for plain PPO with dither.
+
+\paragraph{Results}
+No variant scored higher than plain PPO with the same probe (Table~\ref{tab:S1}). In the planned comparisons, memory lowered the average with centered Rabi by 13.3 points, and the tracker inputs and gradual randomization lowered the average with dither by 10.0 and 10.1 points (Table~\ref{tab:S2}). Gradual randomization scored 13.9 points higher than immediate randomization.
+
+\begin{table}[!htbp]
+\caption{PPO variants and Ramsey probe of the first plan: lock within $\pm$1~kHz (\%)}\label{tab:S1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{62.5pt}L{41.3pt}L{116.6pt}L{59.8pt}L{59.8pt}@{}}
+\toprule
+\textbf{Controller} & \textbf{Probe} & \textbf{Difference from plain PPO} & \textbf{Nominal condition} & \textbf{One-factor average} \\
+\midrule
+Plain PPO & Centered Rabi & Original models of the main text & 68.4~[65.2,~71.6] & 56.6~[54.1,~59.1] \\
+Plain PPO & Dither & Original models of the main text & 90.1~[88.0,~92.2] & 77.2~[75.3,~79.1] \\
+Plain PPO & Ramsey & Other probe & 86.5~[84.2,~88.9] & 74.9~[72.7,~77.2] \\
+Memory & Centered Rabi & Sees the last eight steps through a gated recurrent unit & 51.4~[48.0,~54.7] & 43.3~[40.7,~45.8] \\
+Memory & Ramsey & The same & 81.0~[74.6,~87.3] & 70.4~[64.9,~75.9] \\
+Tracker inputs & Dither & Also sees the estimate and uncertainty of the nominal Bayesian tracker & 86.1~[81.7,~90.5] & 67.1~[61.8,~72.5] \\
+Randomized training & Dither & Random conditions from the start & 59.0~[50.2,~67.7] & 53.1~[45.4,~60.9] \\
+Randomized training, gradual & Dither & Random conditions, introduced over the first half of training & 75.3~[67.9,~82.7] & 67.0~[60.3,~73.8] \\
+Combined & Dither & Memory, tracker inputs and gradual randomization, with an entropy coefficient of 0.003 & 59.8~[51.6,~67.9] & 53.9~[47.4,~60.3] \\
+Nominal Bayesian tracker & Ramsey & Not applicable & 94.0 & 81.0 \\
+Matched Bayesian tracker & Ramsey & Not applicable & 94.0 & 83.2 \\
+Configured PID & Ramsey & Not applicable & 90.4 & 82.6 \\
+\botrule
+\end{tabular}
+\footnotetext{PPO rows give the mean over ten models (seeds 101--110) and its 95\% t interval. The nominal condition has 1,000 episodes. The one-factor average covers 34 tests, or 40 for the Ramsey probe. All PPO models in this table were trained on replayed episodes}
+\end{table}
+
+Plain PPO scored 2.2 points lower with Ramsey than with dither. The bootstrap interval just excludes zero, but the corrected rank test does not indicate a difference (\textit{p} = 0.27), and the two averages cover different tests. Without the six tests of the coherence time, the average with Ramsey was 74.5\%. As with dither, both classical controllers were ahead of PPO: the nominal Bayesian tracker reached 81.0\% and the configured PID 82.6\%, against 74.9\% for PPO.
+
+These results describe the trained models, and we would not extend them to the methods in general. All of the models were trained on replayed episodes, and randomized training had the further faults listed in Section~\ref{sec:S1}. We did not test why the variants scored lower.
+
+\paragraph{Tests}
+The first plan specified the rank test of \citet{mann1947}, Cliff's delta as the size of the effect \citep{cliff1993}, bootstrap intervals \citep{efron1979} and the correction of \citet{holm1979} for eight comparisons.
+
+\begin{table}[!htbp]
+\caption{The eight comparisons of the first plan, original models, one-factor average (percentage points)}\label{tab:S2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{16.8pt}L{95.1pt}L{79.7pt}L{14.2pt}L{31.9pt}L{43.1pt}L{43.1pt}@{}}
+\toprule
+\textbf{No.} & \textbf{Comparison} & \textbf{Difference} & \textbf{\textit{U}} & \textbf{Cliff's delta} & \textbf{\textit{p}} & \textbf{\textit{p} after Holm} \\
+\midrule
+1 & Plain, dither $-$ plain, Rabi & 20.6~[18.5,~23.0] & 100 & 1.00 & 1.1 $\times$ $10^{-5}$ & 8.7 $\times$ $10^{-5}$ \\
+2 & Plain, Ramsey $-$ plain, dither & $-$2.2~[$-$4.4,~$-$0.1] & 27 & $-$0.46 & 0.089 & 0.27 \\
+3 & Plain, dither $-$ PID & $-$5.7~[$-$7.3,~$-$4.2] & -- & -- & -- & -- \\
+4 & Plain, dither $-$ nominal tracker & $-$4.1~[$-$5.7,~$-$2.6] & -- & -- & -- & -- \\
+5 & Tracker inputs $-$ plain, dither & $-$10.0~[$-$14.5,~$-$5.9] & 8 & $-$0.84 & 7.3 $\times$ $10^{-4}$ & 0.0044 \\
+6 & Memory $-$ plain, Rabi & $-$13.3~[$-$16.0,~$-$10.7] & 0 & $-$1.00 & 1.1 $\times$ $10^{-5}$ & 8.7 $\times$ $10^{-5}$ \\
+7 & Gradual randomization $-$ plain, dither & $-$10.1~[$-$16.9,~$-$4.2] & 9 & $-$0.82 & 0.0011 & 0.0053 \\
+8 & Gradual $-$ immediate randomization & 13.9~[6.3,~22.3] & 86 & 0.72 & 0.0052 & 0.021 \\
+\botrule
+\end{tabular}
+\footnotetext{Brackets give 95\% bootstrap intervals from paired resamples of the ten model seeds. Comparisons 3 and 4 are against fixed scores and have no rank test. The project's first analysis resampled the episodes for these two, which gave narrower intervals: [$-$5.9, $-$5.5] and [$-$4.3, $-$3.9]. The Holm correction counts all eight comparisons. Comparisons 7 and 8 use the corrected scores (Section~\ref{sec:S1})}
+\end{table}
+
+\FloatBarrier
+\section{Planned comparisons in all sets of models}\label{sec:S3}
+
+Tables~\ref{tab:S3} and~\ref{tab:S4} give the four comparisons of the main text for all three sets of models, and Table~\ref{tab:S5} gives the bootstrap intervals. Table~\ref{tab:S6} gives the averages at all five tolerances. Table~\ref{tab:S7} gives the nominal condition, the other outcome named in the first plan. That plan set no comparisons for it, so the differences there are descriptive.
+
+The amendments of November 2026 planned a different comparison for the interim set. Each interim model was paired with the original model of the same seed, for dither, centered Rabi and Ramsey, and both were scored on a separate set of test episodes. Training with new episodes changed the one-factor average by $-$1.4 points [$-$9.1, 3.7] with dither, by $-$4.7 points [$-$7.4, $-$1.9] with centered Rabi and by $-$1.8 points [$-$6.1, 2.2] with Ramsey. The brackets are bootstrap intervals over the ten pairs. After correction for the three comparisons \citep{holm1979}, an exact sign-flip test found a difference only with centered Rabi (\textit{p} = 0.04; dither \textit{p} = 0.94, Ramsey \textit{p} = 0.91).
+
+\begin{table}[!htbp]
+\caption{The four comparisons of the main text at $\pm$1~kHz (percentage points)}\label{tab:S3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{32.3pt}L{90.1pt}L{71.1pt}L{75.4pt}L{71.2pt}@{}}
+\toprule
+\textbf{Models} & \textbf{Comparison} & \textbf{One-factor tests (34)} & \textbf{Without nominal repeats (27)} & \textbf{Joint grid (25)} \\
+\midrule
+New & PPO, dither $-$ Rabi & 24.5~[22.5,~26.5] & 24.0~[22.0,~26.1] & 20.2~[17.7,~22.7] \\
+New & Dither, PPO $-$ tracker & $-$2.5~[$-$3.8,~$-$1.3] & $-$2.4~[$-$3.8,~$-$0.9] & $-$7.8~[$-$9.9,~$-$5.8] \\
+New & Dither, PPO $-$ PID & $-$4.1~[$-$5.4,~$-$2.8] & $-$4.4~[$-$5.9,~$-$2.9] & $-$5.4~[$-$7.5,~$-$3.4] \\
+New & Rabi, PPO $-$ tracker & 2.6~[0.9,~4.3] & 0.8~[$-$0.9,~2.5] & $-$5.5~[$-$7.3,~$-$3.8] \\
+Interim & PPO, dither $-$ Rabi & 24.1~[16.1,~32.1] & 23.6~[15.8,~31.4] & 19.1~[14.0,~24.2] \\
+Interim & Dither, PPO $-$ tracker & $-$5.3~[$-$13.0,~2.4] & $-$5.0~[$-$12.5,~2.4] & $-$9.4~[$-$14.1,~$-$4.7] \\
+Interim & Dither, PPO $-$ PID & $-$6.9~[$-$14.6,~0.8] & $-$7.1~[$-$14.5,~0.4] & $-$7.0~[$-$11.7,~$-$2.3] \\
+Interim & Rabi, PPO $-$ tracker & 0.3~[$-$2.9,~3.4] & $-$1.4~[$-$4.4,~1.6] & $-$6.0~[$-$8.7,~$-$3.4] \\
+Original & PPO, dither $-$ Rabi & 20.6~[17.6,~23.5] & 20.3~[17.5,~23.2] & 18.2~[15.0,~21.4] \\
+Original & Dither, PPO $-$ tracker & $-$4.1~[$-$6.0,~$-$2.2] & $-$3.8~[$-$5.7,~$-$1.9] & $-$8.5~[$-$10.9,~$-$6.2] \\
+Original & Dither, PPO $-$ PID & $-$5.7~[$-$7.6,~$-$3.7] & $-$5.8~[$-$7.8,~$-$3.9] & $-$6.2~[$-$8.5,~$-$3.8] \\
+Original & Rabi, PPO $-$ tracker & 5.1~[2.6,~7.5] & 3.1~[0.7,~5.5] & $-$4.3~[$-$6.8,~$-$1.7] \\
+\botrule
+\end{tabular}
+\footnotetext{Mean difference and 95\% interval over ten models: Welch for the first comparison of each set, t for the others}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{The four comparisons of the main text at $\pm$2~kHz (percentage points)}\label{tab:S4}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{32.3pt}L{90.1pt}L{69.7pt}L{72.5pt}L{75.5pt}@{}}
+\toprule
+\textbf{Models} & \textbf{Comparison} & \textbf{One-factor tests (34)} & \textbf{Without nominal repeats (27)} & \textbf{Joint grid (25)} \\
+\midrule
+New & PPO, dither $-$ Rabi & 11.6~[10.4,~12.8] & 12.8~[11.4,~14.2] & 11.8~[9.7,~14.0] \\
+New & Dither, PPO $-$ tracker & 0.2~[$-$0.8,~1.2] & 0.2~[$-$1.0,~1.5] & $-$10.7~[$-$12.8,~$-$8.6] \\
+New & Dither, PPO $-$ PID & $-$1.4~[$-$2.4,~$-$0.3] & $-$1.7~[$-$3.0,~$-$0.4] & $-$6.5~[$-$8.6,~$-$4.4] \\
+New & Rabi, PPO $-$ tracker & $-$0.9~[$-$1.7,~$-$0.2] & $-$2.4~[$-$3.2,~$-$1.7] & $-$8.9~[$-$9.8,~$-$8.1] \\
+Interim & PPO, dither $-$ Rabi & 12.4~[8.8,~16.0] & 13.6~[10.0,~17.3] & 12.6~[9.9,~15.3] \\
+Interim & Dither, PPO $-$ tracker & $-$0.9~[$-$4.3,~2.6] & $-$0.7~[$-$4.3,~2.8] & $-$11.3~[$-$13.7,~$-$8.8] \\
+Interim & Dither, PPO $-$ PID & $-$2.4~[$-$5.8,~1.0] & $-$2.7~[$-$6.2,~0.9] & $-$7.1~[$-$9.6,~$-$4.7] \\
+Interim & Rabi, PPO $-$ tracker & $-$2.8~[$-$4.2,~$-$1.3] & $-$4.2~[$-$5.6,~$-$2.9] & $-$10.3~[$-$11.6,~$-$8.9] \\
+Original & PPO, dither $-$ Rabi & 11.1~[9.0,~13.1] & 12.2~[10.2,~14.3] & 13.3~[10.7,~15.9] \\
+Original & Dither, PPO $-$ tracker & $-$0.2~[$-$1.0,~0.7] & $-$0.1~[$-$1.2,~0.9] & $-$10.2~[$-$12.1,~$-$8.4] \\
+Original & Dither, PPO $-$ PID & $-$1.7~[$-$2.6,~$-$0.9] & $-$2.1~[$-$3.2,~$-$1.0] & $-$6.1~[$-$7.9,~$-$4.3] \\
+Original & Rabi, PPO $-$ tracker & $-$0.7~[$-$2.7,~1.3] & $-$2.3~[$-$4.2,~$-$0.4] & $-$9.9~[$-$12.1,~$-$7.8] \\
+\botrule
+\end{tabular}
+\footnotetext{Mean difference and 95\% interval over ten models: Welch for the first comparison of each set, t for the others}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Bootstrap intervals for the same comparisons (percentage points)}\label{tab:S5}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}L{44.2pt}L{30.4pt}L{52.9pt}L{66.9pt}L{66.9pt}L{70.8pt}@{}}
+\toprule
+\textbf{Tolerance} & \textbf{Models} & \textbf{Comparison} & \textbf{One-factor tests (34)} & \textbf{Without nominal repeats (27)} & \textbf{Joint grid (25)} \\
+\midrule
+$\pm$1~kHz & New & PPO, dither $-$ Rabi & 24.5~[22.8,~26.3] & 24.0~[22.2,~25.8] & 20.2~[17.9,~22.3] \\
+$\pm$1~kHz & New & Dither, PPO $-$ tracker & $-$2.5~[$-$3.6,~$-$1.5] & $-$2.4~[$-$3.6,~$-$1.2] & $-$7.8~[$-$9.6,~$-$6.2] \\
+$\pm$1~kHz & New & Dither, PPO $-$ PID & $-$4.1~[$-$5.2,~$-$3.1] & $-$4.4~[$-$5.6,~$-$3.2] & $-$5.4~[$-$7.3,~$-$3.8] \\
+$\pm$1~kHz & New & Rabi, PPO $-$ tracker & 2.6~[1.2,~4.1] & 0.8~[$-$0.5,~2.3] & $-$5.5~[$-$6.9,~$-$3.9] \\
+$\pm$1~kHz & Interim & PPO, dither $-$ Rabi & 24.1~[16.3,~29.7] & 23.6~[16.0,~29.0] & 19.1~[14.2,~23.0] \\
+$\pm$1~kHz & Interim & Dither, PPO $-$ tracker & $-$5.3~[$-$12.5,~$-$1.1] & $-$5.0~[$-$12.0,~$-$0.9] & $-$9.4~[$-$13.8,~$-$6.6] \\
+$\pm$1~kHz & Interim & Dither, PPO $-$ PID & $-$6.9~[$-$14.1,~$-$2.7] & $-$7.1~[$-$14.0,~$-$2.9] & $-$7.0~[$-$11.4,~$-$4.2] \\
+$\pm$1~kHz & Interim & Rabi, PPO $-$ tracker & 0.3~[$-$2.6,~2.6] & $-$1.4~[$-$4.1,~0.8] & $-$6.0~[$-$8.4,~$-$4.0] \\
+$\pm$1~kHz & Original & PPO, dither $-$ Rabi & 20.6~[18.1,~23.3] & 20.3~[17.9,~22.9] & 18.2~[15.5,~21.0] \\
+$\pm$1~kHz & Original & Dither, PPO $-$ tracker & $-$4.1~[$-$5.7,~$-$2.6] & $-$3.8~[$-$5.4,~$-$2.2] & $-$8.5~[$-$10.6,~$-$6.7] \\
+$\pm$1~kHz & Original & Dither, PPO $-$ PID & $-$5.7~[$-$7.3,~$-$4.2] & $-$5.8~[$-$7.5,~$-$4.2] & $-$6.2~[$-$8.2,~$-$4.3] \\
+$\pm$1~kHz & Original & Rabi, PPO $-$ tracker & 5.1~[2.8,~7.0] & 3.1~[1.0,~5.0] & $-$4.3~[$-$6.5,~$-$2.3] \\
+$\pm$2~kHz & New & PPO, dither $-$ Rabi & 11.6~[10.6,~12.6] & 12.8~[11.5,~14.0] & 11.8~[10.0,~13.7] \\
+$\pm$2~kHz & New & Dither, PPO $-$ tracker & 0.2~[$-$0.7,~1.0] & 0.2~[$-$0.9,~1.3] & $-$10.7~[$-$12.4,~$-$8.9] \\
+$\pm$2~kHz & New & Dither, PPO $-$ PID & $-$1.4~[$-$2.3,~$-$0.6] & $-$1.7~[$-$2.9,~$-$0.7] & $-$6.5~[$-$8.3,~$-$4.7] \\
+$\pm$2~kHz & New & Rabi, PPO $-$ tracker & $-$0.9~[$-$1.6,~$-$0.3] & $-$2.4~[$-$3.1,~$-$1.8] & $-$8.9~[$-$9.7,~$-$8.2] \\
+$\pm$2~kHz & Interim & PPO, dither $-$ Rabi & 12.4~[8.9,~15.0] & 13.6~[10.1,~16.3] & 12.6~[10.2,~14.8] \\
+$\pm$2~kHz & Interim & Dither, PPO $-$ tracker & $-$0.9~[$-$4.1,~1.3] & $-$0.7~[$-$4.1,~1.6] & $-$11.3~[$-$13.4,~$-$9.4] \\
+$\pm$2~kHz & Interim & Dither, PPO $-$ PID & $-$2.4~[$-$5.6,~$-$0.3] & $-$2.7~[$-$6.0,~$-$0.3] & $-$7.1~[$-$9.3,~$-$5.2] \\
+$\pm$2~kHz & Interim & Rabi, PPO $-$ tracker & $-$2.8~[$-$4.0,~$-$1.6] & $-$4.2~[$-$5.4,~$-$3.2] & $-$10.3~[$-$11.5,~$-$9.1] \\
+$\pm$2~kHz & Original & PPO, dither $-$ Rabi & 11.1~[9.5,~13.0] & 12.2~[10.6,~14.1] & 13.3~[11.1,~15.6] \\
+$\pm$2~kHz & Original & Dither, PPO $-$ tracker & $-$0.2~[$-$0.9,~0.5] & $-$0.1~[$-$1.0,~0.7] & $-$10.2~[$-$11.8,~$-$8.7] \\
+$\pm$2~kHz & Original & Dither, PPO $-$ PID & $-$1.7~[$-$2.4,~$-$1.0] & $-$2.1~[$-$3.0,~$-$1.3] & $-$6.1~[$-$7.7,~$-$4.6] \\
+$\pm$2~kHz & Original & Rabi, PPO $-$ tracker & $-$0.7~[$-$2.6,~0.7] & $-$2.3~[$-$4.0,~$-$0.8] & $-$9.9~[$-$11.8,~$-$8.3] \\
+\botrule
+\end{tabular}
+\footnotetext{Mean difference and 95\% bootstrap interval from 10,000 resamples of the models and of the episodes of the classical controllers}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Average lock (\%) at five tolerances, new models}\label{tab:S6}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{45.5pt}L{47.0pt}L{35.7pt}L{54.7pt}L{48.0pt}L{58.4pt}L{34.7pt}@{}}
+\toprule
+\textbf{Tests} & \textbf{Tolerance} & \textbf{PPO, dither} & \textbf{PPO, centered Rabi} & \textbf{Tracker, dither} & \textbf{Tracker, centered Rabi} & \textbf{PID, dither} \\
+\midrule
+One-factor & $\pm$0.5~kHz & 52.7 & 29.9 & 57.3 & 28.4 & 58.1 \\
+One-factor & $\pm$1~kHz & 78.7 & 54.1 & 81.2 & 51.5 & 82.8 \\
+One-factor & $\pm$2~kHz & 90.6 & 79.0 & 90.4 & 79.9 & 92.0 \\
+One-factor & $\pm$3.33~kHz & 94.4 & 86.5 & 94.5 & 91.3 & 94.8 \\
+One-factor & $\pm$5~kHz & 96.0 & 88.7 & 96.7 & 94.9 & 97.1 \\
+Joint grid & $\pm$0.5~kHz & 38.2 & 19.0 & 45.5 & 22.3 & 44.1 \\
+Joint grid & $\pm$1~kHz & 55.8 & 35.6 & 63.6 & 41.1 & 61.2 \\
+Joint grid & $\pm$2~kHz & 68.7 & 56.9 & 79.4 & 65.8 & 75.3 \\
+Joint grid & $\pm$3.33~kHz & 74.6 & 66.1 & 88.5 & 78.6 & 82.7 \\
+Joint grid & $\pm$5~kHz & 77.4 & 70.9 & 93.7 & 85.4 & 86.8 \\
+\botrule
+\end{tabular}
+\footnotetext{The tracker is the nominal Bayesian tracker}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Nominal condition: lock within $\pm$1~kHz (\%) and differences (percentage points)}\label{tab:S7}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{32.3pt}L{44.0pt}L{43.1pt}L{49.3pt}L{55.5pt}L{53.3pt}L{46.6pt}@{}}
+\toprule
+\textbf{Models} & \textbf{PPO, dither} & \textbf{PPO, Rabi} & \textbf{PPO, dither $-$ Rabi} & \textbf{Dither, PPO $-$ tracker} & \textbf{Dither, PPO $-$ PID} & \textbf{Rabi, PPO $-$ tracker} \\
+\midrule
+New & 92.0\newline [91.0,~93.1] & 65.5\newline [63.5,~67.6] & 26.5\newline [24.3,~28.7] & $-$3.1\newline [$-$4.2,~$-$2.0] & $-$3.1\newline [$-$4.1,~$-$2.0] & 9.4\newline [7.4,~11.4] \\
+Interim & 88.8\newline [80.3,~97.4] & 62.7\newline [58.9,~66.5] & 26.1\newline [17.2,~35.1] & $-$6.4\newline [$-$14.9,~2.2] & $-$6.3\newline [$-$14.8,~2.2] & 6.6\newline [2.8,~10.3] \\
+Original & 90.1\newline [88.0,~92.2] & 68.4\newline [65.2,~71.6] & 21.7\newline [18.1,~25.3] & $-$5.1\newline [$-$7.2,~$-$2.9] & $-$5.0\newline [$-$7.1,~$-$2.9] & 12.3\newline [9.1,~15.5] \\
+\botrule
+\end{tabular}
+\footnotetext{1,000 episodes. Mean and 95\% interval over ten models: Welch for the differences between probes, t for the others. The nominal tracker held 95.2\% with dither and 56.1\% with centered Rabi, the configured PID 95.1\%, hill climbing 61.2\%, the oracle 95.5\% and no control 13.5\%}
+\end{table}
+
+\clearpage
+\section{Scores of single models}\label{sec:S4}
+
+\begin{table}[!htbp]
+\caption{Score of every PPO model: lock within $\pm$1~kHz (\%)}\label{tab:S8}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}L{30.4pt}L{23.1pt}L{65.3pt}L{53.3pt}L{83.7pt}L{76.2pt}@{}}
+\toprule
+\textbf{Models} & \textbf{Seed} & \textbf{Dither, one-factor} & \textbf{Dither, joint grid} & \textbf{Centered Rabi, one-factor} & \textbf{Centered Rabi, joint grid} \\
+\midrule
+New & 2010 & 79.2 & 55.5 & 54.0 & 35.6 \\
+New & 2020 & 76.5 & 59.2 & 57.2 & 39.8 \\
+New & 2030 & 81.6 & 56.8 & 57.5 & 40.0 \\
+New & 2040 & 76.1 & 50.9 & 53.6 & 34.4 \\
+New & 2050 & 81.1 & 58.8 & 52.4 & 34.1 \\
+New & 2060 & 77.7 & 57.4 & 53.4 & 34.1 \\
+New & 2070 & 77.8 & 51.1 & 53.2 & 36.8 \\
+New & 2080 & 78.9 & 56.3 & 57.5 & 34.5 \\
+New & 2090 & 78.6 & 57.6 & 51.5 & 33.0 \\
+New & 2100 & 79.5 & 54.6 & 51.3 & 33.9 \\
+Interim & 101 & 79.3 & 53.8 & 53.5 & 34.8 \\
+Interim & 102 & 45.8 & 36.1 & 42.1 & 27.4 \\
+Interim & 103 & 74.5 & 56.2 & 46.9 & 31.0 \\
+Interim & 104 & 80.6 & 57.2 & 56.6 & 36.2 \\
+Interim & 105 & 78.7 & 53.0 & 53.2 & 35.3 \\
+Interim & 106 & 78.1 & 56.8 & 53.7 & 39.2 \\
+Interim & 107 & 81.3 & 57.5 & 55.9 & 39.7 \\
+Interim & 108 & 80.0 & 56.7 & 50.2 & 34.4 \\
+Interim & 109 & 80.7 & 56.6 & 53.9 & 36.5 \\
+Interim & 110 & 80.1 & 58.4 & 51.9 & 36.5 \\
+Original & 101 & 80.7 & 55.0 & 61.5 & 41.5 \\
+Original & 102 & 78.4 & 56.6 & 53.9 & 33.4 \\
+Original & 103 & 75.5 & 49.6 & 56.8 & 38.7 \\
+Original & 104 & 79.4 & 58.6 & 59.0 & 40.2 \\
+Original & 105 & 78.1 & 56.7 & 57.5 & 38.6 \\
+Original & 106 & 79.4 & 57.2 & 58.9 & 39.3 \\
+Original & 107 & 75.8 & 51.9 & 56.5 & 37.8 \\
+Original & 108 & 72.0 & 50.8 & 57.6 & 35.7 \\
+Original & 109 & 74.5 & 55.8 & 55.2 & 31.0 \\
+Original & 110 & 77.8 & 58.8 & 48.7 & 32.6 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{One-factor tests}\label{sec:S5}
+
+\begin{table}[!htbp]
+\caption{Every one-factor test with dither: lock within $\pm$1~kHz (\%)}\label{tab:S9}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}L{91.3pt}L{62.8pt}L{47.3pt}L{47.3pt}L{53.8pt}L{29.4pt}@{}}
+\toprule
+\textbf{Test} & \textbf{PPO, new models} & \textbf{Nominal tracker} & \textbf{Matched tracker} & \textbf{Configured PID} & \textbf{Oracle} \\
+\midrule
+Random walk\textsuperscript{a} & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.1 & 95.5 \\
+Ornstein--Uhlenbeck drift & 92.7~[91.2,~94.1] & 94.9 & 94.9 & 94.8 & 95.1 \\
+1/f-like drift & 74.6~[72.5,~76.6] & 76.5 & 76.3 & 76.3 & 76.3 \\
+Telegraph drift & 96.2~[95.8,~96.7] & 97.9 & 97.9 & 97.5 & 98.0 \\
+Sinusoidal drift & 98.9~[98.4,~99.4] & 99.9 & 99.9 & 99.9 & 99.9 \\
+Drift step 250~Hz & 99.7~[99.5,~99.9] & 100.0 & 100.0 & 100.0 & 100.0 \\
+Drift step 500~Hz\textsuperscript{a} & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.1 & 95.5 \\
+Drift step 1,000~Hz & 64.1~[62.6,~65.6] & 68.1 & 68.1 & 67.8 & 68.2 \\
+Drift step 2,000~Hz & 26.3~[22.2,~30.4] & 39.4 & 39.5 & 37.6 & 39.5 \\
+Drift step 4,000~Hz & 6.7~[6.1,~7.3] & 20.4 & 21.2 & 10.8 & 21.3 \\
+64 shots & 85.0~[83.1,~86.9] & 91.5 & 91.5 & 90.4 & 95.5 \\
+128 shots & 88.5~[87.1,~89.9] & 93.2 & 93.2 & 92.8 & 95.5 \\
+256 shots & 90.6~[89.4,~91.7] & 94.3 & 94.3 & 94.3 & 95.5 \\
+512 shots & 91.6~[90.5,~92.7] & 94.8 & 94.8 & 94.7 & 95.5 \\
+1,024 shots\textsuperscript{a} & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.1 & 95.5 \\
+4,096 shots & 92.5~[91.4,~93.5] & 95.4 & 95.4 & 95.3 & 95.5 \\
+16,384 shots & 92.5~[91.5,~93.6] & 95.5 & 95.5 & 95.4 & 95.5 \\
+Readout error 0\% & 91.7~[90.5,~92.9] & 95.2 & 95.2 & 95.2 & 95.5 \\
+Readout error 2\%\textsuperscript{a} & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.1 & 95.5 \\
+Readout error 5\% & 92.3~[91.4,~93.2] & 95.0 & 95.0 & 95.0 & 95.5 \\
+Readout error 10\% & 91.6~[90.2,~92.9] & 94.4 & 95.0 & 94.5 & 95.5 \\
+Readout error 20\% & 79.6~[65.8,~93.4] & 91.6 & 94.5 & 92.8 & 95.5 \\
+Delay 0 steps\textsuperscript{a} & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.1 & 95.5 \\
+Delay 1 step & 60.6~[50.2,~71.0] & 36.0 & 36.0 & 53.9 & 35.9 \\
+Delay 2 steps & 30.9~[22.0,~39.8] & 13.3 & 13.3 & 17.2 & 13.1 \\
+Delay 3 steps & 17.9~[11.6,~24.3] & 9.5 & 9.5 & 14.1 & 9.6 \\
+6-bit control & 89.4~[88.2,~90.6] & 92.7 & 92.7 & 92.6 & 93.1 \\
+8-bit control & 92.0~[90.9,~93.0] & 95.0 & 95.0 & 94.9 & 95.4 \\
+10-bit control & 92.0~[91.0,~93.1] & 95.2 & 95.2 & 95.0 & 95.5 \\
+12-bit control\textsuperscript{a} & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.1 & 95.5 \\
+16-bit control & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.0 & 95.4 \\
+Rabi rate 2.5~kHz & 68.6~[60.8,~76.4] & 33.5 & 95.3 & 78.0 & 95.5 \\
+Rabi rate 5~kHz\textsuperscript{a} & 92.1~[91.0,~93.1] & 95.2 & 95.2 & 95.1 & 95.5 \\
+Rabi rate 10~kHz & 32.4~[14.2,~50.6] & 86.9 & 94.1 & 83.7 & 95.5 \\
+\botrule
+\end{tabular}
+\footnotetext{\textsuperscript{a} Repeats the nominal condition. The t intervals are not limited to the range from 0 to 100\%}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Every one-factor test with centered Rabi: lock within $\pm$1~kHz (\%)}\label{tab:S10}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}L{91.3pt}L{63.5pt}L{48.5pt}L{48.5pt}L{43.7pt}L{36.6pt}@{}}
+\toprule
+\textbf{Test} & \textbf{PPO, new models} & \textbf{Nominal tracker} & \textbf{Matched tracker} & \textbf{Hill climbing} & \textbf{No control} \\
+\midrule
+Random walk\textsuperscript{a} & 65.6~[63.6,~67.7] & 55.9 & 55.9 & 61.1 & 13.8 \\
+Ornstein--Uhlenbeck drift & 68.9~[65.9,~71.9] & 57.7 & 66.1 & 61.1 & 45.6 \\
+1/f-like drift & 57.9~[56.6,~59.3] & 56.0 & 55.3 & 49.8 & 45.0 \\
+Telegraph drift & 71.9~[66.8,~76.9] & 84.0 & 83.9 & 63.1 & 18.4 \\
+Sinusoidal drift & 72.5~[68.5,~76.4] & 49.4 & 52.6 & 66.8 & 20.7 \\
+Drift step 250~Hz & 74.5~[69.1,~79.9] & 61.5 & 62.9 & 67.4 & 20.5 \\
+Drift step 500~Hz\textsuperscript{a} & 65.6~[63.6,~67.7] & 55.9 & 55.9 & 61.1 & 13.8 \\
+Drift step 1,000~Hz & 40.2~[38.4,~42.1] & 44.6 & 43.7 & 37.5 & 8.0 \\
+Drift step 2,000~Hz & 11.4~[10.2,~12.5] & 28.4 & 28.1 & 9.0 & 4.6 \\
+Drift step 4,000~Hz & 4.4~[4.2,~4.5] & 12.6 & 13.4 & 4.4 & 3.4 \\
+64 shots & 62.2~[60.6,~63.8] & 55.9 & 55.9 & 56.4 & 13.8 \\
+128 shots & 63.9~[62.2,~65.6] & 56.1 & 56.1 & 59.0 & 13.8 \\
+256 shots & 65.0~[63.1,~66.8] & 56.2 & 56.2 & 59.8 & 13.8 \\
+512 shots & 65.5~[63.6,~67.4] & 56.2 & 56.2 & 60.5 & 13.8 \\
+1,024 shots\textsuperscript{a} & 65.6~[63.6,~67.7] & 55.9 & 55.9 & 61.1 & 13.8 \\
+4,096 shots & 65.7~[63.6,~67.7] & 60.7 & 60.7 & 61.2 & 13.8 \\
+16,384 shots & 65.9~[63.7,~68.0] & 73.4 & 73.4 & 61.2 & 13.8 \\
+Readout error 0\% & 65.0~[63.5,~66.5] & 54.4 & 56.0 & 61.3 & 13.8 \\
+Readout error 2\%\textsuperscript{a} & 65.6~[63.6,~67.7] & 55.9 & 55.9 & 61.1 & 13.8 \\
+Readout error 5\% & 64.5~[61.6,~67.4] & 59.3 & 56.0 & 60.7 & 13.8 \\
+Readout error 10\% & 55.9~[50.6,~61.2] & 59.2 & 56.7 & 59.4 & 13.8 \\
+Readout error 20\% & 43.2~[36.0,~50.4] & 57.4 & 55.3 & 56.7 & 13.8 \\
+Delay 0 steps\textsuperscript{a} & 65.6~[63.6,~67.7] & 55.9 & 55.9 & 61.1 & 13.8 \\
+Delay 1 step & 0.4~[0.2,~0.6] & 39.2 & 39.2 & 4.8 & 13.8 \\
+Delay 2 steps & 16.5~[11.7,~21.3] & 14.9 & 14.9 & 3.3 & 13.8 \\
+Delay 3 steps & 5.4~[3.1,~7.7] & 11.1 & 11.1 & 4.2 & 13.8 \\
+6-bit control & 64.2~[62.2,~66.2] & 56.4 & 56.4 & 64.3 & 13.8 \\
+8-bit control & 65.8~[63.8,~67.7] & 56.7 & 56.7 & 61.5 & 13.8 \\
+10-bit control & 65.6~[63.6,~67.7] & 56.6 & 56.6 & 61.5 & 13.8 \\
+12-bit control\textsuperscript{a} & 65.6~[63.6,~67.7] & 55.9 & 55.9 & 61.1 & 13.8 \\
+16-bit control & 65.7~[63.7,~67.7] & 56.2 & 56.2 & 61.1 & 13.8 \\
+Rabi rate 2.5~kHz & 44.3~[42.1,~46.4] & 58.2 & 61.8 & 57.2 & 13.8 \\
+Rabi rate 5~kHz\textsuperscript{a} & 65.6~[63.6,~67.7] & 55.9 & 55.9 & 61.1 & 13.8 \\
+Rabi rate 10~kHz & 35.7~[30.6,~40.9] & 27.7 & 56.3 & 44.4 & 13.8 \\
+\botrule
+\end{tabular}
+\footnotetext{\textsuperscript{a} Repeats the nominal condition}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Every one-factor test for the original and interim PPO models: lock within $\pm$1~kHz (\%)}\label{tab:S11}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}L{91.3pt}L{61.2pt}L{63.6pt}L{60.7pt}L{63.2pt}@{}}
+\toprule
+\textbf{Test} & \textbf{Original, dither} & \textbf{Original, centered Rabi} & \textbf{Interim, dither} & \textbf{Interim, centered Rabi} \\
+\midrule
+Random walk\textsuperscript{a} & 90.1~[88.0,~92.3] & 68.5~[65.4,~71.6] & 88.8~[80.2,~97.5] & 62.6~[58.9,~66.3] \\
+Ornstein--Uhlenbeck drift & 91.5~[90.1,~92.9] & 73.3~[72.1,~74.6] & 87.8~[74.7,~100.9] & 65.2~[59.2,~71.2] \\
+1/f-like drift & 73.3~[71.7,~74.8] & 59.9~[59.1,~60.7] & 71.9~[63.6,~80.3] & 55.7~[52.6,~58.9] \\
+Telegraph drift & 95.3~[93.5,~97.1] & 80.0~[76.8,~83.2] & 90.1~[76.6,~103.5] & 68.8~[60.4,~77.2] \\
+Sinusoidal drift & 98.0~[96.4,~99.6] & 76.2~[73.7,~78.7] & 93.5~[81.7,~105.4] & 66.6~[60.2,~73.0] \\
+Drift step 250~Hz & 98.8~[97.3,~100.3] & 82.7~[79.0,~86.3] & 94.0~[81.1,~106.9] & 71.1~[62.5,~79.8] \\
+Drift step 500~Hz\textsuperscript{a} & 90.1~[88.0,~92.3] & 68.5~[65.4,~71.6] & 88.8~[80.2,~97.5] & 62.6~[58.9,~66.3] \\
+Drift step 1,000~Hz & 62.9~[61.1,~64.7] & 39.0~[35.7,~42.4] & 62.9~[60.0,~65.8] & 39.3~[37.4,~41.2] \\
+Drift step 2,000~Hz & 27.2~[23.8,~30.5] & 10.5~[9.4,~11.7] & 25.9~[22.5,~29.2] & 11.1~[10.2,~12.0] \\
+Drift step 4,000~Hz & 6.8~[6.2,~7.4] & 4.3~[4.1,~4.4] & 6.8~[6.5,~7.1] & 4.3~[4.1,~4.4] \\
+64 shots & 83.7~[81.5,~85.8] & 64.3~[61.3,~67.4] & 83.0~[74.7,~91.2] & 59.7~[56.5,~62.9] \\
+128 shots & 86.9~[84.8,~88.9] & 66.6~[63.6,~69.7] & 85.9~[77.4,~94.3] & 61.4~[58.0,~64.8] \\
+256 shots & 88.7~[86.6,~90.8] & 67.7~[64.7,~70.6] & 87.6~[79.0,~96.2] & 61.8~[58.2,~65.5] \\
+512 shots & 89.6~[87.5,~91.8] & 68.4~[65.3,~71.4] & 88.4~[79.7,~97.1] & 62.4~[58.8,~66.1] \\
+1,024 shots\textsuperscript{a} & 90.1~[88.0,~92.3] & 68.5~[65.4,~71.6] & 88.8~[80.2,~97.5] & 62.6~[58.9,~66.3] \\
+4,096 shots & 90.5~[88.3,~92.7] & 68.7~[65.6,~71.7] & 89.2~[80.5,~97.9] & 63.0~[59.2,~66.7] \\
+16,384 shots & 90.6~[88.4,~92.8] & 68.9~[65.8,~72.1] & 89.3~[80.5,~98.0] & 62.9~[59.1,~66.7] \\
+Readout error 0\% & 90.4~[88.3,~92.4] & 68.6~[65.6,~71.6] & 88.6~[79.6,~97.5] & 62.5~[59.2,~65.7] \\
+Readout error 2\%\textsuperscript{a} & 90.1~[88.0,~92.3] & 68.5~[65.4,~71.6] & 88.8~[80.2,~97.5] & 62.6~[58.9,~66.3] \\
+Readout error 5\% & 89.5~[87.0,~92.0] & 66.5~[62.1,~71.0] & 89.0~[80.7,~97.3] & 62.5~[57.9,~67.2] \\
+Readout error 10\% & 87.8~[84.3,~91.3] & 58.7~[51.1,~66.3] & 88.3~[80.8,~95.8] & 58.7~[53.9,~63.5] \\
+Readout error 20\% & 79.0~[69.5,~88.6] & 42.2~[36.9,~47.4] & 79.9~[73.3,~86.6] & 44.0~[38.9,~49.1] \\
+Delay 0 steps\textsuperscript{a} & 90.1~[88.0,~92.3] & 68.5~[65.4,~71.6] & 88.8~[80.2,~97.5] & 62.6~[58.9,~66.3] \\
+Delay 1 step & 52.4~[43.0,~61.8] & 0.5~[0.1,~0.9] & 60.3~[50.1,~70.5] & 0.9~[$-$0.1,~1.8] \\
+Delay 2 steps & 25.7~[20.4,~31.1] & 18.8~[11.7,~25.8] & 30.2~[21.7,~38.6] & 13.4~[8.9,~17.9] \\
+Delay 3 steps & 14.4~[9.8,~19.1] & 4.3~[2.9,~5.6] & 15.1~[9.5,~20.8] & 5.6~[3.7,~7.6] \\
+6-bit control & 87.6~[85.4,~89.9] & 66.6~[63.8,~69.5] & 86.3~[77.6,~95.0] & 61.7~[58.2,~65.3] \\
+8-bit control & 90.0~[87.8,~92.2] & 68.6~[65.6,~71.6] & 88.8~[80.4,~97.3] & 62.7~[58.9,~66.6] \\
+10-bit control & 90.1~[87.9,~92.3] & 68.6~[65.5,~71.7] & 88.8~[80.1,~97.5] & 62.8~[59.1,~66.5] \\
+12-bit control\textsuperscript{a} & 90.1~[88.0,~92.3] & 68.5~[65.4,~71.6] & 88.8~[80.2,~97.5] & 62.6~[58.9,~66.3] \\
+16-bit control & 90.1~[87.9,~92.3] & 68.5~[65.4,~71.5] & 88.8~[80.0,~97.5] & 62.9~[59.2,~66.6] \\
+Rabi rate 2.5~kHz & 75.0~[67.3,~82.7] & 41.8~[36.7,~46.9] & 61.5~[49.1,~74.0] & 39.1~[35.5,~42.7] \\
+Rabi rate 5~kHz\textsuperscript{a} & 90.1~[88.0,~92.3] & 68.5~[65.4,~71.6] & 88.8~[80.2,~97.5] & 62.6~[58.9,~66.3] \\
+Rabi rate 10~kHz & 36.5~[20.7,~52.3] & 40.1~[35.7,~44.4] & 37.1~[27.1,~47.0] & 31.9~[25.7,~38.1] \\
+\botrule
+\end{tabular}
+\footnotetext{\textsuperscript{a} Repeats the nominal condition}
+\end{table}
+
+\clearpage
+\section{Joint grid}\label{sec:S6}
+
+\begin{table}[!htbp]
+\caption{Every joint-grid condition with dither: lock within $\pm$1~kHz (\%)}\label{tab:S12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{73.1pt}L{69.7pt}L{50.4pt}L{50.4pt}L{57.3pt}L{31.2pt}@{}}
+\toprule
+\textbf{Drift step, readout error} & \textbf{PPO, new models} & \textbf{Nominal tracker} & \textbf{Matched tracker} & \textbf{Configured PID} & \textbf{Oracle} \\
+\midrule
+250~Hz, 0\% & 99.6~[99.4,~99.8] & 100.0 & 100.0 & 100.0 & 100.0 \\
+250~Hz, 2\% & 99.7~[99.5,~99.9] & 100.0 & 100.0 & 100.0 & 100.0 \\
+250~Hz, 5\% & 99.7~[99.6,~99.9] & 100.0 & 100.0 & 100.0 & 100.0 \\
+250~Hz, 10\% & 99.6~[99.2,~100.0] & 100.0 & 100.0 & 100.0 & 100.0 \\
+250~Hz, 20\% & 88.4~[72.2,~104.5] & 99.9 & 100.0 & 99.9 & 100.0 \\
+500~Hz, 0\% & 91.9~[90.8,~93.1] & 95.2 & 95.1 & 95.1 & 95.4 \\
+500~Hz, 2\% & 92.2~[91.1,~93.3] & 95.2 & 95.2 & 95.1 & 95.4 \\
+500~Hz, 5\% & 92.4~[91.5,~93.3] & 94.9 & 95.0 & 94.8 & 95.4 \\
+500~Hz, 10\% & 91.8~[90.5,~93.1] & 94.5 & 94.9 & 94.5 & 95.4 \\
+500~Hz, 20\% & 79.7~[65.9,~93.5] & 91.9 & 94.4 & 92.8 & 95.4 \\
+1,000~Hz, 0\% & 64.2~[62.9,~65.5] & 68.2 & 68.2 & 68.0 & 68.3 \\
+1,000~Hz, 2\% & 64.2~[62.8,~65.5] & 68.3 & 68.1 & 67.9 & 68.3 \\
+1,000~Hz, 5\% & 64.1~[62.6,~65.5] & 68.0 & 68.0 & 67.7 & 68.3 \\
+1,000~Hz, 10\% & 62.8~[60.9,~64.7] & 66.2 & 68.0 & 66.5 & 68.3 \\
+1,000~Hz, 20\% & 54.2~[46.2,~62.2] & 61.1 & 67.8 & 62.8 & 68.3 \\
+2,000~Hz, 0\% & 27.3~[23.7,~30.9] & 38.9 & 38.8 & 37.3 & 38.9 \\
+2,000~Hz, 2\% & 26.5~[22.5,~30.5] & 38.8 & 38.9 & 36.7 & 38.9 \\
+2,000~Hz, 5\% & 25.5~[21.2,~29.7] & 38.5 & 38.8 & 36.2 & 38.9 \\
+2,000~Hz, 10\% & 23.2~[18.4,~28.0] & 38.1 & 38.7 & 34.7 & 38.9 \\
+2,000~Hz, 20\% & 16.9~[12.0,~21.8] & 35.4 & 38.7 & 30.6 & 38.9 \\
+4,000~Hz, 0\% & 6.4~[5.6,~7.2] & 20.4 & 21.1 & 11.2 & 21.1 \\
+4,000~Hz, 2\% & 6.4~[5.6,~7.2] & 20.2 & 21.0 & 10.8 & 21.1 \\
+4,000~Hz, 5\% & 6.4~[5.7,~7.2] & 20.2 & 21.0 & 10.7 & 21.1 \\
+4,000~Hz, 10\% & 6.3~[5.6,~7.0] & 19.5 & 20.7 & 9.9 & 21.1 \\
+4,000~Hz, 20\% & 6.0~[5.3,~6.7] & 17.9 & 20.8 & 7.9 & 21.1 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Every joint-grid condition with centered Rabi: lock within $\pm$1~kHz (\%)}\label{tab:S13}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{75.3pt}L{67.7pt}L{51.7pt}L{51.7pt}L{46.6pt}L{39.0pt}@{}}
+\toprule
+\textbf{Drift step, readout error} & \textbf{PPO, new models} & \textbf{Nominal tracker} & \textbf{Matched tracker} & \textbf{Hill climbing} & \textbf{No control} \\
+\midrule
+250~Hz, 0\% & 74.5~[70.3,~78.7] & 61.0 & 62.8 & 68.3 & 24.1 \\
+250~Hz, 2\% & 75.2~[69.8,~80.7] & 60.7 & 62.8 & 67.8 & 24.1 \\
+250~Hz, 5\% & 73.3~[66.3,~80.4] & 63.7 & 61.6 & 66.8 & 24.1 \\
+250~Hz, 10\% & 55.6~[43.2,~67.9] & 65.3 & 62.2 & 65.4 & 24.1 \\
+250~Hz, 20\% & 35.5~[23.0,~48.0] & 69.9 & 64.9 & 61.4 & 24.1 \\
+500~Hz, 0\% & 65.5~[63.8,~67.1] & 54.6 & 56.4 & 61.0 & 16.2 \\
+500~Hz, 2\% & 66.3~[64.2,~68.3] & 55.7 & 55.7 & 61.0 & 16.2 \\
+500~Hz, 5\% & 65.2~[62.3,~68.1] & 59.4 & 56.5 & 60.4 & 16.2 \\
+500~Hz, 10\% & 56.1~[50.6,~61.7] & 59.8 & 56.7 & 59.3 & 16.2 \\
+500~Hz, 20\% & 43.0~[35.8,~50.3] & 57.5 & 54.9 & 56.9 & 16.2 \\
+1,000~Hz, 0\% & 40.7~[38.9,~42.5] & 43.1 & 43.2 & 39.0 & 9.2 \\
+1,000~Hz, 2\% & 41.0~[39.2,~42.7] & 44.9 & 43.6 & 38.3 & 9.2 \\
+1,000~Hz, 5\% & 41.0~[39.5,~42.5] & 46.3 & 43.7 & 38.2 & 9.2 \\
+1,000~Hz, 10\% & 40.5~[39.0,~41.9] & 45.2 & 43.6 & 37.5 & 9.2 \\
+1,000~Hz, 20\% & 35.6~[32.5,~38.7] & 42.2 & 44.0 & 36.4 & 9.2 \\
+2,000~Hz, 0\% & 11.9~[10.6,~13.3] & 27.2 & 27.1 & 9.3 & 4.8 \\
+2,000~Hz, 2\% & 11.8~[10.4,~13.1] & 28.4 & 27.8 & 9.3 & 4.8 \\
+2,000~Hz, 5\% & 12.1~[11.0,~13.2] & 28.1 & 27.6 & 9.2 & 4.8 \\
+2,000~Hz, 10\% & 12.1~[10.9,~13.3] & 27.5 & 27.6 & 8.4 & 4.8 \\
+2,000~Hz, 20\% & 11.2~[10.1,~12.4] & 25.5 & 26.7 & 8.3 & 4.8 \\
+4,000~Hz, 0\% & 4.5~[4.3,~4.7] & 12.9 & 13.6 & 3.8 & 3.4 \\
+4,000~Hz, 2\% & 4.5~[4.3,~4.6] & 12.8 & 13.3 & 4.5 & 3.4 \\
+4,000~Hz, 5\% & 4.5~[4.3,~4.7] & 12.0 & 13.3 & 4.4 & 3.4 \\
+4,000~Hz, 10\% & 4.4~[4.2,~4.6] & 12.6 & 12.8 & 4.3 & 3.4 \\
+4,000~Hz, 20\% & 4.5~[4.2,~4.8] & 12.2 & 13.2 & 4.5 & 3.4 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Hill climbing}\label{sec:S7}
+
+The first plan also included a simple rule for centered Rabi. It moves the drive by 1~kHz per step in one direction and reverses when the measured fraction falls by more than 0.02. It averaged 51.3\% in the one-factor tests and 35.3\% on the joint grid. PPO with the same probe was ahead of it by 2.8 points [1.1, 4.5] and 0.3 points [$-$1.5, 2.0]. Tables~\ref{tab:S10} and~\ref{tab:S13} give its score in every test. This comparison was not planned.
+
+\FloatBarrier
+\section{Check with Qiskit Aer}\label{sec:S8}
+
+Our simulator calculates the probability of each outcome and draws the counts from a binomial distribution. To check this code, we ran the same measurements as circuits in Qiskit Aer 0.14.2, the simulator that belongs to Qiskit \citep{javadi2024}. Both use the same model of the pulses and the readout, so the check covers our implementation but not the physical assumptions.
+
+We first compared single measurements at 11 detunings between $-$25 and 25~kHz, with 200 repeats of each. For the three probes this gives 55 comparisons. The mean fractions differed by at most 0.004, and all intervals lay within the margin of $\pm$0.02 set in advance. We then ran the full control loop in the nominal condition. All differences in lock were at most 0.13 points, and all intervals lay within the margin of $\pm$5 points set in advance (Table~\ref{tab:S14}).
+
+\begin{table}[!htbp]
+\caption{Lock with Qiskit Aer minus lock with our simulator (percentage points)}\label{tab:S14}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{68.5pt}L{111.5pt}L{83.9pt}L{84.1pt}@{}}
+\toprule
+\textbf{Probe} & \textbf{Controller} & \textbf{Difference} & \textbf{Resampled over} \\
+\midrule
+Centered Rabi & PPO, five original models & $-$0.13~[$-$0.31,~0.08] & Models \\
+Centered Rabi & Hill climbing & $-$0.07~[$-$0.35,~0.21] & Episodes \\
+Dither & PPO, five original models & 0.05~[$-$0.01,~0.12] & Models \\
+Dither & Configured PID & 0.04~[$-$0.06,~0.13] & Episodes \\
+Ramsey & PPO, five original models & 0.01~[$-$0.08,~0.07] & Models \\
+Ramsey & Configured PID & $-$0.02~[$-$0.18,~0.14] & Episodes \\
+\botrule
+\end{tabular}
+\footnotetext{Nominal condition, 400 matched episodes. Brackets give 95\% bootstrap intervals}
+\end{table}
+
+\FloatBarrier
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,454 @@
+% Manuscript
+% Written by build_tex.py from the same text as the Word file. Compile with: pdflatex, bibtex, pdflatex, pdflatex
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{placeins}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Passages that the authors still have to complete. Remove the command and its uses before submission.
+\newcommand{\authortodo}[1]{\par\noindent\colorbox{yellow}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\medskip}
+
+\raggedbottom
+
+\begin{document}
+\title[Probe and controller effects in simulated qubit frequency tracking]{Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control}
+
+%% Author to complete: names of all authors, affiliations with city and country, ORCID numbers, and the name and e-mail address of the corresponding author.
+\author*[1]{\fnm{[First name]} \sur{[Surname]}}\email{[corresponding author's e-mail]}
+
+\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}
+
+\abstract{The frequency of a qubit drifts, and feedback can keep the drive on resonance. Reinforcement learning is one way to design this feedback, but its success also depends on what is measured. To separate the influence of the measurement from that of the controller, we compare, in simulation, agents trained with proximal policy optimization (PPO), a Bayesian tracker and a proportional--integral--derivative (PID) controller, all under the same drift and with the same number of shots. The measurement is either a single Rabi probe at the drive frequency or a two-point dither, which measures on both sides of it. The main outcome is the share of time steps with an error within $\pm$1~kHz. With ten newly trained models per probe, the dither raised this share for PPO by 24.5 percentage points (95\% interval 22.5 to 26.5) in 34 tests that change one factor at a time, and by 20.2 points (17.7 to 22.7) on a grid of 25 combinations of drift and readout error. For a given probe, PPO and the classical controllers differed by 2.5 to 7.8 points. PPO was behind both of them with the dither, and with the single probe its order relative to the tracker depended on the tests. In three further settings, measuring on one fixed side served the Bayesian tracker about as well as the dither once the readout error was calibrated. The pulses were ideal, so these results do not predict the performance of a real device.}
+
+\keywords{Qubit frequency drift, Feedback control, Reinforcement learning, Proximal policy optimization, Bayesian estimation, Quantum control}
+
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+The transition frequency of a qubit does not stay fixed. In superconducting qubits it shows 1/f noise \citep{burnett2019} and can switch between distinct levels \citep{schlor2019,berritta2026b}, and in a semiconductor spin qubit it was found to diffuse \citep{shulman2014}. The errors of quantum processors also vary in time, although the most common tools for measuring them assume that they are constant \citep{proctor2020}. One remedy is feedback, in which the frequency is measured repeatedly and the drive or the qubit is corrected. In a transmon qubit, feedback of this kind raised the coherence time by 26\% and lowered the error of single-qubit gates \citep{vepsalainen2022}.
+
+Reinforcement learning has been proposed as a way to design quantum control of this kind, because an agent can learn from measurement outcomes alone, without a model of the device \citep{sivak2022}. Trained agents have designed gates for a superconducting processor \citep{baum2021} and initialized a superconducting qubit in real time \citep{reuer2023}. More recently, an agent adjusted the control settings of a processor during error correction and made it more stable while drift was added on purpose \citep{sivak2026}.
+
+A feedback loop needs a suitable measurement and a rule that turns it into a correction. The choice of measurement has a long history in optical clocks. The response to a pulse is symmetric about the resonance, so a measurement at its center does not reveal the direction of a small error \citep{degen2017}. Clocks measure on the sides of the line instead, often on both, and use the difference as the error signal \citep{ludlow2015,nicholson2015}. A study that changes only the controller cannot tell how much of the performance is due to the measurement. For qubits, a recent preprint compares pulses within the same simple feedback rule \citep{oren2026}, and other work compares ways of estimating the frequency \citep{berritta2024b}. In our literature search, completed in December 2026, we found no study of qubit frequency tracking that varies both the probe and the controller under the same drift and with the same number of shots.
+
+This paper makes that comparison in simulation. The probe is either a single Rabi measurement at the drive frequency, called centered Rabi, or a two-point dither that spends half of the shots on each side. Each probe is combined with an agent trained by proximal policy optimization (PPO) and with a Bayesian tracker, and a proportional--integral--derivative (PID) controller on the dither serves as a further reference. We ask how much PPO gains from the dither, how it compares with the classical controllers on the same probe, and whether the answers hold for newly trained models and when drift and readout error change together.
+
+The comparison covers 34 tests that change one factor at a time and a grid of 25 combinations of drift and readout error. We score each controller by its lock, the share of time steps with an error within $\pm$1~kHz. The dither raised the average lock of PPO by 24.5 percentage points on the first set of tests and by 20.2 on the second. The gap between PPO and a classical controller on the same probe was smaller, 2.5 to 7.8 points. With dither, PPO trailed both classical controllers on both sets, and with centered Rabi it led the tracker on the first set but not on the second.
+
+Our original PPO models turned out to have been trained on repeated and shared data. We therefore trained new models without this fault. The numbers above are theirs, and we report every set. We also tested the Bayesian tracker with a probe on one fixed side of the resonance, called the fixed flank. In the three settings tested, the advantage of the dither over this flank came from an uncalibrated readout.
+
+The dither itself is not new, and all results come from simulation. We make no claim about the performance of a real device or about a quantum advantage.
+
+\section{Related work}\label{sec:2}
+
+\subsection{Real-time frequency estimation}\label{sec:2.1}
+
+Several experiments follow a qubit frequency with estimation and feedback. \citet{shulman2014} used a Bayesian method to estimate the splitting of a spin qubit faster than its surroundings changed, and lengthened its coherence time from tens of nanoseconds to more than 2~\textmu{}s. Later work on spin qubits followed two fluctuating parameters at once \citep{berritta2024a}, and added a physical model of the drift and measurement times that adapt to earlier outcomes \citep{berritta2024b}. In superconducting qubits, \citet{vepsalainen2022} estimated the offset from repeated Ramsey measurements, while \citet{berritta2025} chose each measurement so that it divides the likely frequencies in two, much like a binary search. For a qubit that jumps between two frequencies, a single measurement can be enough to correct it \citep{berritta2026b}.
+
+Most of these studies improve the estimator or the measurement sequence on a device. The pulse itself has been studied in simulation by \citet{oren2026}, who tracked a fluctuating frequency with single-shot Ramsey measurements and with a shaped pulse whose response is close to a step, and found a lower noise floor for the shaped pulse. Our Bayesian tracker, which serves as a model-based reference for the learned controller, uses a fixed probe and is therefore simpler than the estimators above.
+
+\subsection{Drift control and clock servos}\label{sec:2.2}
+
+Other work detects or corrects drift in the errors of gates and circuits. \citet{proctor2020} detected drift from its spectrum in experiments on a trapped-ion qubit, and then reduced it. In a recent preprint, a variant of linear--quadratic--Gaussian control regulated the gates of a superconducting processor over a week \citep{marceaux2026}. Another preprint proposes two calibration protocols, one of which updates the settings after every shot, and tests them in numerical simulations \citep{magann2025}.
+
+Optical clocks solve a closely related problem, since a laser has to follow an atomic resonance. A common servo measures on both sides of the line and integrates the difference \citep{ludlow2015}, and one strontium clock feeds this difference to a digital PID controller \citep{nicholson2015}. If the sides are always measured in the same order, correlated noise can lead to servo errors \citep{lindvall2023}.
+
+\subsection{Learning in measurement and control}\label{sec:2.3}
+
+Machine learning is now used in many parts of quantum technology, from the analysis of measurements to feedback \citep{krenn2023}. In estimation, networks have been trained to choose the measurement settings while a Bayesian method processes the outcomes \citep{fiderer2021,belliardo2024}. Our setting is the reverse, with a fixed measurement and a learned agent that chooses the correction. \citet{borah2021} compared an agent with Bayesian feedback in simulation, although for a different task, the cooling of a system in a double-well potential. The closest example we found in form is an optical cavity, where an agent trained with Q-learning kept a laser locked for eight days on average despite slow drift \citep{fazzari2024}.
+
+\subsection{Evaluation of learned controllers}\label{sec:2.4}
+
+Results of reinforcement learning vary between training runs. Changing only the random seed can give statistically different results \citep{henderson2018}, and averages over a few runs can mislead when no uncertainty is given \citep{agarwal2021}. Simple methods can also be stronger than expected. On standard control tasks, a random search over linear policies matched the sample efficiency of the best methods of its time \citep{mania2018}. For these reasons we trained ten models for each probe and each set, report intervals over models, and compare PPO with classical controllers on the same test episodes.
+
+\section{Methods}\label{sec:3}
+
+\subsection{Tracking task}\label{sec:3.1}
+
+We simulate one qubit whose transition frequency drifts, and a controller that tries to keep the drive on resonance. All frequencies are offsets from a fixed nominal frequency. At step $t$ the qubit has the true offset $x_t$, the drive has the offset $u_t$, and the tracking error is
+
+\begin{equation}
+e_t = x_t - u_t\label{eq:1}
+\end{equation}
+
+\noindent
+Each step follows the same order (Fig.~\ref{fig:1}a). From the measurements made so far, the controller chooses an action $a_t$ between $-$1 and 1, which moves the drive by up to $\Delta_{\max} = 3$ kHz:
+
+\begin{equation}
+u_t = Q\left( u_{t-1} + \Delta_{\max} a_t \right)\label{eq:2}
+\end{equation}
+
+\noindent
+Here $Q$ rounds to the resolution of a 12-bit control over $\pm$25~kHz, which is 12.2~Hz, and limits the result to that range. The qubit then drifts, and the probe measures it with the new error $e_t$. In the nominal condition the drift is a random walk,
+
+\begin{equation}
+x_t = x_{t-1} + \sigma \xi_t, \qquad \xi_t \sim \mathcal{N}(0, 1)\label{eq:3}
+\end{equation}
+
+\noindent
+with a step size $\sigma$ of 500~Hz, also limited to $\pm$25~kHz. Table~\ref{tab:1} lists the other nominal settings and types of drift. Diffusion like that of a random walk \citep{shulman2014}, 1/f noise \citep{burnett2019} and telegraph switching \citep{schlor2019} have been observed in the frequencies of solid-state qubits. The other two types are added as further test cases. Because the qubit drifts after the drive has moved, a controller that knew $x_{t-1}$ exactly would still be left with one drift step of error.
+
+An episode has 200 steps and starts with the drive at zero, the qubit at a random offset within $\pm$5~kHz, and one measurement. The first 20 steps are left out of every score. The main outcome is the lock, the share of the remaining 180 steps with an error within $\pm$1~kHz:
+
+\begin{equation}
+L = \frac{1}{180} \sum_{t=21}^{200} \mathbf{1}\left( \left| e_t \right| \leq 1\ \mathrm{kHz} \right)\label{eq:4}
+\end{equation}
+
+\subsection{Probes}\label{sec:3.2}
+
+Every probe uses the same rectangular $\pi$ pulse. For a drive detuned by $\Delta$ and a Rabi rate $\Omega$, both in hertz, Rabi's solution gives the excitation probability \citep{degen2017}
+
+\begin{equation}
+P(\Delta) = \frac{\Omega^2}{\Omega^2 + \Delta^2} \sin^2\left( \frac{\pi}{2} \sqrt{1 + \frac{\Delta^2}{\Omega^2}} \right)\label{eq:5}
+\end{equation}
+
+\noindent
+Readout errors change this to $p = \varepsilon_{01} + (1 - \varepsilon_{01} - \varepsilon_{10}) P$, where $\varepsilon_{01}$ is the chance of reading 1 from state 0 and $\varepsilon_{10}$ the chance of reading 0 from state 1. Both are 2\% in the nominal condition. The counts are binomial draws with probability $p$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig1.pdf}
+\caption{Control loop and probes. \textbf{a} One control step: the controller moves the drive, the qubit drifts, and the probe returns counts that depend on the tracking error. \textbf{b} Points on the resonance that each probe measures when the tracking error is zero: the peak for centered Rabi (diamond), both sides for two-point dither (filled circles) and one side for the fixed flank (ring). \textbf{c} Expected signal against tracking error: the outcome probability for centered Rabi and the fixed flank, and the difference between the two sides for dither. \textbf{d} Local Fisher information per shot. The gray band marks $\pm$1~kHz. Analytic curves for the nominal settings: Rabi rate 5~kHz, probe shift 2.5~kHz, 2\% readout error}\label{fig:1}
+\end{figure}
+
+We compare three ways to spend the shots of one step (Fig.~\ref{fig:1}b). Centered Rabi takes all 1,024 shots at the drive frequency, so $\Delta = e_t$. The two-point dither takes 512 shots with the drive shifted by $+\delta$ and 512 with it shifted by $-\delta$, where $\delta = 2.5$ kHz. The difference between the two measured fractions gives the direction of the error (Fig.~\ref{fig:1}c). Two-sided probing of this kind is long established in optical clocks \citep{nicholson2015,ludlow2015}.
+
+The third probe, the fixed flank, takes all 1,024 shots with the drive shifted by $+\delta$. It was tested only with the Bayesian tracker, in the follow-up described in Section~\ref{sec:3.6}.
+
+To compare the probes without a controller, we calculate the Fisher information about the error in one shot. It sets the lower bound on the uncertainty of any unbiased estimate \citep{degen2017}. For a readout of 0 or 1 it is
+
+\begin{equation}
+I(e) = \frac{1}{p\,(1 - p)} \left( \frac{\partial p}{\partial e} \right)^2\label{eq:6}
+\end{equation}
+
+\noindent
+For dither, $I$ is the average over its two sides. The result in Fig.~\ref{fig:1}d describes the measurement alone and does not show what a trained controller uses.
+
+The measurement model is idealized. The pulse has no relaxation, dephasing or amplitude error, and at the nominal Rabi rate of 5~kHz it lasts 100~\textmu{}s, so real qubits would need coherence times well above that for the model to hold. The drift per step is fixed, which means that a test with more shots does not include the extra drift that a longer measurement would allow. We also match the number of shots rather than the measurement time. The pulses alone take 0.1 s per step at 1,024 shots, before any reset, readout or frequency switching.
+
+\begin{table}[!htbp]
+\caption{Nominal settings and the values used in the one-factor tests}\label{tab:1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{117.8pt}L{47.8pt}L{190.4pt}@{}}
+\toprule
+\textbf{Setting} & \textbf{Nominal} & \textbf{Values tested} \\
+\midrule
+Type of drift & Random walk & Random walk, Ornstein--Uhlenbeck\textsuperscript{a}, 1/f-like\textsuperscript{b}, telegraph\textsuperscript{c}, sinusoidal\textsuperscript{d} \\
+Drift step $\sigma$ & 500~Hz & 250, 500, 1,000, 2,000, 4,000~Hz \\
+Readout error, both directions & 2\% & 0, 2, 5, 10, 20\% \\
+Shots per step & 1,024 & 64, 128, 256, 512, 1,024, 4,096, 16,384 \\
+Action delay & 0 steps & 0, 1, 2, 3 steps \\
+Control resolution & 12~bits & 6, 8, 10, 12, 16~bits \\
+Rabi rate $\Omega$ & 5~kHz & 2.5, 5, 10~kHz \\
+Probe shift $\delta$ & 2.5~kHz & Not varied \\
+Largest change per step $\Delta_{\max}$ & 3~kHz & Not varied \\
+\botrule
+\end{tabular}
+\footnotetext{\textsuperscript{a} Pulled back toward zero by 5\% of the offset per step. \textsuperscript{b} Sum of six Ornstein--Uhlenbeck processes with rates from 0.005 to 0.5 per step. Many sources with widely spread rates add up to 1/f noise \citep{paladino2014}. \textsuperscript{c} Jumps between two levels 3~kHz apart with a probability of 2\% per step. \textsuperscript{d} Amplitude 3~kHz and a period of 60 to 120 steps. Types c and d also include a small correlated noise that scales with $\sigma$}
+\end{table}
+
+\subsection{Controllers}\label{sec:3.3}
+
+Table~\ref{tab:2} compares the controllers. All of them act through Eq.~\ref{eq:2}, with the same limits, and none except the oracle has access to the true frequency when it is tested.
+
+\paragraph{PPO}
+The learned controller is a neural network trained with proximal policy optimization \citep{schulman2017}. At each step it receives the drive offset, its previous action and the scaled probe signals. For centered Rabi these are the measured fraction and its change since the last step, which is available from the third measurement and zero before that. For dither they are the two fractions and their difference. It has no other memory and is not told which test it is in.
+
+\paragraph{Bayesian tracker}
+The tracker keeps a probability for each of 601 frequencies between $-$30 and 30~kHz, starting from a normal distribution with a standard deviation of 8~kHz. At each step it spreads the probabilities by the assumed drift, updates them with the binomial likelihood of the counts, and moves the drive toward the mean of the main peak, taken within 5~kHz of its maximum. With centered Rabi both sides of the resonance fit the first counts equally well, so the tracker starts by picking one of two tied peaks. It assumes the nominal drift, readout error and Rabi rate in every test, so we call it the nominal Bayesian tracker. A second version, which is given the true values of each test, is reported as a check. Neither version models an action delay.
+
+\paragraph{PID}
+The PID controller acts on twice the difference between the two measured fractions of the dither, and its integral term is limited to $\pm$1. It is not used with centered Rabi, because that signal does not show the direction of the error. Its gains were chosen from 36 combinations by their lock on 200 separate tuning episodes in the nominal condition. In one of the 34 one-factor tests, the Ornstein--Uhlenbeck drift, it used gains tuned for that type of drift. We call it the configured PID, because other gains could give other results.
+
+\paragraph{Reference points}
+Without control the drive stays at zero. A simple hill-climbing rule for centered Rabi is described in the Supplement. The oracle moves the drive toward the previous true offset $x_{t-1}$, with the same limits, rounding and delay as the other controllers. It serves as a reference but not as an upper bound, because an action delay also delays its corrections.
+
+\begin{table}[!htbp]
+\caption{Controllers compared in the main tests}\label{tab:2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{63.7pt}L{58.5pt}L{72.5pt}L{61.5pt}L{83.8pt}@{}}
+\toprule
+\textbf{Controller} & \textbf{Probes} & \textbf{What it receives} & \textbf{What it assumes} & \textbf{How it was set} \\
+\midrule
+PPO & Centered Rabi, dither & Drive offset, last action, probe signals & Nothing explicit & Trained in the nominal condition for each probe \\
+Nominal Bayesian tracker & Centered Rabi, dither, flank & Counts and drive offset & Nominal values in every test & Fixed in advance \\
+Matched Bayesian tracker & Centered Rabi, dither & Counts and drive offset & True values of each test\textsuperscript{a} & Fixed in advance \\
+Configured PID & Dither & Difference between the two sides & Nothing explicit & Gains 0.5, 0.02 and 0 from a grid search\textsuperscript{b} \\
+Oracle & Not needed & Previous true frequency & Not applicable & Not applicable \\
+\botrule
+\end{tabular}
+\footnotetext{\textsuperscript{a} Types of drift other than the random walk and Ornstein--Uhlenbeck are approximated by a random walk whose steps have the same standard deviation. The action delay is not modeled. \textsuperscript{b} Proportional, integral and derivative gains. Under Ornstein--Uhlenbeck drift they were 0.5, 0 and 0}
+\end{table}
+
+\subsection{Training}\label{sec:3.4}
+
+The reward at each step is
+
+\begin{equation}
+r_t = 1 - \min\left( 1, \frac{\left| e_t \right|}{4\ \mathrm{kHz}} \right) - 0.01 \left| a_t \right|\label{eq:7}
+\end{equation}
+
+\noindent
+It uses the true error, which only a simulator can supply. The trained policy never observes that error, but a laboratory system would not have this training signal.
+
+We used the PPO implementation in Stable-Baselines3 \citep{raffin2021}. The policy and the value function are separate networks, each with two hidden layers of 128 tanh units. Eight simulators run in parallel, and each update uses 256 steps from each of them, ten passes over the data and minibatches of 256. The learning rate is 3 $\times$ $10^{-4}$, the discount factor 0.99, the advantage parameter 0.95, the clipping range 0.2, the entropy coefficient 0, the value coefficient 0.5 and the gradient norm limit 0.5. Observations and rewards are scaled by running statistics.
+
+The learning rate, the entropy coefficient and the discount factor were chosen from eight combinations, each trained once with the dither probe for 1,000,000 steps. The two best settings were trained again with three other seeds. Their mean scores differed by less than the spread between seeds, so the simpler setting, without an entropy bonus, was kept. The same values were used for centered Rabi, for which PPO was not tuned separately.
+
+Each model was trained for just over 2,000,000 steps in the nominal condition. After every 100,000 steps the policy was scored on separate validation episodes, 100 for each of four conditions, and the best of these 20 versions was kept. The conditions were the nominal one, a drift step of 1~kHz, 128 shots per step, and a shorter coherence time. The last has no effect on these probes, so the nominal condition counted twice. The choice of model was therefore exposed to two of the settings that also appear in the one-factor tests, although on different episodes.
+
+We trained three sets of ten models for each probe, all with the settings above. After the original models had been analyzed, we found that each of the eight simulators had replayed one episode, with the same drift path and the same random numbers, throughout training. Models with neighboring seeds also shared most of these episodes: the ten models of a probe used 17 different episodes where 80 were intended.
+
+The interim models correct the first problem only. Every episode has new drift and new measurement noise, but the seeds are those of the original models, so models with neighboring seeds still shared most of their training data. The new models correct both problems, because every episode is new and no two models share training data. The main results use the new models, and the original and interim models are reported beside them.
+
+\subsection{Tests}\label{sec:3.5}
+
+Every trained model was tested without exploration noise and without further training, on two sets of tests. In the one-factor tests, one setting of Table~\ref{tab:1} changes at a time, which gives 34 tests of 300 episodes each. Seven of them repeat the nominal condition, once for each setting, so we also report the average over the other 27. The joint grid combines the five drift steps with the five readout errors of Table~\ref{tab:1}, which gives 25 conditions of 100 episodes each.
+
+All controllers were tested on the same episodes, with the same starting offsets and drift paths. Episodes for tuning, validation and testing came from separate random seeds.
+
+\subsection{Outcomes and statistics}\label{sec:3.6}
+
+The score of a model in a test is its mean lock over the episodes. We then average over the tests of a set, giving each test equal weight. The main outcomes are these averages for the one-factor tests and the joint grid at $\pm$1~kHz. We also report the lock at $\pm$0.5, $\pm$2, $\pm$3.33 and $\pm$5~kHz.
+
+There are four planned comparisons:
+
+\begin{enumerate}[1.]
+\item PPO with dither against PPO with centered Rabi
+\item PPO with dither against the nominal Bayesian tracker with dither
+\item PPO with dither against the configured PID with dither
+\item PPO with centered Rabi against the nominal Bayesian tracker with centered Rabi
+\end{enumerate}
+
+The unit of analysis is the trained model, because models trained in the same way can differ widely \citep{henderson2018}. We report intervals along with the averages, as recommended for comparisons with few training runs \citep{agarwal2021}. For comparison 1 we report a 95\% interval from Welch's method for unequal variances \citep{delacre2017}. For the others we report a 95\% t interval over the ten models, with the score of the classical controller held fixed. These intervals describe the variation between trained models on these tests. They do not include the uncertainty from the choice of tests, and they are not adjusted for multiple comparisons. As a check, we also computed bootstrap intervals \citep{efron1979} by resampling both the models and the episodes of the classical controllers 10,000 times. For the new models, all 24 of these bootstrap intervals, which cover $\pm$1 and $\pm$2~kHz with and without the repeated nominal tests, led to the same reading as the t intervals.
+
+\paragraph{Fixed flank and calibration}
+This follow-up compared the three probes with the nominal Bayesian tracker in three settings: the nominal condition, a drift step of 1~kHz, and a readout error of 20\%. Each probe was tested on the same 1,000 new episodes per setting. The intervals come from 10,000 paired resamples of the episodes. An interval that lies entirely within $\pm$1 point was defined in advance as practically equal. After seeing the result, we repeated the setting with 20\% readout error for the flank and the dither, this time giving the tracker the true readout error.
+
+\subsection{Advance planning and departures}\label{sec:3.7}
+
+The first analysis plan was completed after exploratory runs with other random seeds, which were used to choose the settings. It was fixed, with a file hash, on 15 October 2026. The original models were trained and tested from 17 October 2026. The plan was not placed in a public registry, so we provide the file and its hash with the data. It set $\pm$1~kHz as the main tolerance and named two outcomes, the lock in the nominal condition over 1,000 episodes and the average of the one-factor tests. The first is reported in Table~S7. The eight comparisons of the plan all use the second, and comparisons 1 to 3 above are among them. The other five concern PPO variants and a Ramsey probe and are reported in the Supplement (Section~S2), together with the rank tests and bootstrap intervals that this plan specified.
+
+Comparison 4, the joint-grid averages, the results at other tolerances and the readings of single tests were not among its planned comparisons. For the original models they are exploratory.
+
+The interim set was planned in two amendments, as a test of whether new episodes improve the models. The first, fixed on 29 November 2026, covered five dither models. The second, fixed on 30 November 2026 before any interim model was trained, extended this to ten models per probe and added centered Rabi and Ramsey. The interim models for dither and centered Rabi were trained later that day.
+
+A second plan was fixed on 23 December 2026, before the new models were trained. It set all four comparisons on both sets of tests, the intervals and the rules for reading them: a comparison holds if its interval for the new models excludes zero in the direction found with the original models. Under the same plan, the interim models were scored on the same test episodes. Because these episodes had already been used for the original models, the new models only check that the results do not depend on one set of training runs. They are not an independent replication.
+
+The departures from the first plan that affect the main text are the repeated and shared training episodes of the original models and the drift-specific PID gains described above. Section~S1 of the Supplement lists all of them.
+
+\subsection{Software and use of AI tools}\label{sec:3.8}
+
+The simulations used Python 3.10.19, NumPy 1.26.4 \citep{harris2020}, PyTorch 2.1.2 \citep{paszke2019}, Stable-Baselines3 2.2.1 \citep{raffin2021} and Gymnasium 0.29.1 \citep{towers2024}. The intervals were computed with SciPy 1.11.4 \citep{virtanen2020}. Training one new model took 8 to 27 minutes on a laptop processor.
+
+\authortodo{[Author to complete and confirm. The journal requires this statement for any use beyond copy editing. Suggested wording: ``The authors used Claude (Anthropic) to write and check analysis code, search the literature, prepare the figures and draft the text of this article. The authors reviewed and revised all of it and take full responsibility for the content.'' Add any other AI tools used in the project.]}
+
+\section{Results}\label{sec:4}
+
+Unless another tolerance is named, all values are the lock within $\pm$1~kHz, and differences are in percentage points. PPO values are means over the ten new models, and brackets give 95\% intervals.
+
+\subsection{Lock by probe and controller}\label{sec:4.1}
+
+PPO with dither held the lock for 78.7\% of the steps in the one-factor tests, against 54.1\% with centered Rabi (Table~\ref{tab:3}, Fig.~\ref{fig:2}a). The difference is 24.5 points [22.5, 26.5]. On the joint grid the values were 55.8\% and 35.6\%, a difference of 20.2 points [17.7, 22.7]. In both sets of tests, every dither model scored higher than every centered Rabi model.
+
+Both classical controllers scored higher than PPO on the same dither. The gap to the nominal Bayesian tracker was 2.5 points [1.3, 3.8] in the one-factor tests and 7.8 points [5.8, 9.9] on the joint grid. For the configured PID it was 4.1 points [2.8, 5.4] and 5.4 points [3.4, 7.5].
+
+With centered Rabi, the order depended on the tests. PPO was ahead of the nominal Bayesian tracker by 2.6 points [0.9, 4.3] in the one-factor tests and behind it by 5.5 points [3.8, 7.3] on the joint grid. Part of the one-factor lead comes from the seven tests that repeat the nominal condition. Over the other 27 tests it was 0.8 points [$-$0.9, 2.5], and this interval includes zero. The other three comparisons kept their direction without the repeats: 24.0 points [22.0, 26.1] for the PPO gain from dither, $-$2.4 [$-$3.8, $-$0.9] for PPO minus the tracker with dither and $-$4.4 [$-$5.9, $-$2.9] for PPO minus the PID.
+
+The first plan also named the nominal condition itself as an outcome, scored on 1,000 episodes (Supplement, Table~S7). There PPO held 92.0\% [91.0, 93.1] with dither and 65.5\% [63.5, 67.6] with centered Rabi. All four differences had the same direction as in the one-factor tests. With centered Rabi, PPO led the tracker by 9.4 points [7.4, 11.4] in this condition, which is the one it was trained in.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig2.pdf}
+\caption{Lock by probe and controller. Share of steps with a tracking error within $\pm$1~kHz, without the first 20 steps, averaged over \textbf{a} 34 one-factor tests and \textbf{b} the 25 conditions of the joint drift and readout grid. Small dots, single trained PPO models (10 per row); large markers, means, printed at the right; bars, 95\% t intervals across models. Filled circles, new models trained on separate data; open circles, original models. Vertical lines, no control and an oracle that is given the previous true frequency}\label{fig:2}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{Lock within $\pm$1~kHz (\%), averaged over each set of tests}\label{tab:3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{101.5pt}L{57.7pt}L{60.2pt}L{60.6pt}L{59.9pt}@{}}
+\toprule
+\textbf{Controller} & \textbf{Probe} & \textbf{One-factor tests (34)} & \textbf{Without nominal repeats (27)} & \textbf{Joint grid (25)} \\
+\midrule
+PPO, new models & Dither & 78.7~[77.4,~80.0] & 75.2~[73.7,~76.7] & 55.8~[53.8,~57.9] \\
+ & Centered Rabi & 54.1~[52.4,~55.9] & 51.2~[49.5,~52.8] & 35.6~[33.8,~37.4] \\
+PPO, interim models & Dither & 75.9~[68.2,~83.6] & 72.6~[65.1,~80.0] & 54.2~[49.5,~58.9] \\
+ & Centered Rabi & 51.8~[48.6,~54.9] & 49.0~[45.9,~52.0] & 35.1~[32.5,~37.7] \\
+PPO, original models & Dither & 77.2~[75.3,~79.1] & 73.8~[71.8,~75.7] & 55.1~[52.8,~57.4] \\
+ & Centered Rabi & 56.6~[54.1,~59.1] & 53.5~[51.1,~55.9] & 36.9~[34.3,~39.4] \\
+Nominal Bayesian tracker & Dither & 81.2 & 77.6 & 63.6 \\
+ & Centered Rabi & 51.5 & 50.4 & 41.1 \\
+Matched Bayesian tracker & Dither & 83.4 & 80.3 & 64.5 \\
+ & Centered Rabi & 52.6 & 51.8 & 40.6 \\
+Configured PID & Dither & 82.8 & 79.6 & 61.2 \\
+Oracle & None & 83.8 & 80.8 & 64.7 \\
+No control & None & 15.4 & 15.9 & 11.6 \\
+\botrule
+\end{tabular}
+\footnotetext{PPO rows give the mean over ten models and its t interval. The other controllers have no trained models, so no such interval applies}
+\end{table}
+
+In these tests, changing the probe made a larger difference than changing the controller. Going from centered Rabi to dither raised the average lock of PPO and the nominal Bayesian tracker by 20.2 to 29.7 points, while on the same probe PPO and the classical controllers differed by 2.5 to 7.8 points.
+
+The tracker gained more from dither than PPO did. The difference between the two gains was 5.2 points [3.2, 7.2] in the one-factor tests and 2.3 points [$-$0.2, 4.8] on the joint grid. This comparison was not planned, and its second interval includes zero.
+
+The better classical controller with dither came within 1.1 points of the oracle on each set of tests. Giving the Bayesian tracker the true values of each test changed its averages by 0.5 to 2.1 points, so on average its nominal assumptions made little difference. For centered Rabi, a simple hill-climbing rule came close to PPO. It averaged 51.3\% in the one-factor tests and 35.3\% on the joint grid (Supplement, Section~S7).
+
+\subsection{Agreement between sets of trained models}\label{sec:4.2}
+
+All four planned comparisons held in the new models on both sets of tests (Fig.~\ref{fig:3}, Tables~S3 to S5), although the size of the differences changed. In the one-factor tests, the PPO gain from dither was 20.6 points with the original models and 24.5 with the new ones, and the PPO lead over the tracker with centered Rabi fell from 5.1 to 2.6 points.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig3.pdf}
+\caption{Planned comparisons for the new and the original PPO models. Differences in lock within $\pm$1~kHz, averaged over \textbf{a} the one-factor tests and \textbf{b} the joint grid. Points, means over 10 models per probe; bars, 95\% t intervals (Welch intervals for differences between probes). The last row was not planned in advance}\label{fig:3}
+\end{figure}
+
+The interim models were less conclusive. All eight averages had the same direction, but three of the four one-factor intervals included zero. With dither, PPO minus the tracker was $-$5.3 points [$-$13.0, 2.4], and PPO minus the PID was $-$6.9 points [$-$14.6, 0.8]. With centered Rabi, PPO minus the tracker was 0.3 points [$-$2.9, 3.4]. The bootstrap intervals for the two dither comparisons were narrower, [$-$12.5, $-$1.1] and [$-$14.1, $-$2.7], so their reading depends on the type of interval. The gain from dither was 24.1 points [16.1, 32.1], and all four joint-grid intervals excluded zero.
+
+One model caused most of the added spread (Table~S8). It reached 45.8\% in the one-factor tests, while the other nine dither models of that set reached 74.5\% to 81.3\%. Without it, the standard deviation of the one-factor averages falls from 10.8 to 2.0 points. We kept it in all averages. Among the 30 dither models in Table~\ref{tab:3} it was the only one below 70\%, which shows that training with these settings occasionally gives a much weaker model. New episodes alone did not improve the models: the interim averages were below the original ones for both probes and on both sets of tests. A planned comparison of paired models, on separate test episodes, found a clear drop only with centered Rabi (Supplement, Section~S3).
+
+Of the four results, the one-factor lead of PPO with centered Rabi is the weakest. It was smaller in both later sets than in the original one. Without the nominal repeats it was 3.1 points [0.7, 5.5] with the original models, $-$1.4 [$-$4.4, 1.6] with the interim models and 0.8 [$-$0.9, 2.5] with the new ones.
+
+\subsection{Single tests}\label{sec:4.3}
+
+The readings in this section and the next were not planned. They show where the averages come from and should not be taken as separate tests of a hypothesis. The Supplement gives every score (Tables~S9 to S13).
+
+PPO had a higher mean lock with dither than with centered Rabi in 33 of the 34 one-factor tests (Fig.~\ref{fig:4}). The exception was a Rabi rate of 10~kHz, twice the rate used in training, where the difference was $-$3.3 points [$-$21.9, 15.2]. The ten dither models ranged from 0.3\% to 75.1\% in that test. The nominal Bayesian tracker did better with dither in 30 tests. Its exceptions were the three tests with an action delay, where centered Rabi was ahead by 1.6 to 3.2 points, and a Rabi rate of 2.5~kHz. At that rate the tracker held 33.5\% with dither and 58.2\% with centered Rabi. Given the true Rabi rate, the matched tracker held 95.3\% with dither, so this loss came from assuming the wrong rate.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig4.pdf}
+\caption{Lock in each one-factor test. One setting changes per panel: \textbf{a} drift step, \textbf{b} readout error, \textbf{c} shots per step, \textbf{d} action delay, \textbf{e} Rabi rate, \textbf{f} control resolution, \textbf{g} type of drift (Walk, random walk; OU, Ornstein--Uhlenbeck; Tele., telegraph). The gray band marks the nominal value. PPO points are means over the 10 new models with 95\% t intervals}\label{fig:4}
+\end{figure}
+
+Delayed actions changed the order of the controllers (Fig.~\ref{fig:4}d). With dither and a delay of one step, PPO held 60.6\% [50.2, 71.0], the PID 53.9\% and the nominal Bayesian tracker 36.0\%. With two steps the values were 30.9\% [22.0, 39.8], 17.2\% and 13.3\%, and with three steps 17.9\% [11.6, 24.3], 14.1\% and 9.5\%. The PPO interval lay above the tracker at every delay, but above the PID only at two steps. None of the controllers was designed or trained for a delay. With centered Rabi and one step of delay, PPO held 0.4\%.
+
+Fast drift was hard for every controller. At a drift step of 4~kHz, which is more than the 3~kHz that the drive can move in one step, PPO with dither held 6.7\%, the PID 10.8\% and the tracker 20.4\%. A readout error of up to 10\% changed the lock of PPO with dither by less than one point. At 20\% it fell to 79.6\% [65.8, 93.4], because two of the ten models dropped to 35.7\% and 52.3\% while the others stayed above 86\%. With fewer or more shots than in training, PPO with dither held 85.0\% with 64 shots, 92.1\% with the nominal 1,024 and 92.5\% with 16,384.
+
+Counted over the 34 tests with dither, the PPO interval was above the nominal Bayesian tracker in four tests: the three delays and the Rabi rate of 2.5~kHz. It was below the tracker in 28 tests and included its score in two. Against the PID it was above in one test, below in 29 and undecided in four. The mean of PPO with centered Rabi was above the tracker in 24 tests, seven of which are the nominal repeats. It was lower in the other ten: drift steps of 1~kHz and more, telegraph drift, readout errors of 10\% and more, 16,384 shots, delays of one and three steps, and a Rabi rate of 2.5~kHz.
+
+\subsection{Drift and readout error together}\label{sec:4.4}
+
+On the joint grid, PPO gained from dither in all 25 conditions, by 1.5 to 52.9 points (Fig.~\ref{fig:5}a). The smallest gains came at a drift step of 4~kHz, where PPO held at most 6.4\%. The largest came with the slowest drift and 20\% readout error. There PPO held 88.4\% with dither and 35.5\% with centered Rabi. The nominal Bayesian tracker also gained in every condition, by 5.7 to 40.6 points.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig5.pdf}
+\caption{Joint drift and readout grid. Difference in lock within $\pm$1~kHz, in percentage points, in each of 25 conditions for the new PPO models: \textbf{a} dither minus centered Rabi for PPO, \textbf{b} PPO minus the Bayesian tracker with centered Rabi, \textbf{c} the same with dither. All panels share one scale. Positive values mean that the first named option is ahead}\label{fig:5}
+\end{figure}
+
+PPO with centered Rabi was ahead of the tracker in six of the 25 conditions, by 5.7 to 14.5 points (Fig.~\ref{fig:5}b). All six combine a drift step of 500~Hz or less with a readout error of 5\% or less. In the other 19 conditions it was behind, by up to 34.5 points. The two sets of tests cover this region very differently. In 29 of the 34 one-factor tests, the drift step and the readout error lie in the region where PPO leads, while only six of the 25 joint conditions do. This helps to explain why the order of the two controllers differs between the sets.
+
+With dither, PPO was behind the tracker in all 25 conditions, by 0.2 to 18.5 points (Fig.~\ref{fig:5}c). The gap was at most 0.4 points with the slowest drift and up to 10\% readout error, and it was widest at a drift step of 2~kHz and 20\% readout error. PPO was also behind the PID in all 25 conditions, by 0.2 to 13.7 points.
+
+\subsection{Other tolerances}\label{sec:4.5}
+
+PPO held the lock more often with dither at all five tolerances and on both sets of tests (Fig.~\ref{fig:6}). In the one-factor tests the gain was 22.8 points at $\pm$0.5~kHz and 24.5 at $\pm$1~kHz. It then narrowed to 11.6 points at $\pm$2~kHz and 7.2 at $\pm$5~kHz, as the lock with centered Rabi rose.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig6.pdf}
+\caption{Lock at other tolerances. Share of steps with a tracking error within the allowed half-width, averaged over \textbf{a} the one-factor tests and \textbf{b} the joint grid. PPO points are means over the 10 new models with 95\% t intervals. The gray band marks the main tolerance, $\pm$1~kHz}\label{fig:6}
+\end{figure}
+
+The comparisons between controllers were more sensitive to the tolerance. With dither, PPO and the tracker were level at $\pm$2~kHz in the one-factor tests, with a difference of 0.2 points [$-$0.8, 1.2]. On the joint grid the gap between them grew with the tolerance, from 7.8 points at $\pm$1~kHz to 10.7 at $\pm$2~kHz and 16.2 at $\pm$5~kHz. PPO had more errors above 5~kHz than the tracker there: 22.6\% of the steps against 6.3\%.
+
+The one-factor lead of PPO with centered Rabi changed sign. It was 2.6 points at $\pm$1~kHz, $-$0.9 points [$-$1.7, $-$0.2] at $\pm$2~kHz and $-$6.1 points at $\pm$5~kHz. PPO kept the error very small more often than the tracker did, but it also had more errors above 5~kHz: 11.3\% of the steps against 5.1\%. The results at $\pm$2~kHz were planned for the new models, and those at the other three tolerances were not. The lock was saved only at these five tolerances, so we cannot compare the full distributions of the error.
+
+\subsection{Fixed flank and readout calibration}\label{sec:4.6}
+
+The follow-up asked whether dither has an advantage over measuring on only one side of the resonance. Averaged over its three settings, the nominal Bayesian tracker held 85.0\% with dither, 63.2\% with the fixed flank and 53.0\% with centered Rabi (Fig.~\ref{fig:7}a). Dither led the flank by 21.8 points [21.6, 22.0].
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig7.pdf}
+\caption{Fixed flank and readout calibration. Lock within $\pm$1~kHz for the same Bayesian tracker, 1,000 matched episodes per point. \textbf{a} Three probes in three planned settings (slow drift, 0.5~kHz per step; fast drift, 1~kHz per step). \textbf{b} The setting with 20\% readout error, when the tracker assumes 2\% or the true 20\%. The 95\% bootstrap intervals are smaller than the markers}\label{fig:7}
+\end{figure}
+
+Nearly all of this lead came from one setting. In the nominal condition, dither minus flank was $-$0.02 points [$-$0.09, 0.05], and with a drift step of 1~kHz it was 0.18 points [0.08, 0.28]. Both intervals lie within $\pm$1 point, so the two probes were practically equal by the rule set in advance. With 20\% readout error the tracker held 91.8\% with dither but only 26.5\% with the flank, a difference of 65.2 points [64.6, 65.9]. In that setting the flank was also worse than centered Rabi, which held 58.2\%.
+
+The tracker assumed 2\% readout error in that setting. When we gave it the true 20\%, it held 94.4\% with the flank and 94.5\% with dither, and the difference shrank to 0.06 points [$-$0.03, 0.14] (Fig.~\ref{fig:7}b). For this tracker and these settings, the lead of dither over a fixed flank came from an uncalibrated readout. This repeat was added after we had seen the first result. PPO was never trained with the fixed flank, so we cannot say how it would compare.
+
+\section{Discussion}\label{sec:5}
+
+\subsection{The probe}\label{sec:5.1}
+
+In this benchmark, replacing the centered probe with a dither changed the average lock more than replacing PPO with a classical controller on the same probe. The physics behind this is well known. Because the response to a centered pulse is symmetric about the resonance (Eq.~\ref{eq:5}), a small shift changes the signal only in proportion to its square, and the sign of the shift is lost. On the side of the line, the signal changes in proportion to the shift and keeps its sign \citep{degen2017}. Dither takes half of its shots on each side, as optical clocks have long done \citep{nicholson2015,ludlow2015}. Our comparison measures the size of this effect, and that of a change of controller, under the same simulated drift.
+
+For a laboratory that wants to hold a drifting qubit on resonance, the results suggest checking whether the measurement shows the direction of a small error before replacing the controller. We have not tested this on a device.
+
+The direction can also be obtained from one side of the line. In clocks this would be enough in principle, but probing both sides makes the lock insensitive to slow changes in the probe intensity, the line width and the detection efficiency \citep{ludlow2015}. Our follow-up showed a similar pattern for the readout. When the readout error was the 2\% that the Bayesian tracker assumed, the flank and the dither were practically equal. When it was 20\%, the lock fell to 26.5\% with the flank but stayed at 91.8\% with dither. \citet{berritta2025} describe a related effect in simulations of a Bayesian frequency estimator: when errors of state preparation and measurement were left out of its model, some estimation errors became very large, and using the correct values made such cases rarer. A fixed flank with a calibrated readout may therefore be a workable alternative to dither, although we tested it only with the Bayesian tracker and in three settings.
+
+\subsection{The controllers}\label{sec:5.2}
+
+On average, PPO with dither did not reach the classical controllers. This does not show that reinforcement learning is unsuited to such tasks, because the benchmark leaves little to improve: the better classical controller came within 1.1 points of the oracle. The benchmark may also favor the tracker, which in the nominal condition assumes the same drift, line shape and readout error as the simulator.
+
+The single tests fit this explanation only in part, and none was designed to test it. With dither, PPO was ahead of the tracker in the tests with an action delay, which the tracker does not model, and at a Rabi rate of 2.5~kHz, where the tracker assumes twice the true rate. At a Rabi rate of 10~kHz its assumption was also wrong, yet the tracker held 86.9\% and PPO 32.4\%. The PID makes no such assumptions and was still ahead of PPO on both sets of tests, so a matching model can be only part of the reason.
+
+With a delay of one step, PPO held 60.6\%, and the oracle, which also ignores the delay, held only 35.9\%. PPO was therefore ahead of controllers that were not built for delays. We did not test a tracker or a PID designed for them.
+
+With centered Rabi, even a simple hill-climbing rule came within 2.8 points of PPO on both sets of tests (Supplement, Section~S7). Simple rules are a useful reference for learned controllers, as others have found for standard control tasks \citep{mania2018}.
+
+Studies of other tasks also report mixed results. In simulated cooling of a double-well system, an agent and a Bayesian feedback rule reached similar fidelities when both were given an ideal estimate of the state, but the agent did much better when both received the noisy measurement signal \citep{borah2021}. In an experiment on qubit initialization, a trained agent matched simple threshold rules that are close to optimal when the readout is strong, and agents with memory needed fewer measurement rounds than such rules when it is weak \citep{reuer2023}. In gate design on a superconducting processor, deep reinforcement learning did about as well as other black-box optimizers or slightly better \citep{baum2021}, and in simulated frequency estimation with dephasing, neural networks that choose the measurement times outperformed established rules \citep{fiderer2021}. These tasks differ from ours, so the numbers cannot be compared.
+
+\subsection{Variation between trained models}\label{sec:5.3}
+
+Models trained with the same settings did not all perform alike. Of the 30 dither models, one reached only 45.8\% in the one-factor tests, while the other 29 reached 72.0\% to 81.6\%. Such variation between random seeds is known in reinforcement learning \citep{henderson2018}. In our interim set, one weak model out of ten was enough to make two of the comparisons with dither uncertain. The validation step did not prevent this, because it chose among the versions of one run and never between runs. We suggest training several models and testing each one before use.
+
+All PPO models in the main text were trained in the nominal condition only. In robotics, randomizing the simulator during training has helped networks trained on simulated images to work on real ones \citep{tobin2017}. Two variants of this kind scored lower than plain PPO in our first set of models. However, those models were trained on replayed episodes, and their training had further faults (Supplement, Section~S1). We therefore cannot say whether such training helps when it is done correctly.
+
+\subsection{Limits}\label{sec:5.4}
+
+All results come from one simulated qubit with an analytic line shape, and the 100~\textmu{}s pulse has no decoherence. In a recent study, two superconducting qubits had average relaxation times of about 0.17~ms \citep{berritta2026a}, so relaxation during such a pulse would not be negligible for them. The drift settings were chosen for the benchmark without fitting them to a device. Measured changes can be larger: in one superconducting qubit they ranged from 5 to 140~kHz \citep{schlor2019}, while our telegraph drift jumps by 3~kHz. For these reasons the lock values should not be read as predictions for hardware.
+
+We matched the number of shots but not the measurement time, and the drift per step does not grow with the number of shots. Both sides of the dither also see the same frequency, although a real qubit could drift between them. In optical clocks that use Rabi pulses, always probing the two sides in the same order can bias the lock when the noise is correlated in time \citep{lindvall2023}. Our simulation cannot show such errors.
+
+We used one learning algorithm and one network size. PPO was tuned with the dither probe only, which may favor dither when the probes are compared, and it was not trained with the fixed flank. The reward uses the true error, which a laboratory does not have. Reinforcement learning can also be trained on measurement outcomes \citep{sivak2022,reuer2023}, but we did not test this with PPO.
+
+The three sets of models were scored on the same test episodes, and the averages give every test equal weight, however often such conditions occur in practice. This matters most for the comparison of PPO and the tracker with centered Rabi, whose direction changed between the two sets of tests.
+
+\section{Conclusion}\label{sec:6}
+
+We compared probes and controllers for keeping a simulated qubit on resonance while its frequency drifts. Changing from a centered Rabi probe to a two-point dither raised the average lock of PPO within $\pm$1~kHz by 24.5 points in the one-factor tests and by 20.2 points on the joint grid. With dither, PPO remained behind a nominal Bayesian tracker and a configured PID, by 2.5 to 7.8 points. With centered Rabi, the order of PPO and the tracker differed between the two sets of tests. The values come from ten newly trained models per probe that share no training data, and they agree in direction with those of the original models. For the tracker, a fixed flank matched the dither as long as the readout error was known.
+
+These results hold for simulation only. The next step is to repeat the comparison on a device with equal measurement time. In simulation, PPO could also be trained with the fixed flank, and with a reward taken from the measurements instead of the true error.
+
+\backmatter
+
+\bmhead{Supplementary information}
+The Supplement lists the departures from the analysis plans, reports the comparisons of the first plan that are not in the main text, and gives the scores of every test and model.
+
+\section*{Declarations}
+
+\paragraph{Acknowledgements}
+\authortodo{[Author to complete, or remove.]}
+
+\paragraph{Author contributions}
+\authortodo{[Author to complete: who designed the study, wrote the code, ran the simulations, analyzed the results and wrote the paper. All authors must have read and approved the final text.]}
+
+\paragraph{Funding}
+\authortodo{[Author to complete. If there was none, the journal's usual wording is: ``No funding was received for conducting this study.'']}
+
+\paragraph{Data availability}
+\authortodo{[Author to complete once the data are deposited. The folder 2\_data\_and\_code of the publisher package holds everything named here. Suggested wording: ``The scores of all tests, the trained models, the analysis plans with their file hashes and the numbers behind the figures are available at (archive and DOI).'']}
+
+\paragraph{Code availability}
+\authortodo{[Author to complete. Suggested wording: ``The simulator, the training and evaluation code and the scripts for all tables and figures are available in the same archive (DOI).'']}
+
+\paragraph{Competing interests}
+\authortodo{[Author to confirm. If there are none, the usual wording is: ``The authors have no relevant financial or non-financial interests to disclose.'']}
+
+\paragraph{Ethics approval, consent to participate and consent to publish}
+Not applicable. The study uses only computer simulations.
+
+\bibliography{references}
+
+\end{document}

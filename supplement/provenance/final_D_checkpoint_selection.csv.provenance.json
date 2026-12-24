@@ -1,0 +1,19 @@
+{
+  "path": "tables/supplement/final_D_checkpoint_selection.csv",
+  "sha256": "e6f6f9054ad95a799917c15d514f764367ab201475b9d000911b69068840bfde",
+  "script": "supplement.py:run",
+  "commit": "60b38f134550de59b57379164dabce245865ab2e",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX\\tables\\final_D_checkpoint_selection.csv": "e7fd9def37cbfa7e82aed1dfb8d8653ae92dd2497a74ae52770b6fd7db1814ef"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

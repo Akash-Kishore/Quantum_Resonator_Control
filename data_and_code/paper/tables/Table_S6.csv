@@ -1,0 +1,11 @@
+Tests,Tolerance,"PPO, dither","PPO, centered Rabi","Tracker, dither","Tracker, centered Rabi","PID, dither"
+One-factor,±0.5 kHz,52.7,29.9,57.3,28.4,58.1
+One-factor,±1 kHz,78.7,54.1,81.2,51.5,82.8
+One-factor,±2 kHz,90.6,79.0,90.4,79.9,92.0
+One-factor,±3.33 kHz,94.4,86.5,94.5,91.3,94.8
+One-factor,±5 kHz,96.0,88.7,96.7,94.9,97.1
+Joint grid,±0.5 kHz,38.2,19.0,45.5,22.3,44.1
+Joint grid,±1 kHz,55.8,35.6,63.6,41.1,61.2
+Joint grid,±2 kHz,68.7,56.9,79.4,65.8,75.3
+Joint grid,±3.33 kHz,74.6,66.1,88.5,78.6,82.7
+Joint grid,±5 kHz,77.4,70.9,93.7,85.4,86.8

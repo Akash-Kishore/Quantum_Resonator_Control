@@ -1,0 +1,6 @@
+{
+ "probe": "rabi",
+ "engine": "hybrid",
+ "lineshape": "lorentz",
+ "noise": "gauss"
+}

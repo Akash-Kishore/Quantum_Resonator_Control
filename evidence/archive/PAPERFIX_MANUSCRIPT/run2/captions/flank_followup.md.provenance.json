@@ -1,0 +1,20 @@
+{
+  "path": "captions/flank_followup.md",
+  "sha256": "255b35b41c4573364fd61c7e5157b1400a42618a513d14c60602322e4b695c56",
+  "script": "flank.py:analyze",
+  "commit": "35af6c36bf14102b145c37ac6f2a0925c6941137",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\data_new\\MANIFEST.json": "60e19658b023bf664857b15f326916fbc5062baf1c89187f390baad4456a9909",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\logs\\flank_plan_inputs.json": "46ab8a93ceaf1eff0d540918b7e9be0a9025c5b74b32f4f9072b19928dcd6d40"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

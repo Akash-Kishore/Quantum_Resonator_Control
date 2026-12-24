@@ -1,0 +1,18 @@
+{
+  "settings": [
+    "S0"
+  ],
+  "pilot_episodes": 50,
+  "pilot_arm_seconds": {
+    "rabi": 0.6645779999998922,
+    "flank": 0.6433729000000312,
+    "dither": 0.8941555999999764
+  },
+  "estimated_main_arm_seconds": {
+    "rabi": 13.291559999997844,
+    "flank": 12.867458000000624,
+    "dither": 17.883111999999528
+  },
+  "main_episodes": 1000,
+  "addendum_sha256": "e369fc4617654d48e0c8b5e4dfb312beeac67e02552bba0a12f5e6da0cbb3b6e"
+}

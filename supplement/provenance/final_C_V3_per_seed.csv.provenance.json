@@ -1,0 +1,19 @@
+{
+  "path": "tables/supplement/final_C_V3_per_seed.csv",
+  "sha256": "7a4a48441f458ea7ec7f87c8fa5371ce988cbd0fa49b6dd95f1b45c1d5e3089d",
+  "script": "supplement.py:run",
+  "commit": "60b38f134550de59b57379164dabce245865ab2e",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX\\tables\\final_C_V3_per_seed.csv": "7862b1a47169d8ac702ee327d1a5f67a9c93f0836304a149b6c41849c25c3e2c"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

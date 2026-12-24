@@ -1,37 +1,56 @@
-# RMIPR–QRC paper package
+# Quantum Resonator Control: qubit frequency tracking in simulation
 
-This branch contains the audited inputs for writing Methods and Results for the simulated qubit frequency-tracking benchmark.
+A simulation study of how to keep a drive on resonance with a qubit whose frequency drifts. It compares agents trained with proximal policy optimization (PPO), a Bayesian tracker and a PID controller, and it changes the measurement as well as the controller.
 
-> **Correction, 23 December 2026.** Contrasts C‑7 and C‑8 in the frozen contrast table have been replaced, because the domain-randomized models were first evaluated under the wrong conditions. C‑1 and Figures 1–4 are unaffected. See the [correction note](paper/results/T1_Z1_CORRECTION.md).
+**Paper:** *Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control*. It is a draft for submission. It has not been peer reviewed or published, and the author details and declarations still have to be completed.
 
-## Methods and evidence tiers
-
-| Evidence tier | Writing inputs |
+| Read | Format |
 | --- | --- |
-| Frozen preregistered comparison | [Protocol and freeze addendum](paper/methods/frozen/PREREG.md), [frozen selection](paper/methods/frozen/selection.json), [analysis settings](paper/methods/frozen/analysis_config.json), [C‑1 source table](paper/results/T1_Z1_contrasts.csv), [applicable condition notes](paper/results/T1_Z1_contrasts.FOOTNOTES.md) |
-| Retrospective archive analysis | [Analysis plan](paper/methods/ANALYSIS_PLAN_FINAL.md), [methods constants](paper/results/methods_numbers.csv), [shared-setting map](paper/results/shared_setting_map.csv) |
-| Prespecified Bayesian flank comparison | [Flank plan](paper/methods/FLANK_PLAN.md), [pilot decision](paper/methods/FLANK_PLAN_ADDENDUM.md), [recorded inputs](paper/methods/flank_plan_inputs.json) |
-| Later targeted Bayesian S2 calibration | [Control plan](paper/methods/S2_CONTROL_PLAN.md), [results and interpretation](paper/methods/S2_CONTROL_RESULTS.md), [exact table](paper/results/s2_readout_calibration_followup.csv) |
+| Manuscript | [PDF](manuscript/Manuscript.pdf) · [Word](manuscript/Manuscript.docx) · [LaTeX](manuscript/latex/Manuscript.tex) |
+| Supplement | [PDF](manuscript/Supplement.pdf) · [Word](manuscript/Supplement.docx) · [LaTeX](manuscript/latex/Supplement.tex) |
+| Data and code | [data_and_code](data_and_code/README.md) |
 
-## Figures and exact results
+## Main results
 
-The [figures directory](paper/figures) contains the corrected PDFs and PNGs at the supplied widths. The [captions directory](paper/captions) contains the archived caption text. Final typesetting should align the captions with the corrected exports.
+The score is the lock, the share of time steps with a tracking error within ±1 kHz. The values are means over ten newly trained PPO models per probe, with 95% intervals over the models.
 
-| Display | Default PDF | Numerical source |
+| Comparison, in percentage points | 34 one-factor tests | 25 joint-grid conditions |
 | --- | --- | --- |
-| Figure 1 · Absolute lock and probe gains | [Double column](paper/figures/figure1_probe_comparison_double.pdf) | [Absolute scores and gains](paper/results/lock_results.csv) |
-| Figure 2 · Joint grid and shared settings | [Double column](paper/figures/figure2_joint_grid_double.pdf) | [Grid cells](paper/results/grid_cells.csv), [shared settings](paper/results/shared_settings.csv), [absolute scores](paper/results/lock_results.csv) |
-| Figure 3 · Lock against tolerance | [Double column](paper/figures/figure3_lock_tolerance_double.pdf) | [Five retained widths and intervals](paper/results/lock_results.csv) |
-| Analytic probe response | [Double column](paper/figures/figure4_probe_response_double.pdf) | [Response curves](paper/results/probe_response.csv), [nominal information per shot](paper/results/probe_information.csv) |
-| Original Bayesian flank study | [Full width](paper/figures/flank_followup.pdf) | [Original flank table](paper/results/flank_followup.csv) |
-| Calibrated S2 follow-up | Small results table | [S2 lock and MAE contrasts](paper/results/s2_readout_calibration_followup.csv) |
+| PPO with two-point dither minus PPO with a centered Rabi probe | +24.5 [22.5, 26.5] | +20.2 [17.7, 22.7] |
+| PPO minus the Bayesian tracker, both with dither | −2.5 [−3.8, −1.3] | −7.8 [−9.9, −5.8] |
+| PPO minus the PID controller, both with dither | −4.1 [−5.4, −2.8] | −5.4 [−7.5, −3.4] |
+| PPO minus the Bayesian tracker, both with centered Rabi | +2.6 [0.9, 4.3] | −5.5 [−7.3, −3.8] |
 
-Use the frozen C‑1 interval with the preregistered result and the FIX‑5 intervals with Figures 1–3. The original flank figure uses the original tracker assumptions. Figure 2 colors saturate beyond ±20 percentage points while the cell labels retain their numeric values. Figure 3 treats the tested widths as discrete positions, offsets the markers for readability and includes intervals that can lie within the symbols. The analytic dither observation is the positive-channel probability minus the negative-channel probability.
+All results come from simulation with ideal pulses. They do not predict the performance of a real device, and they are not evidence of a quantum advantage.
 
-Use equal simulated shots per control step when reporting the comparisons. The PPO policies were trained separately by probe with a simulator-state reward. The ranking comparisons are conditional on the panel and width. Scope the readout intervention to the configured tracker in simulated S2. Its residual interval spans zero. See [citation records](paper/references/references_check.csv) and the [related-work claim check](paper/references/RELATED_WORK_CHECK.md).
+## Check the results
 
-## Supporting branches
+```
+cd data_and_code
+conda create -n qrc python=3.10.19
+conda activate qrc
+python -m pip install -r requirements.txt
+python check.py
+```
 
-- [Supplement](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-supplement/supplement) holds the seven mapped supplemental displays, captions, and source tables.
-- [Reproducibility and provenance](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-reproducibility/evidence) holds the original corrected ZIP, the sealed result inputs and paired arrays, plus verification records and analysis source.
-- [Previous GitHub main](https://github.com/Akash-Kishore/Quantum_Resonator_Control/tree/codex/qrc-legacy-main) preserves the exact pre-publication repository tree and history.
+`check.py` compares all files with their hashes, rebuilds the tables and figures of the paper, and repeats a sample of the evaluations. It was tested on one Windows 11 laptop. The [README of the data](data_and_code/README.md) describes the folders, the run times and what to expect on another processor.
+
+To compile the paper, put `sn-jnl.cls` and `sn-basic.bst` from the [Springer Nature LaTeX template](https://www.springernature.com/gp/authors/campaigns/latex-author-support) (version of December 2024) into `manuscript/latex`. Then run `pdflatex`, `bibtex`, `pdflatex` and `pdflatex`.
+
+## Folders
+
+| Folder | Contents |
+| --- | --- |
+| `manuscript/` | The paper and the Supplement, the seven figures, and in `source/` the text files and scripts that build and check them |
+| `data_and_code/` | Simulator, trained models, scores of all evaluations, analysis plans, and the scripts behind every table and figure |
+| `paper/` | Earlier writing package of December 2026, with figures of the original PPO models. The manuscript replaces it |
+| `supplement/` | Earlier supplementary displays and their source tables |
+| `evidence/` | Raw evidence and provenance records of the earlier analysis |
+
+The original PPO models were trained on repeated and shared episodes. The manuscript therefore reports new models as its main results and gives the original ones beside them. In the earlier folders, contrasts C‑7 and C‑8 were [corrected on 23 December 2026](paper/results/T1_Z1_CORRECTION.md).
+
+## Licences
+
+- **Code and settings:** MIT, see [LICENSE](LICENSE)
+- **Models, scores, tables, figure data and documents of the study:** CC BY 4.0, see [LICENSE-DATA.md](LICENSE-DATA.md)
+- **Manuscript, Supplement and their seven figures:** all rights reserved until publication, see [LICENCE_OF_THE_MANUSCRIPT.md](manuscript/LICENCE_OF_THE_MANUSCRIPT.md)

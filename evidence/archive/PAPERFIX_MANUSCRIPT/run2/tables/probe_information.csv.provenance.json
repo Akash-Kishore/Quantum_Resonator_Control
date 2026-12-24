@@ -1,0 +1,23 @@
+{
+  "path": "tables/probe_information.csv",
+  "sha256": "fe52621d35bbe455e74bc68f53bb972d3c7b743a952812433c8e036dc37200cb",
+  "script": "publication.py:physics_tables",
+  "commit": "60b38f134550de59b57379164dabce245865ab2e",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX_FIGS\\logs\\nominal_and_budgets.json": "7c32c89657462566033f42de846b210e5cdf2afc26ee8b429f7a34fd06917c91",
+    "C:\\Projects\\PAPERFIX\\code\\qstudy\\qphysics.py": "ba40137be0f257a09cfc69ffe495a99c56822f07b1b7d63898b5d2422bbea0d9",
+    "C:\\Projects\\PAPERFIX\\code\\qstudy\\envs.py": "9aafd307cd891ee9b08a8b8f3dfec7be8ad9b0766241314e05a041344647fa94",
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__rl__rabi__plain_s101__nom.json": "4e77beb4d7370a7d153cd6b668ccd76049385e1661f597d8225c4abf0e29d577",
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__rl__dither__plain_s101__nom.json": "98e62f161259aa23316246b5591330230ffd68ac76e0201bbae7e5933d3b73b7"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

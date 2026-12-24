@@ -1,0 +1,4 @@
+evidence_tier,probe,information_per_shot_khz_inv_sq,tracking_error_hz,rabi_rate_hz,flank_offset_hz,shots_per_step,shots_positive,shots_negative,readout_01,readout_10
+EXPLORATORY-RETROSPECTIVE,rabi,0,0,5000,0,1024,1024,0,0.02,0.02
+EXPLORATORY-RETROSPECTIVE,flank,0.1372724200006151,0,5000,2500,1024,1024,0,0.02,0.02
+EXPLORATORY-RETROSPECTIVE,dither,0.1372724200006151,0,5000,2500,1024,512,512,0.02,0.02

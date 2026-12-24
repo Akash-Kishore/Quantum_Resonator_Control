@@ -1,0 +1,47 @@
+{
+  "script": "code/trajectories.py",
+  "script_sha256": "4c4dcc82063948efe65c4cd64eb0211164870b5f083322b3f92a235d1ad64a78",
+  "git_commit": "02bef32221a00000a62e3108042eca1138524787",
+  "inputs_sha256": {
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__base_ctrl_bayes_nominal_dither__g2_sigmaRO_4_0.json": "79c33508364ca341d2d56662e7f5c43140fef3950c1acb6ff952046b6f6bb75b",
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__base_ctrl_bayes_nominal_dither__g2_sigmaRO_4_0.npz": "a62e96c76dc26f80dc99691e48fd4dfca22a2bc644f0b87886b8597e48c04134",
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__base_ctrl_bayes_nominal_dither__g2_sigmaRO_4_1.json": "d9fcd563ff9d273be78e63a5bee161d9bb023c40ff0104a8d46167d870f9f8ed",
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__base_ctrl_bayes_nominal_dither__g2_sigmaRO_4_1.npz": "88cd4e755f09f6e6c7fbe690cfac2d86aa8a5a71ba9519edeb604b1a0782d7f0",
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__base_ctrl_bayes_nominal_ramsey_iq__g2_shotsT2_1_0.json": "c05cca66db1318cef22c2148ed502d3cc700585e1d5b019dbbaf20d9860cfd0a",
+    "C:\\Projects\\MiniProject_Sem4\\qstudy\\results\\sealed\\z1__base_ctrl_bayes_nominal_ramsey_iq__g2_shotsT2_1_0.npz": "a5f286a8d62da3240348ba0c3c73e717972d83c180626f93610c5b2dc2f73d5b",
+    "C:\\Projects\\PAPERFIX\\code\\paperfix\\analysis_config.json": "b41990bcc4e834b19d25612a45c441af89e130e489b05a8fccd1e01f60713344",
+    "C:\\Projects\\PAPERFIX\\figures\\failure_taxonomy_examples.png.provenance.json": "1efb1b9ee749caf6dc47ac414d4ef4a2293551dffdd1520e6b53e8e6c8087f73",
+    "C:\\Projects\\PAPERFIX_FIGS\\code\\figstyle.py": "ba4ca541c3bcd94c78ffba114beeb22cb0cff9735210818e3228db92cce8ac4b",
+    "C:\\Projects\\PAPERFIX_FIGS\\code\\settings.json": "10fd5bc40a121486f5721ac57e918dbb71f2fcb29c03b22fec434394ceaeffa3",
+    "C:\\Projects\\PAPERFIX_FIGS\\docs\\FIGURE_PLAN.md": "7cd7a253ba05887331bec223fbbc6bf0fd0dc5bdfc9cc56c9d1ec2c0a5bf1c44"
+  },
+  "output_sha256": "0ea9149fd06f33410a3bdbac4bd5cdb27778b6914b58b10ed0ecb8ff5242108f",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "scipy": "1.15.3",
+    "python": "3.13.18"
+  },
+  "bootstrap_seed": 1729,
+  "bootstrap_draws": 10000,
+  "date_ist": "2026-12-05T08:03:25.631417+05:30",
+  "perturbation_factor": 1.0,
+  "description": "Descriptive selected failures with e = true minus controlled frequency and complete displayed traces.",
+  "claims_register_rows": "C16",
+  "figure_metadata": {
+    "endpoint": "stressed selected failures",
+    "engine": "surrogate",
+    "probe": "dither, ramsey_iq",
+    "seeds": "fixed-controller traces",
+    "budget": "100 archived episodes per run"
+  },
+  "visual_qa": {
+    "minimum_font_pt": 7.0,
+    "text_count": 47,
+    "out_of_canvas": 0,
+    "overlaps": 0,
+    "print_width_in": 7.16,
+    "print_height_in": 6.799999999999999
+  }
+}

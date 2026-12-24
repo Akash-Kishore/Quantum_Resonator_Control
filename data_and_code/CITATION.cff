@@ -1,0 +1,20 @@
+# AUTHOR TO COMPLETE before the deposit: all authors, ORCID numbers, the DOI of the archive and the DOI of the paper.
+cff-version: 1.2.0
+message: "If you use this archive, please cite it and the paper it belongs to."
+type: dataset
+title: "Data and code for: Separating probe and controller effects in simulated qubit frequency tracking with reinforcement learning and classical control"
+authors:
+  - family-names: "Kishore"
+    given-names: "Akash"
+license:
+  - CC-BY-4.0
+  - MIT
+date-released: "2026-12-23"
+keywords:
+  - qubit frequency drift
+  - feedback control
+  - reinforcement learning
+  - proximal policy optimization
+  - Bayesian estimation
+  - quantum control
+# doi: AUTHOR TO COMPLETE

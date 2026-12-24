@@ -1,0 +1,9 @@
+evidence_tier,version,shots,checkpoint,condition,pair_count,expected_pairs,replicate_unit,status,delta,ci_low,ci_high,paired_standardized_effect,differences,p_raw,delta_static_guard,historical_before_after,improvement_rule_met,holm_multiplier,p_holm,delta_lock_pp
+FROZEN-PREREGISTERED,V2,256,best_model.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,8,1,0
+FROZEN-PREREGISTERED,V2,256,ppo_resonator_final.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,7,1,0
+FROZEN-PREREGISTERED,V2,1024,best_model.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,6,1,0
+FROZEN-PREREGISTERED,V2,1024,ppo_resonator_final.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,5,1,0
+FROZEN-PREREGISTERED,V2,4096,best_model.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,4,1,0
+FROZEN-PREREGISTERED,V2,4096,ppo_resonator_final.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,3,1,0
+FROZEN-PREREGISTERED,V2,16384,best_model.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,2,1,0
+FROZEN-PREREGISTERED,V2,16384,ppo_resonator_final.zip,environment fixed,5,5,model seed,COMPLETE,0,0,0,,0:0;1:0;2:0;3:0;4:0,1,0,unavailable from complete matched legacy raw episodes,False,1,1,0

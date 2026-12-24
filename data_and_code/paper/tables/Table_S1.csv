@@ -1,0 +1,13 @@
+Controller,Probe,Difference from plain PPO,Nominal condition,One-factor average
+Plain PPO,Centered Rabi,Original models of the main text,"68.4 [65.2, 71.6]","56.6 [54.1, 59.1]"
+Plain PPO,Dither,Original models of the main text,"90.1 [88.0, 92.2]","77.2 [75.3, 79.1]"
+Plain PPO,Ramsey,Other probe,"86.5 [84.2, 88.9]","74.9 [72.7, 77.2]"
+Memory,Centered Rabi,Sees the last eight steps through a gated recurrent unit,"51.4 [48.0, 54.7]","43.3 [40.7, 45.8]"
+Memory,Ramsey,The same,"81.0 [74.6, 87.3]","70.4 [64.9, 75.9]"
+Tracker inputs,Dither,Also sees the estimate and uncertainty of the nominal Bayesian tracker,"86.1 [81.7, 90.5]","67.1 [61.8, 72.5]"
+Randomized training,Dither,Random conditions from the start,"59.0 [50.2, 67.7]","53.1 [45.4, 60.9]"
+"Randomized training, gradual",Dither,"Random conditions, introduced over the first half of training","75.3 [67.9, 82.7]","67.0 [60.3, 73.8]"
+Combined,Dither,"Memory, tracker inputs and gradual randomization, with an entropy coefficient of 0.003","59.8 [51.6, 67.9]","53.9 [47.4, 60.3]"
+Nominal Bayesian tracker,Ramsey,Not applicable,94.0,81.0
+Matched Bayesian tracker,Ramsey,Not applicable,94.0,83.2
+Configured PID,Ramsey,Not applicable,90.4,82.6

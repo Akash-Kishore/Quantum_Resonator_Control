@@ -1,0 +1,3 @@
+**EXPLORATORY-RETROSPECTIVE.** At ±1,000 Hz across 34 one-factor labels, mean lock increased from 56.58% to 77.16% for frozen PPO and from 51.52% to 81.22% for the nominal Bayesian tracker. The nominal Bayesian tracker gain minus PPO gain was +9.12 pp (+6.75 to +11.25). Bars are pointwise 95% bootstrap intervals and the gray band marks ±1 pp. Within each matched condition, the probes use equal simulated shots per control step. The evaluations are frozen and the cross-probe summary is retrospective.
+
+Post-burn-in lock · surrogate · centered Rabi and dither · 10 PPO model seeds · 64–16,384 one-factor and 1,024 joint shots per step.

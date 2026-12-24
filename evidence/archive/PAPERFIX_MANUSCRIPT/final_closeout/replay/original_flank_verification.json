@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "rows": 144,
+  "numeric_values_checked": 432,
+  "archived_table_sha256": "ef5d3f52b7588ab88ee371a67f0207eb8b89696f28e5ebc6faebb0f97275eecf",
+  "replay_table_sha256": "24cd80b6c0988259798bede851593e41119f0144d6c5b189f01e803f51ee7e57",
+  "interval_absolute_tolerance": 1e-09,
+  "max_absolute_difference": 4.547473508864641e-13,
+  "archived_caption_check": "PASS",
+  "primary_rows": [
+    {
+      "evidence_tier": "PRESPECIFIED-FOLLOWUP",
+      "setting": "S0",
+      "arm_or_contrast": "dither_minus_flank",
+      "width_hz": 1000.0,
+      "episodes": 1000,
+      "metric": "lock_pp",
+      "point": -0.01666666666666687,
+      "ci_low": -0.0888888888888891,
+      "ci_high": 0.0533333333333332
+    },
+    {
+      "evidence_tier": "PRESPECIFIED-FOLLOWUP",
+      "setting": "S1",
+      "arm_or_contrast": "dither_minus_flank",
+      "width_hz": 1000.0,
+      "episodes": 1000,
+      "metric": "lock_pp",
+      "point": 0.1777777777777783,
+      "ci_low": 0.07777777777777839,
+      "ci_high": 0.279444444444445
+    },
+    {
+      "evidence_tier": "PRESPECIFIED-FOLLOWUP",
+      "setting": "S2",
+      "arm_or_contrast": "dither_minus_flank",
+      "width_hz": 1000.0,
+      "episodes": 1000,
+      "metric": "lock_pp",
+      "point": 65.23833333333333,
+      "ci_low": 64.6099861111111,
+      "ci_high": 65.86722222222222
+    },
+    {
+      "evidence_tier": "PRESPECIFIED-FOLLOWUP",
+      "setting": "equal_weight",
+      "arm_or_contrast": "dither_minus_flank",
+      "width_hz": 1000.0,
+      "episodes": 1000,
+      "metric": "lock_pp",
+      "point": 21.799814814814813,
+      "ci_low": 21.58683796296297,
+      "ci_high": 22.01851851851852
+    }
+  ]
+}

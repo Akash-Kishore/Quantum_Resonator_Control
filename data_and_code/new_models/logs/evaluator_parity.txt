@@ -1,0 +1,8 @@
+dither nom identical: True keys 8
+dither ofat_drift_sigma_2000 identical: True keys 8
+dither ofat_readout_0.2 identical: True keys 8
+dither g2_sigmaRO_3_2 identical: True keys 8
+rabi nom identical: True keys 8
+rabi ofat_drift_sigma_2000 identical: True keys 8
+rabi ofat_readout_0.2 identical: True keys 8
+rabi g2_sigmaRO_3_2 identical: True keys 8

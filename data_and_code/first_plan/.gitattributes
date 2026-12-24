@@ -1,0 +1,2 @@
+# Keep every byte as it is, so that MANIFEST.csv stays valid.
+* -text

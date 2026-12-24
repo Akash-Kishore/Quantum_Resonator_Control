@@ -1,0 +1,7 @@
+plan,file,fixed_on,sha256,covers
+First plan,first_plan/qstudy/PREREG.md,2026-10-15,7b6236db7681ddb5637c3fcd8fbc57339a6a428aea2a12945ee8c2cbe0e8dd8e,"original models, eight comparisons"
+Amendment 1,interim_models/plans/PREREG_AMENDMENT_1.md,2026-11-29,7899a2ccf0915ce3aaa40d37c094bdeed723cd9208f30d8daf3fe571b48de6dd,interim dither models (section D)
+Amendment 2,interim_models/plans/PREREG_AMENDMENT_2.md,2026-11-30,f570f1f0deaa3769cdf0500f2922d7ab670adf13aa0fbaef7ab259044e607c2f,interim models of all three probes (section D)
+Flank plan,flank/plans/FLANK_PLAN.md,2026-12-06,645f58347aeadf5f16998b86e293ea1b198c61110ffff7d2e02b3044a058fe23,fixed flank follow-up
+Calibration plan,flank/plans/S2_CONTROL_PLAN.md,2026-12-06,b1d3710be24a2f856ee38e2e13d856ecb08a8dc8c5750910465af931b8c0128e,repeat with the true readout error
+Second plan,new_models/ANALYSIS_PLAN.md,2026-12-23,3bfd1dc50bdf9bcc6e8f46d774946c31d7cfdd98852a255c91e134789941cd06,"new models, four comparisons"
