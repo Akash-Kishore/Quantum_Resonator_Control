@@ -86,11 +86,11 @@ Written by `claims.py`. Paths are relative to `C:/Projects`.
 
 | Sentence | Evidence |
 | --- | --- |
-| We simulate one qubit whose transition frequency drifts, and a controller that tries to keep the drive on resonance. | `QRC_TESTER/qstudy/envs.py` BatchEnv |
-| All frequencies are offsets from a fixed nominal frequency. | `QRC_TESTER/qstudy/envs.py` BatchEnv |
-| At step $t$ the qubit has the true offset $x_t$, the drive has the offset $u_t$, and the tracking error is | `QRC_TESTER/qstudy/envs.py` BatchEnv |
-| Each step follows the same order (Fig. 1a). | `QRC_TESTER/qstudy/envs.py` step(), lines 284 to 307 |
-| From the measurements made so far, the controller chooses an action $a_t$ between −1 and 1, which moves the drive by up to $\Delta_{\max} = 3$ kHz: | rebuilt from the scores or settings by `check_methods.py` |
+| The simulation has one qubit, whose transition frequency drifts, and one controller, which tries to keep the drive on resonance with it. | `QRC_TESTER/qstudy/envs.py` BatchEnv |
+| We give all frequencies as offsets from a fixed nominal frequency. | `QRC_TESTER/qstudy/envs.py` BatchEnv |
+| At step $t$ the true offset of the qubit is $x_t$, that of the drive is $u_t$, and the tracking error is | `QRC_TESTER/qstudy/envs.py` BatchEnv |
+| Within a step the controller acts first (Fig. 1a). | `QRC_TESTER/qstudy/envs.py` step(), lines 284 to 307 |
+| Based on the measurements made so far, it chooses an action $a_t$ between −1 and 1, and the drive moves by up to $\Delta_{\max} = 3$ kHz: | rebuilt from the scores or settings by `check_methods.py` |
 | Here $Q$ rounds to the resolution of a 12-bit control over ±25 kHz, which is 12.2 Hz, and limits the result to that range. | rebuilt from the scores or settings by `check_methods.py` |
 | The qubit then drifts, and the probe measures it with the new error $e_t$. | `QRC_TESTER/qstudy/envs.py` step(), lines 284 to 307 |
 | In the nominal condition the drift is a random walk, | `QRC_TESTER/qstudy/qphysics.py` Drift, line 64 |
@@ -104,9 +104,8 @@ Written by `claims.py`. Paths are relative to `C:/Projects`.
 | The main outcome is the lock, the share of the remaining 180 steps with an error within ±1 kHz: | rebuilt from the scores or settings by `check_methods.py` |
 | Every probe uses the same rectangular π pulse. | `QRC_TESTER/qstudy/qphysics.py` rabi_p, readout and sample_counts, lines 8 to 39 |
 | For a drive detuned by $\Delta$ and a Rabi rate $\Omega$, both in hertz, Rabi's solution gives the excitation probability [@degen2017] | source opened: degen2017 |
-| Readout errors change this to $p = \varepsilon_{01} + (1 - \varepsilon_{01} - \varepsilon_{10}) P$, where $\varepsilon_{01}$ is the chance of reading 1 from state 0 and $\varepsilon_{10}$ the chance of reading 0 from state 1. | `QRC_TESTER/qstudy/qphysics.py` rabi_p, readout and sample_counts, lines 8 to 39 |
-| Both are 2% in the nominal condition. | rebuilt from the scores or settings by `check_methods.py` |
-| The counts are binomial draws with probability $p$. | `QRC_TESTER/qstudy/qphysics.py` rabi_p, readout and sample_counts, lines 8 to 39 |
+| Because of readout errors, the measured probability is $p = \varepsilon_{01} + (1 - \varepsilon_{01} - \varepsilon_{10}) P$, with $\varepsilon_{01}$ the chance of reading 1 from state 0 and $\varepsilon_{10}$ that of reading 0 from state 1. | `QRC_TESTER/qstudy/qphysics.py` rabi_p, readout and sample_counts, lines 8 to 39 |
+| Both are 2% in the nominal condition, and the counts are binomial draws with this probability. | rebuilt from the scores or settings by `check_methods.py` |
 | We compare three ways to spend the shots of one step (Fig. 1b). | `QRC_TESTER/qstudy/envs.py` _measure(), line 205 |
 | Centered Rabi takes all 1,024 shots at the drive frequency, so $\Delta = e_t$. | rebuilt from the scores or settings by `check_methods.py` |
 | The two-point dither takes 512 shots with the drive shifted by $+\delta$ and 512 with it shifted by $-\delta$, where $\delta = 2.5$ kHz. | rebuilt from the scores or settings by `check_methods.py` |
@@ -114,11 +113,10 @@ Written by `claims.py`. Paths are relative to `C:/Projects`.
 | Two-sided probing of this kind is long established in optical clocks [@nicholson2015; @ludlow2015]. | source opened: nicholson2015, ludlow2015 |
 | The third probe, the fixed flank, takes all 1,024 shots with the drive shifted by $+\delta$. | `PAPERFIX_MANUSCRIPT/run2/docs/FLANK_PLAN.md`, `run2/tables/flank_followup.csv` |
 | It was tested only with the Bayesian tracker, in the follow-up described in Section 3.6. | `PAPERFIX_MANUSCRIPT/run2/docs/FLANK_PLAN.md`, `run2/tables/flank_followup.csv` |
-| To compare the probes without a controller, we calculate the Fisher information about the error in one shot. | `QRC_TESTER/qstudy/qphysics.py` fisher_rabi, line 57; `paper_figures/build_data.py` |
-| It sets the lower bound on the uncertainty of any unbiased estimate [@degen2017]. | source opened: degen2017 |
-| For a readout of 0 or 1 it is | `QRC_TESTER/qstudy/qphysics.py` fisher_rabi, line 57; `paper_figures/build_data.py` |
+| The probes can also be compared without a controller, by the Fisher information that one shot carries about the error. | `QRC_TESTER/qstudy/qphysics.py` fisher_rabi, line 57; `paper_figures/build_data.py` |
+| This quantity sets the lower bound on the uncertainty of any unbiased estimate [@degen2017], and for a readout of 0 or 1 it is | source opened: degen2017 |
 | For dither, $I$ is the average over its two sides. | `QRC_TESTER/qstudy/qphysics.py` fisher_rabi, line 57; `paper_figures/build_data.py` |
-| The result in Fig. 1d describes the measurement alone and does not show what a trained controller uses. | definition of the Fisher information; the tracker and PPO also use memory |
+| The values in Fig. 1d belong to the measurement alone, and they do not show what a trained controller uses. | definition of the Fisher information; the tracker and PPO also use memory |
 | The measurement model is idealized. | `QRC_TESTER/qstudy/qphysics.py` and `QRC_TESTER/qstudy/envs.py` |
 | The pulse has no relaxation, dephasing or amplitude error, and at the nominal Rabi rate of 5 kHz it lasts 100 µs, so real qubits would need coherence times well above that for the model to hold. | rebuilt from the scores or settings by `check_methods.py` |
 | The drift per step is fixed, which means that a test with more shots does not include the extra drift that a longer measurement would allow. | `QRC_TESTER/qstudy/qphysics.py` and `QRC_TESTER/qstudy/envs.py` |
@@ -147,8 +145,8 @@ Written by `claims.py`. Paths are relative to `C:/Projects`.
 | The oracle moves the drive toward the previous true offset $x_{t-1}$, with the same limits, rounding and delay as the other controllers. | `QRC_TESTER/qstudy/controllers.py` Oracle, line 58 |
 | It serves as a reference but not as an upper bound, because an action delay also delays its corrections. | `QRC_TESTER/qstudy/controllers.py` Oracle, line 58 |
 | The reward at each step is | `QRC_TESTER/qstudy/envs.py` step(), line 300 |
-| It uses the true error, which only a simulator can supply. | `QRC_TESTER/qstudy/envs.py` step(), line 300 |
-| The trained policy never observes that error, but a laboratory system would not have this training signal. | `QRC_TESTER/qstudy/envs.py` obs(), line 259 (the error is not among the inputs) |
+| Only a simulator can supply the true error that this reward uses. | `QRC_TESTER/qstudy/envs.py` step(), line 300 |
+| A laboratory system would not have this training signal, although the trained policy itself never observes the error. | `QRC_TESTER/qstudy/envs.py` obs(), line 259 (the error is not among the inputs) |
 | We used the PPO implementation in Stable-Baselines3 [@raffin2021]. | source opened: raffin2021 |
 | The policy and the value function are separate networks, each with two hidden layers of 128 tanh units. | rebuilt from the scores or settings by `check_methods.py` |
 | Eight simulators run in parallel, and each update uses 256 steps from each of them, ten passes over the data and minibatches of 256. | rebuilt from the scores or settings by `check_methods.py` |
@@ -310,9 +308,8 @@ Written by `claims.py`. Paths are relative to `C:/Projects`.
 | The two sets of tests cover this region very differently. | `supplement_tables.md` Tables S9 to S12 |
 | In 29 of the 34 one-factor tests, the drift step and the readout error lie in the region where PPO leads, while only six of the 25 joint conditions do. | rebuilt from the scores or settings by `check_text.py` |
 | This helps to explain why the order of the two controllers differs between the sets. | `supplement_tables.md` Tables S9 to S12 |
-| With dither, PPO was behind the tracker in all 25 conditions, by 0.2 to 18.5 points (Fig. 5c). | rebuilt from the scores or settings by `check_text.py` |
-| The gap was at most 0.4 points with the slowest drift and up to 10% readout error, and it was widest at a drift step of 2 kHz and 20% readout error. | rebuilt from the scores or settings by `check_text.py` |
-| PPO was also behind the PID in all 25 conditions, by 0.2 to 13.7 points. | rebuilt from the scores or settings by `check_text.py` |
+| With dither, PPO was behind both classical controllers in all 25 conditions, by 0.2 to 18.5 points for the tracker (Fig. 5c) and by 0.2 to 13.7 points for the PID. | rebuilt from the scores or settings by `check_text.py` |
+| The gap to the tracker was at most 0.4 points with the slowest drift and up to 10% readout error, and it was widest at a drift step of 2 kHz and 20% readout error. | rebuilt from the scores or settings by `check_text.py` |
 | PPO held the lock more often with dither at all five tolerances and on both sets of tests (Fig. 6). | `supplement_tables.md` Table S6 |
 | In the one-factor tests the gain was 22.8 points at ±0.5 kHz and 24.5 at ±1 kHz. | rebuilt from the scores or settings by `check_text.py` |
 | It then narrowed to 11.6 points at ±2 kHz and 7.2 at ±5 kHz, as the lock with centered Rabi rose. | rebuilt from the scores or settings by `check_text.py` |
@@ -413,17 +410,16 @@ Written by `claims.py`. Paths are relative to `C:/Projects`.
 | With centered Rabi, the order of PPO and the tracker differed between the two sets of tests. | Methods and Table 3, checked by `check_text.py` |
 | The values come from ten newly trained models per probe that share no training data, and they agree in direction with those of the original models. | second plan, `PAPERFIX_SEEDS/ANALYSIS_PLAN.md`, `logs/seed_check_*.json`; `supplement_tables.md` Tables S3 and S4 |
 | For the tracker, a fixed flank matched the dither as long as the readout error was known. | `PAPERFIX_MANUSCRIPT/final_closeout/S2_CONTROL_PLAN.md`, `final_closeout/s2` |
-| These results hold for simulation only. | authors' own reading, worded as such |
-| The next step is to repeat the comparison on a device with equal measurement time. | authors' own reading, worded as such |
-| In simulation, PPO could also be trained with the fixed flank, and with a reward taken from the measurements instead of the true error. | authors' own reading, worded as such |
+| These results hold for simulation only, and the next step is to repeat the comparison on a device with equal measurement time. | authors' own reading, worded as such |
+| PPO could also be trained, still in simulation, with the fixed flank and with a reward taken from the measurements instead of the true error. | authors' own reading, worded as such |
 
 ## 7_supplement.md
 
 | Sentence | Evidence |
 | --- | --- |
 | As in the main text, all scores are the lock within ±1 kHz unless another tolerance is named, and differences are in percentage points. | describes the paper itself |
-| The first plan was fixed on 15 October 2026 and the second on 23 December 2026 (Section 3.7 of the main text). | rebuilt from the scores or settings by `supplement_tables.py` |
-| We departed from the first plan in eight ways: | describes the paper itself |
+| The two plans were fixed on 15 October 2026 and on 23 December 2026 (Section 3.7 of the main text). | rebuilt from the scores or settings by `supplement_tables.py` |
+| We departed from the first one in eight ways: | describes the paper itself |
 | Each training simulator replayed one episode, and models with neighboring seeds shared most of these episodes. | `PAPERFIX/docs/PREREG_AMENDMENT_1.md`; `QRC_TESTER/qstudy/envs.py` reset(), line 131 |
 | This concerns every PPO model of the first plan, including the variants in Section S2. | `PAPERFIX/docs/PREREG_AMENDMENT_1.md`; `QRC_TESTER/qstudy/envs.py` reset(), line 131 |
 | In the test with Ornstein–Uhlenbeck drift, the PID controller used gains tuned for that type of drift. | `MiniProject_Sem4/qstudy/docs/tuning.md` and the sealed configuration files |
