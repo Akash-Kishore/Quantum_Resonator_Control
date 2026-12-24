@@ -8,7 +8,7 @@ A simulation study of how to keep a drive on resonance with a qubit whose freque
 | --- | --- |
 | Manuscript | [PDF](manuscript/Manuscript.pdf) · [Word](manuscript/Manuscript.docx) · [LaTeX](manuscript/latex/Manuscript.tex) |
 | Supplement | [PDF](manuscript/Supplement.pdf) · [Word](manuscript/Supplement.docx) · [LaTeX](manuscript/latex/Supplement.tex) |
-| Data and code | [data_and_code](data_and_code/README.md) · Zenodo, DOI [10.5281/zenodo.25589074](https://doi.org/10.5281/zenodo.25589074). The DOI is reserved and starts to work once the Zenodo record is published |
+| Data and code | [data_and_code](data_and_code/README.md) · Zenodo, DOI [10.5281/zenodo.25589074](https://doi.org/10.5281/zenodo.25589074) |
 
 ## Main results
 
