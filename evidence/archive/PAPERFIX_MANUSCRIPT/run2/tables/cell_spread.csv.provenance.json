@@ -1,0 +1,23 @@
+{
+  "path": "tables/cell_spread.csv",
+  "sha256": "9d0d8cd9b87fc964027d0530febc42a33bf2756f34b6631ca0700a7cb1482d8b",
+  "script": "analysis.py:analyze_tables",
+  "commit": "ee1171e5dbe7d679c877e75527b77e27d38d1756",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\logs\\sealed_input_manifest.csv": "beda94e8457976b3fbf547de47c97bda49a7d8afd4ecdd5cc077153a89307e4e",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\logs\\sealed_extraction.json": "435105c072f5c5a1078d7c78ca5cda112012c1e91f06759f15bcb037024d68b4",
+    "C:\\Projects\\PAPERFIX_GRID\\tables\\width_sensitivity.csv": "324d2841596dcaedf33567d343b97700e897e5e0ba2001b8389015a234b79e4b",
+    "C:\\Projects\\PAPERFIX_GRID\\tables\\grid_cells_all.csv": "d51caeaff892b02224844465481fafffd20d683f789626458e2e6fb999eb51ab",
+    "C:\\Projects\\PAPERFIX_FIGS\\tables\\bayes_minus_ppo_probe_gain.csv": "67bbce3014f693f1e047cc3b6174c8d95e28237bde26a744525b9b23f268f9c3"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

@@ -1,0 +1,20 @@
+{
+  "path": "tables/hill_summary.csv",
+  "sha256": "f08a3d9ff8a356f9ce9f29434275a7c65c44f61ffb39f8f6a4fe5d41f5a12b40",
+  "script": "analysis.py:hill",
+  "commit": "ee1171e5dbe7d679c877e75527b77e27d38d1756",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\logs\\sealed_input_manifest.csv": "beda94e8457976b3fbf547de47c97bda49a7d8afd4ecdd5cc077153a89307e4e",
+    "C:\\Projects\\PAPERFIX_MANUSCRIPT\\run2\\logs\\hill_sources.csv": "f6d4a1e40292811c3b0fc6cce0cecd4fb79970b238c2712bf57ded46003a8643"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

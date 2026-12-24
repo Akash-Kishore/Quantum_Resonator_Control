@@ -1,0 +1,13 @@
+# Supplement map
+
+| Item | Evidence tier | Tables | Figures | Summary |
+| --- | --- | --- | --- | --- |
+| Ramsey IQ | EXPLORATORY-RETROSPECTIVE | [ramsey_iq_width_sensitivity.csv](../tables/supplement/ramsey_iq_width_sensitivity.csv), [ramsey_iq_grid_cells_all.csv](../tables/supplement/ramsey_iq_grid_cells_all.csv) | — | Saved comparisons for the retained common and full applicable Ramsey IQ labels. |
+| Transfer | FROZEN-PREREGISTERED | [T3_Z2A_transfer.csv](../tables/supplement/T3_Z2A_transfer.csv), [T4_transfer_matrix.csv](../tables/supplement/T4_transfer_matrix.csv) | [transfer_matrix.pdf](../figures/supplement/transfer_matrix.pdf) | Saved transfer observations for matched training and evaluation settings. |
+| Gradient 2×2 | FROZEN-PREREGISTERED | [tier2_B_2x2.csv](../tables/supplement/tier2_B_2x2.csv), [tier2_B_factorial.csv](../tables/supplement/tier2_B_factorial.csv) | [gradient_interaction.pdf](../figures/supplement/gradient_interaction.pdf) | Archived factorial contrasts for the gradient experiment. |
+| V3 alignment | FROZEN-PREREGISTERED | [final_C_V3_per_seed.csv](../tables/supplement/final_C_V3_per_seed.csv), [v3_identity_controls.csv](../tables/supplement/v3_identity_controls.csv) | [v3_alignment.pdf](../figures/supplement/v3_alignment.pdf) | Alignment and identity-control results for the V3 comparison. |
+| Retraining | FROZEN-PREREGISTERED | [tier2_D_paired.csv](../tables/supplement/tier2_D_paired.csv), [final_D_checkpoint_selection.csv](../tables/supplement/final_D_checkpoint_selection.csv) | [advancing_retraining.pdf](../figures/supplement/advancing_retraining.pdf) | Saved retraining and frozen-policy comparisons with checkpoint selection. |
+| Failure taxonomy | EXPLORATORY-RETROSPECTIVE | [taxonomy_totals.csv](../tables/supplement/taxonomy_totals.csv), [taxonomy_by_config.csv](../tables/supplement/taxonomy_by_config.csv) | [failure_examples.pdf](../figures/supplement/failure_examples.pdf) | Descriptive categories and examples from the saved failures. |
+| Aer agreement detail | FROZEN-PREREGISTERED | [tier2_A1_fidelity.csv](../tables/supplement/tier2_A1_fidelity.csv), [tier2_A2_paired.csv](../tables/supplement/tier2_A2_paired.csv), [tier2_A2_conditional_episode_intervals.csv](../tables/supplement/tier2_A2_conditional_episode_intervals.csv) | [a1_implementation.pdf](../figures/supplement/a1_implementation.pdf), [a2_implementation.pdf](../figures/supplement/a2_implementation.pdf) | Matched observations of agreement between the two simulators. |
+| LC history | EXPLORATORY-RETROSPECTIVE | — | — | Historical and non-reproducible. Excluded from support for manuscript claims. |
+| QACT | EXPLORATORY-RETROSPECTIVE | — | — | Historical and non-reproducible. Excluded from support for manuscript claims. |

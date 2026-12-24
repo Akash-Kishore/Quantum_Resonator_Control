@@ -1,0 +1,12 @@
+{
+  "verdict": "MATCH",
+  "verified_at": "2026-12-06T07:10:21.431+05:30",
+  "source": "C:\\Projects\\PAPERFIX_MANUSCRIPT",
+  "destination": "D:\\Projects\\PAPERFIX_MANUSCRIPT_20261205",
+  "files": 399,
+  "bytes": 190298243,
+  "differing_paths": [],
+  "source_inventory_sha256": "ae5bd6a14f84abc1375ab8c99f6ea143521cc15e78ad9d46926df628424f2b59",
+  "destination_inventory_sha256": "ae5bd6a14f84abc1375ab8c99f6ea143521cc15e78ad9d46926df628424f2b59",
+  "note": "The audit receipt and last-written DONE marker are copied separately."
+}
