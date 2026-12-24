@@ -1,0 +1,3 @@
+Each example uses the archived selection recorded in the original provenance. Controller error is true minus controlled frequency. All steps are visible and the shading marks ±1,000 Hz. The maximum absolute error among displayed traces is 38,196 Hz. Selected examples illustrate categories. Their display frequencies do not estimate failure incidence.
+
+Endpoint stressed selected failures  ·  Engine surrogate  ·  Probe dither, ramsey_iq  ·  Model seeds fixed-controller traces  ·  Budget 100 archived episodes per run.

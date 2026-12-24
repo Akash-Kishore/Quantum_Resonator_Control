@@ -1,0 +1,4 @@
+category,episode,source,probe,engine,budget
+acquires_then_loses,10,C:\Projects\MiniProject_Sem4\qstudy\results\sealed\z1__base_ctrl_bayes_nominal_dither__g2_sigmaRO_4_0.npz,dither,surrogate,100
+other,77,C:\Projects\MiniProject_Sem4\qstudy\results\sealed\z1__base_ctrl_bayes_nominal_dither__g2_sigmaRO_4_1.npz,dither,surrogate,100
+never_acquires,90,C:\Projects\MiniProject_Sem4\qstudy\results\sealed\z1__base_ctrl_bayes_nominal_ramsey_iq__g2_shotsT2_1_0.npz,ramsey_iq,surrogate,100

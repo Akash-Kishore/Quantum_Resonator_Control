@@ -1,0 +1,19 @@
+{
+  "path": "tables/supplement/v3_identity_controls.csv",
+  "sha256": "58722f51aae44fa95c73f6aab59f7c653516659d488336dfbafc221522ebf1ac",
+  "script": "supplement.py:run",
+  "commit": "60b38f134550de59b57379164dabce245865ab2e",
+  "seed": 1729,
+  "date": "2026-12-06",
+  "python": "3.13.18",
+  "inputs_sha256": {
+    "C:\\Projects\\PAPERFIX_FIGS\\tables\\v3_identity_controls.csv": "fa8cfd2f1849bd8b721471330098e6da2e15d9be708c5bb5781292c20dd3fb5d"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.0"
+  },
+  "source_status": "ARCHIVE"
+}

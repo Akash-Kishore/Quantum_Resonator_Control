@@ -1,0 +1,3 @@
+Each cell shows the mean and sample SD in percentage points. Nominal cell means span 16.09% to 57.27%. The column labels identify engine configurations. The stressed OFAT decomposition is in a separate supplement figure.
+
+Endpoint nominal  ·  Engine hybrid, surrogate  ·  Probe Rabi  ·  Model seeds 5  ·  Budget 1,000 episodes per model per cell.
